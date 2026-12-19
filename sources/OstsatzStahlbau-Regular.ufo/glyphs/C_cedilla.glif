@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ccedilla" format="2">
+  <advance width="630"/>
+  <unicode hex="00C7"/>
+  <outline>
+    <contour>
+      <point x="34" y="258" type="line"/>
+      <point x="229" y="0" type="line"/>
+      <point x="604" y="0" type="line"/>
+      <point x="604" y="158" type="line"/>
+      <point x="337" y="158" type="line"/>
+      <point x="228" y="303" type="line"/>
+      <point x="228" y="407" type="line"/>
+      <point x="336" y="552" type="line"/>
+      <point x="604" y="552" type="line"/>
+      <point x="604" y="710" type="line"/>
+      <point x="236" y="710" type="line"/>
+      <point x="34" y="444" type="line"/>
+    </contour>
+    <contour>
+      <point x="273" y="16" type="line"/>
+      <point x="249" y="-65" type="line"/>
+      <point x="326" y="-110" type="line"/>
+      <point x="306" y="-130" type="line"/>
+      <point x="183" y="-130" type="line"/>
+      <point x="183" y="-214" type="line"/>
+      <point x="361" y="-214" type="line"/>
+      <point x="428" y="-147" type="line"/>
+      <point x="428" y="-90" type="line"/>
+      <point x="353" y="-35" type="line"/>
+      <point x="374" y="16" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ampersand" format="2">
+  <advance width="780"/>
+  <unicode hex="0026"/>
+  <outline>
+    <contour>
+      <point x="41" y="126" type="line"/>
+      <point x="167" y="0" type="line"/>
+      <point x="415" y="0" type="line"/>
+      <point x="490" y="60" type="line"/>
+      <point x="544" y="0" type="line"/>
+      <point x="774" y="0" type="line"/>
+      <point x="609" y="178" type="line"/>
+      <point x="745" y="394" type="line"/>
+      <point x="563" y="394" type="line"/>
+      <point x="499" y="289" type="line"/>
+      <point x="414" y="384" type="line"/>
+      <point x="568" y="507" type="line"/>
+      <point x="568" y="630" type="line"/>
+      <point x="488" y="710" type="line"/>
+      <point x="200" y="710" type="line"/>
+      <point x="99" y="609" type="line"/>
+      <point x="99" y="486" type="line"/>
+      <point x="166" y="405" type="line"/>
+      <point x="41" y="298" type="line"/>
+    </contour>
+    <contour>
+      <point x="273" y="557" type="line"/>
+      <point x="298" y="582" type="line"/>
+      <point x="378" y="582" type="line"/>
+      <point x="400" y="560" type="line"/>
+      <point x="400" y="538" type="line"/>
+      <point x="320" y="472" type="line"/>
+      <point x="273" y="525" type="line"/>
+    </contour>
+    <contour>
+      <point x="228" y="185" type="line"/>
+      <point x="228" y="246" type="line"/>
+      <point x="274" y="282" type="line"/>
+      <point x="395" y="154" type="line"/>
+      <point x="378" y="139" type="line"/>
+      <point x="274" y="139" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -974,9 +974,12 @@ class Drawing:
 
 
 def master(t):
+    return populate(Drawing(t))
+
+
+def populate(d):
     from symbols import symbols
 
-    d = Drawing(t)
     d.start(".notdef", 560)
     d.box(69, 0, 491, 710)
     d.shape((126, 57), (126, 653), (434, 653), (434, 57), hole=True)

@@ -1,9 +1,9 @@
 # Ostsatz
 
-Ostsatz is a collection of four original open-source typefaces inspired by
+Ostsatz is a collection of nine original open-source typefaces inspired by
 East German print, television, typewriters and computers.
 
-[![Wegweiser, Bildfunk, Typenrad and Raster 80 in use](Ostsatz.png)](Ostsatz.pdf)
+[![The nine Ostsatz families, from Wegweiser to Lesesaal](Ostsatz.png)](Ostsatz.pdf)
 
 [Try the fonts](https://jfilter.github.io/ostsatz/) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
@@ -24,15 +24,22 @@ be installed alongside the static weights.
 
 | Family | Weight | Desktop | Web |
 | --- | --- | --- | --- |
-| Ostsatz Wegweiser | Variable 400–700 | [TTF](fonts/OstsatzWegweiser-Variable.ttf) | [WOFF2](fonts/OstsatzWegweiser-Variable.woff2) |
-| Ostsatz Wegweiser | Regular 400 | [TTF](fonts/OstsatzWegweiser-Regular.ttf) | [WOFF2](fonts/OstsatzWegweiser-Regular.woff2) |
-| Ostsatz Wegweiser | Medium 500 | [TTF](fonts/OstsatzWegweiser-Medium.ttf) | [WOFF2](fonts/OstsatzWegweiser-Medium.woff2) |
-| Ostsatz Wegweiser | Bold 700 | [TTF](fonts/OstsatzWegweiser-Bold.ttf) | [WOFF2](fonts/OstsatzWegweiser-Bold.woff2) |
-| Ostsatz Bildfunk | Regular 400 | [TTF](fonts/OstsatzBildfunk-Regular.ttf) | [WOFF2](fonts/OstsatzBildfunk-Regular.woff2) |
-| Ostsatz Typenrad | Regular 400 | [TTF](fonts/OstsatzTypenrad-Regular.ttf) | [WOFF2](fonts/OstsatzTypenrad-Regular.woff2) |
-| Ostsatz Raster 80 | Regular 400 | [TTF](fonts/OstsatzRaster80-Regular.ttf) | [WOFF2](fonts/OstsatzRaster80-Regular.woff2) |
+| [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Variable 400–700 | [TTF](fonts/OstsatzWegweiser-Variable.ttf) | [WOFF2](fonts/OstsatzWegweiser-Variable.woff2) |
+| [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Regular 400 | [TTF](fonts/OstsatzWegweiser-Regular.ttf) | [WOFF2](fonts/OstsatzWegweiser-Regular.woff2) |
+| [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Medium 500 | [TTF](fonts/OstsatzWegweiser-Medium.ttf) | [WOFF2](fonts/OstsatzWegweiser-Medium.woff2) |
+| [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Bold 700 | [TTF](fonts/OstsatzWegweiser-Bold.ttf) | [WOFF2](fonts/OstsatzWegweiser-Bold.woff2) |
+| [Ostsatz Bildfunk](https://jfilter.github.io/ostsatz/?schrift=bildfunk) | Regular 400 | [TTF](fonts/OstsatzBildfunk-Regular.ttf) | [WOFF2](fonts/OstsatzBildfunk-Regular.woff2) |
+| [Ostsatz Typenrad](https://jfilter.github.io/ostsatz/?schrift=typenrad) | Regular 400 | [TTF](fonts/OstsatzTypenrad-Regular.ttf) | [WOFF2](fonts/OstsatzTypenrad-Regular.woff2) |
+| [Ostsatz Raster 80](https://jfilter.github.io/ostsatz/?schrift=raster80) | Regular 400 | [TTF](fonts/OstsatzRaster80-Regular.ttf) | [WOFF2](fonts/OstsatzRaster80-Regular.woff2) |
+| [Ostsatz Kraftwerk](https://jfilter.github.io/ostsatz/?schrift=kraftwerk) | Regular 400 | [TTF](fonts/OstsatzKraftwerk-Regular.ttf) | [WOFF2](fonts/OstsatzKraftwerk-Regular.woff2) |
+| [Ostsatz Stahlbau](https://jfilter.github.io/ostsatz/?schrift=stahlbau) | Regular 400 | [TTF](fonts/OstsatzStahlbau-Regular.ttf) | [WOFF2](fonts/OstsatzStahlbau-Regular.woff2) |
+| [Ostsatz Mehrspur](https://jfilter.github.io/ostsatz/?schrift=mehrspur) | Regular 400 | [TTF](fonts/OstsatzMehrspur-Regular.ttf) | [WOFF2](fonts/OstsatzMehrspur-Regular.woff2) |
+| [Ostsatz Register](https://jfilter.github.io/ostsatz/?schrift=register) | Regular 400 | [TTF](fonts/OstsatzRegister-Regular.ttf) | [WOFF2](fonts/OstsatzRegister-Regular.woff2) |
+| [Ostsatz Lesesaal](https://jfilter.github.io/ostsatz/?schrift=lesesaal) | Regular 400 | [TTF](fonts/OstsatzLesesaal-Regular.ttf) | [WOFF2](fonts/OstsatzLesesaal-Regular.woff2) |
 
-Wegweiser and Bildfunk each cover 287 characters. Typenrad and Raster 80
+Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register and Lesesaal
+each cover the same 287 characters. Stahlbau and Mehrspur render lowercase
+letters as capitals. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
 arrows and basic box-drawing and block characters.
 
@@ -63,13 +70,51 @@ separates adjacent letters. Each cell is 0.4 em wide. At 20 px, 80 characters
 span 640 px in Raster 80 and 960 px in Typenrad. Try multiples of 10 px
 to keep the pixel grid crisp.
 
+### Five designs inspired by the 1980s
+
+The five new alphabets are original interpretations. The historical specimens
+linked below show the ideas that informed them. All outlines, spacing and
+character sets in the downloads belong to the Ostsatz designs.
+
+**Kraftwerk** pairs black, rounded letters with narrow openings. Look at
+the slits in the lowercase *o* and the capital *D*. The Klingspor Museum
+lists [Werner Schulze’s 1985 study](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Schulze/WSchulze.pdf#page=1)
+as unpublished.
+
+**Stahlbau** cuts the shoulders off its capitals. The left arm of the *A*
+turns into a vertical stroke at the crossbar. The starting point was
+[Fritz Richter’s untitled 1985 study](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Richter/FRichter.pdf#page=1),
+also listed as unpublished.
+
+**Mehrspur** draws each capital with three parallel lines. The *A* has a
+round arch and the tail of the *Q* crosses the outer tracks. Erhard Kaiser’s
+[Quadro for Typoart](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Kaiser/EKaiser.pdf#page=4)
+used four lines in 1985. The Erika type wheel mentioned above shares the name.
+
+**Register** is for narrow columns and timetables. Its tall lowercase,
+sloping crossbar on *e* and equal-width digits keep entries compact.
+Karl-Heinz Lange designed [Minima](https://www.typografie.info/3/Schriften/fonts.html/minima-r83/)
+for directories and instruction manuals in 1984. The museum shows a
+[sample of Minima](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Lange/KHLange.pdf#page=1).
+
+**Lesesaal** is a humanist sans serif for reading. Its strokes widen gently
+at the ends and the lower loop of *g* closes below the baseline.
+Karl-Heinz Lange’s [Publica](https://www.typografie.info/3/Schriften/fonts.html/publica-r82/)
+from 1983 suggested the contrast between thick and thin strokes. See the
+[Publica specimen](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Lange/KHLange.pdf#page=2).
+
 ## Edit and build
 
 The editable sources are the two Wegweiser masters in the
 [designspace](sources/OstsatzWegweiser.designspace) and individual UFOs for
 [Bildfunk](sources/OstsatzBildfunk-Regular.ufo),
-[Typenrad](sources/OstsatzTypenrad-Regular.ufo) and
-[Raster 80](sources/OstsatzRaster80-Regular.ufo).
+[Typenrad](sources/OstsatzTypenrad-Regular.ufo),
+[Raster 80](sources/OstsatzRaster80-Regular.ufo),
+[Kraftwerk](sources/OstsatzKraftwerk-Regular.ufo),
+[Stahlbau](sources/OstsatzStahlbau-Regular.ufo),
+[Mehrspur](sources/OstsatzMehrspur-Regular.ufo),
+[Register](sources/OstsatzRegister-Regular.ufo) and
+[Lesesaal](sources/OstsatzLesesaal-Regular.ufo).
 Keep corresponding points in the same order across the Wegweiser masters.
 The build uses no scans or third-party fonts.
 
@@ -86,7 +131,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The default build compiles the UFOs into `fonts/`. The specimen script
 uses those binaries to render the PDF and the image above.
 
-**Regenerating sources overwrites all five UFO masters and the designspace.**
+**Regenerating sources overwrites all ten UFO masters and the designspace.**
 Save any manual edits first. To change the drawings programmatically,
 edit the relevant files and run `.venv/bin/python build.py --generate`
 in place of the default build.
@@ -96,7 +141,11 @@ in place of the default build.
 | [draw.py](draw.py) and [symbols.py](symbols.py) | Wegweiser curves and symbols |
 | [screen_letters.py](screen_letters.py) and [screen.py](screen.py) | Bildfunk bitmaps, accents and contour generation |
 | [typenrad.py](typenrad.py) and [raster80.py](raster80.py) | Monospaced outlines, bitmap masks and terminal graphics |
-| [build.py](build.py) | Font metadata, Wegweiser kerning and exports |
+| [kraftwerk.py](kraftwerk.py) and [stahlbau.py](stahlbau.py) | Poster lettering and spacing |
+| [mehrspur.py](mehrspur.py) | Triple-line capitals, figures and symbols |
+| [text_faces.py](text_faces.py) | Register and Lesesaal drawings built on Wegweiser |
+| [build.py](build.py) | Font metadata, kerning for the text families and exports |
+| [specimen.py](specimen.py) | Nine-page PDF and cover image |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 
 ## License

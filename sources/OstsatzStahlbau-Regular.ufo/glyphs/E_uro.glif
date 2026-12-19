@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Euro" format="2">
+  <advance width="707"/>
+  <unicode hex="20AC"/>
+  <outline>
+    <contour>
+      <point x="103" y="258" type="line"/>
+      <point x="298" y="0" type="line"/>
+      <point x="673" y="0" type="line"/>
+      <point x="673" y="158" type="line"/>
+      <point x="406" y="158" type="line"/>
+      <point x="297" y="303" type="line"/>
+      <point x="297" y="407" type="line"/>
+      <point x="405" y="552" type="line"/>
+      <point x="673" y="552" type="line"/>
+      <point x="673" y="710" type="line"/>
+      <point x="305" y="710" type="line"/>
+      <point x="103" y="444" type="line"/>
+    </contour>
+    <contour>
+      <point x="24" y="221" type="line"/>
+      <point x="526" y="221" type="line"/>
+      <point x="526" y="318" type="line"/>
+      <point x="24" y="318" type="line"/>
+    </contour>
+    <contour>
+      <point x="24" y="393" type="line"/>
+      <point x="526" y="393" type="line"/>
+      <point x="526" y="490" type="line"/>
+      <point x="24" y="490" type="line"/>
+    </contour>
+  </outline>
+</glyph>

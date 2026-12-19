@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Imacron" format="2">
+  <advance width="412"/>
+  <unicode hex="012A"/>
+  <outline>
+    <contour>
+      <point x="159" y="710" type="line"/>
+      <point x="125" y="710" type="line"/>
+      <point x="125" y="0" type="line"/>
+      <point x="159" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="223" y="0" type="line"/>
+      <point x="223" y="710" type="line"/>
+      <point x="189" y="710" type="line"/>
+      <point x="189" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="287" y="0" type="line"/>
+      <point x="287" y="710" type="line"/>
+      <point x="253" y="710" type="line"/>
+      <point x="253" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="54" y="794" type="line"/>
+      <point x="358" y="794" type="line"/>
+      <point x="358" y="815" type="line"/>
+      <point x="54" y="815" type="line"/>
+    </contour>
+    <contour>
+      <point x="54" y="834" type="line"/>
+      <point x="358" y="834" type="line"/>
+      <point x="358" y="856" type="line"/>
+      <point x="54" y="856" type="line"/>
+    </contour>
+    <contour>
+      <point x="358" y="875" type="line"/>
+      <point x="358" y="896" type="line"/>
+      <point x="54" y="896" type="line"/>
+      <point x="54" y="875" type="line"/>
+    </contour>
+  </outline>
+</glyph>

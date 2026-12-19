@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udieresis" format="2">
+  <advance width="580"/>
+  <unicode hex="00FC"/>
+  <outline>
+    <contour>
+      <point x="560" y="544" type="line"/>
+      <point x="313" y="544" type="line"/>
+      <point x="313" y="238" type="line" smooth="yes"/>
+      <point x="313" y="206"/>
+      <point x="309" y="192"/>
+      <point x="290" y="192" type="curve" smooth="yes"/>
+      <point x="270" y="192"/>
+      <point x="266" y="206"/>
+      <point x="266" y="238" type="curve" smooth="yes"/>
+      <point x="266" y="544" type="line"/>
+      <point x="20" y="544" type="line"/>
+      <point x="20" y="173" type="line" smooth="yes"/>
+      <point x="20" y="59"/>
+      <point x="74" y="-10"/>
+      <point x="181" y="-10" type="curve" smooth="yes"/>
+      <point x="235" y="-10"/>
+      <point x="284" y="17"/>
+      <point x="306" y="61" type="curve"/>
+      <point x="313" y="0" type="line"/>
+      <point x="560" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="124" y="679" type="curve" smooth="yes"/>
+      <point x="124" y="625"/>
+      <point x="141" y="608"/>
+      <point x="196" y="608" type="curve" smooth="yes"/>
+      <point x="251" y="608"/>
+      <point x="268" y="625"/>
+      <point x="268" y="679" type="curve" smooth="yes"/>
+      <point x="268" y="733"/>
+      <point x="251" y="750"/>
+      <point x="196" y="750" type="curve" smooth="yes"/>
+      <point x="141" y="750"/>
+      <point x="124" y="733"/>
+    </contour>
+    <contour>
+      <point x="312" y="679" type="curve" smooth="yes"/>
+      <point x="312" y="625"/>
+      <point x="329" y="608"/>
+      <point x="384" y="608" type="curve" smooth="yes"/>
+      <point x="439" y="608"/>
+      <point x="456" y="625"/>
+      <point x="456" y="679" type="curve" smooth="yes"/>
+      <point x="456" y="733"/>
+      <point x="439" y="750"/>
+      <point x="384" y="750" type="curve" smooth="yes"/>
+      <point x="329" y="750"/>
+      <point x="312" y="733"/>
+    </contour>
+  </outline>
+</glyph>

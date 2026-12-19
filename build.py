@@ -12,6 +12,10 @@ from ufo2ft import compileTTF, compileVariableTTF
 from ufoLib2 import Font
 
 from draw import master
+from kraftwerk import master as kraftwerk
+from mehrspur import master as mehrspur
+from stahlbau import master as stahlbau
+from text_faces import lesesaal, register
 
 FAMILY = "Ostsatz Wegweiser"
 STEM = FAMILY.replace(" ", "")
@@ -21,6 +25,14 @@ TYPENRAD = "Ostsatz Typenrad"
 TYPENRAD_STEM = TYPENRAD.replace(" ", "")
 PIXEL = "Ostsatz Raster 80"
 PIXEL_STEM = PIXEL.replace(" ", "")
+# Drawing, x-height, optional scale for the shared kerning pairs.
+PRINT_FAMILIES = {
+    "Kraftwerk": (kraftwerk, 544, None),
+    "Stahlbau": (stahlbau, 710, None),
+    "Mehrspur": (mehrspur, 710, None),
+    "Register": (register, 548, 0.68),
+    "Lesesaal": (lesesaal, 510, 0.85),
+}
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
 SOURCES = ROOT / "sources"
@@ -28,7 +40,7 @@ OUT = ROOT / "fonts"
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1797638400")
 
 
-def kern(font):
+def kern(font, scale=1):
     # Apply the same pairs to accented letters of the same shape.
     groups = {}
     for g in font:
@@ -86,7 +98,7 @@ def kern(font):
             for b in right:
                 for l in groups[a]:
                     for r in groups[b]:
-                        font.kerning[l, r] = value
+                        font.kerning[l, r] = round(value * scale) if value < 0 else value
 
 
 def set_info(font, family, style, weight):
@@ -191,6 +203,18 @@ def generate_monospaced():
         font.save(SOURCES / (family.replace(" ", "") + "-Regular.ufo"), overwrite=True)
 
 
+def generate_print():
+    for family, (build, x_height, kern_scale) in PRINT_FAMILIES.items():
+        font = build()
+        set_info(font, f"Ostsatz {family}", "Regular", 400)
+        font.info.xHeight = x_height
+        if family == "Register":
+            font.info.openTypeOS2WidthClass = 3
+        if kern_scale is not None:
+            kern(font, kern_scale)
+        font.save(SOURCES / f"Ostsatz{family}-Regular.ufo", overwrite=True)
+
+
 def save(font, stem, style):
     font.recalcTimestamp = False
     font["head"].created = font["head"].modified = int(os.environ["SOURCE_DATE_EPOCH"]) + 2082844800
@@ -244,10 +268,10 @@ def compile_fonts():
 
 
 def compile_static():
-    for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM):
+    for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM, *("Ostsatz" + f for f in PRINT_FAMILIES)):
         font = Font.open(SOURCES / f"{stem}-Regular.ufo")
-        # Stroked paths in Typenrad contain quadratic segments.
-        options = {"overlapsBackend": "pathops"} if stem == TYPENRAD_STEM else {}
+        # Some stroked paths contain quadratic segments.
+        options = {"overlapsBackend": "pathops"} if stem not in (SCREEN_STEM, PIXEL_STEM) else {}
         save(compileTTF(font, removeOverlaps=True, **options), stem, "Regular")
 
 
@@ -263,5 +287,6 @@ if __name__ == "__main__":
         generate()
         generate_screen()
         generate_monospaced()
+        generate_print()
     compile_fonts()
     compile_static()

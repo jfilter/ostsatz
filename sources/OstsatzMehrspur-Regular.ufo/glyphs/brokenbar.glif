@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brokenbar" format="2">
+  <advance width="239"/>
+  <unicode hex="00A6"/>
+  <outline>
+    <contour>
+      <point x="57" y="307" type="line"/>
+      <point x="57" y="-70" type="line"/>
+      <point x="83" y="-70" type="line"/>
+      <point x="83" y="307" type="line"/>
+    </contour>
+    <contour>
+      <point x="106" y="307" type="line"/>
+      <point x="106" y="-70" type="line"/>
+      <point x="132" y="-70" type="line"/>
+      <point x="132" y="307" type="line"/>
+    </contour>
+    <contour>
+      <point x="155" y="-70" type="line"/>
+      <point x="181" y="-70" type="line"/>
+      <point x="181" y="307" type="line"/>
+      <point x="155" y="307" type="line"/>
+    </contour>
+    <contour>
+      <point x="57" y="770" type="line"/>
+      <point x="57" y="403" type="line"/>
+      <point x="83" y="403" type="line"/>
+      <point x="83" y="770" type="line"/>
+    </contour>
+    <contour>
+      <point x="106" y="770" type="line"/>
+      <point x="106" y="403" type="line"/>
+      <point x="132" y="403" type="line"/>
+      <point x="132" y="770" type="line"/>
+    </contour>
+    <contour>
+      <point x="155" y="403" type="line"/>
+      <point x="181" y="403" type="line"/>
+      <point x="181" y="770" type="line"/>
+      <point x="155" y="770" type="line"/>
+    </contour>
+  </outline>
+</glyph>

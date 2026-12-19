@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Acircumflex" format="2">
+  <advance width="664"/>
+  <unicode hex="00C2"/>
+  <outline>
+    <contour>
+      <point x="20" y="0" type="line"/>
+      <point x="303" y="0" type="line"/>
+      <point x="303" y="151" type="line"/>
+      <point x="361" y="151" type="line"/>
+      <point x="361" y="0" type="line"/>
+      <point x="644" y="0" type="line"/>
+      <point x="644" y="407" type="line" smooth="yes"/>
+      <point x="644" y="616"/>
+      <point x="533" y="722"/>
+      <point x="332" y="722" type="curve" smooth="yes"/>
+      <point x="131" y="722"/>
+      <point x="20" y="616"/>
+      <point x="20" y="407" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="303" y="332" type="line"/>
+      <point x="303" y="458" type="line" smooth="yes"/>
+      <point x="303" y="495"/>
+      <point x="310" y="510"/>
+      <point x="332" y="510" type="curve" smooth="yes"/>
+      <point x="354" y="510"/>
+      <point x="361" y="495"/>
+      <point x="361" y="458" type="curve" smooth="yes"/>
+      <point x="361" y="332" type="line"/>
+    </contour>
+    <contour>
+      <point x="163" y="782" type="line"/>
+      <point x="259" y="782" type="line"/>
+      <point x="332" y="855" type="line"/>
+      <point x="405" y="782" type="line"/>
+      <point x="501" y="782" type="line"/>
+      <point x="388" y="934" type="line"/>
+      <point x="275" y="934" type="line"/>
+    </contour>
+  </outline>
+</glyph>

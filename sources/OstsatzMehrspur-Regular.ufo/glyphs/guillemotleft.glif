@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="guillemotleft" format="2">
+  <advance width="656"/>
+  <unicode hex="00AB"/>
+  <outline>
+    <contour>
+      <point x="517" y="579" type="line"/>
+      <point x="284" y="347" type="line"/>
+      <point x="517" y="115" type="line"/>
+      <point x="534" y="132" type="line"/>
+      <point x="317" y="347" type="line"/>
+      <point x="534" y="562" type="line"/>
+    </contour>
+    <contour>
+      <point x="259" y="579" type="line"/>
+      <point x="26" y="347" type="line"/>
+      <point x="259" y="115" type="line"/>
+      <point x="276" y="132" type="line"/>
+      <point x="59" y="347" type="line"/>
+      <point x="276" y="562" type="line"/>
+    </contour>
+    <contour>
+      <point x="291" y="547" type="line"/>
+      <point x="89" y="347" type="line"/>
+      <point x="291" y="147" type="line"/>
+      <point x="307" y="163" type="line"/>
+      <point x="123" y="347" type="line"/>
+      <point x="307" y="531" type="line"/>
+    </contour>
+    <contour>
+      <point x="549" y="547" type="line"/>
+      <point x="347" y="347" type="line"/>
+      <point x="549" y="147" type="line"/>
+      <point x="565" y="163" type="line"/>
+      <point x="381" y="347" type="line"/>
+      <point x="565" y="531" type="line"/>
+    </contour>
+    <contour>
+      <point x="322" y="178" type="line"/>
+      <point x="339" y="195" type="line"/>
+      <point x="186" y="347" type="line"/>
+      <point x="339" y="499" type="line"/>
+      <point x="322" y="516" type="line"/>
+      <point x="153" y="347" type="line"/>
+    </contour>
+    <contour>
+      <point x="580" y="178" type="line"/>
+      <point x="597" y="195" type="line"/>
+      <point x="444" y="347" type="line"/>
+      <point x="597" y="499" type="line"/>
+      <point x="580" y="516" type="line"/>
+      <point x="411" y="347" type="line"/>
+    </contour>
+  </outline>
+</glyph>

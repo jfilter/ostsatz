@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Wegweiser, Bildfunk, Typenrad und Raster 80 ausprobieren</title>
+  <title>Ostsatz – Neun freie Schriftfamilien ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -26,6 +26,36 @@
       src: url("fonts/OstsatzRaster80-Regular.woff2") format("woff2");
       font-display: swap;
     }
+    @font-face {
+      font-family: "Ostsatz Kraftwerk";
+      src: url("fonts/OstsatzKraftwerk-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Stahlbau";
+      src: url("fonts/OstsatzStahlbau-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Mehrspur";
+      src: url("fonts/OstsatzMehrspur-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Register";
+      src: url("fonts/OstsatzRegister-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Lesesaal";
+      src: url("fonts/OstsatzLesesaal-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
       --paper: #f7f6f0;
@@ -34,6 +64,11 @@
       --cobalt: #123aa8;
       --plum: #732960;
       --pine: #056341;
+      --rust: #8c2432;
+      --steel: #235970;
+      --violet: #613aaa;
+      --olive: #536111;
+      --ochre: #855009;
       --rule: #a4a59e;
       --gutter: clamp(1.25rem, 3.6vw, 4rem);
       --ui: system-ui, sans-serif;
@@ -50,6 +85,11 @@
         --cobalt: #97b5ff;
         --plum: #f0a2ce;
         --pine: #8ef3bf;
+        --rust: #ff9d9f;
+        --steel: #86d5fa;
+        --violet: #c6b1ff;
+        --olive: #d1e487;
+        --ochre: #ffc077;
         --rule: #797e76;
       }
     }
@@ -69,6 +109,11 @@
     .bildfunk { --accent: var(--cobalt); --face: var(--bildfunk) }
     .typenrad { --accent: var(--plum); --face: var(--typenrad) }
     .raster80 { --accent: var(--pine); --face: var(--raster80) }
+    .kraftwerk { --accent: var(--rust); --face: "Ostsatz Kraftwerk", sans-serif }
+    .stahlbau { --accent: var(--steel); --face: "Ostsatz Stahlbau", sans-serif }
+    .mehrspur { --accent: var(--violet); --face: "Ostsatz Mehrspur", sans-serif }
+    .register { --accent: var(--olive); --face: "Ostsatz Register", sans-serif }
+    .lesesaal { --accent: var(--ochre); --face: "Ostsatz Lesesaal", sans-serif }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -88,15 +133,15 @@
     h1 svg { width: 1.52em; height: 1em; fill: var(--accent) }
     .families {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: .75rem;
-      --name-size: min(3.55vw, 3.9rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.45rem, .75vw, .75rem);
+      --name-size: min(4.35vw, 4.45rem);
     }
     .families label {
       color: var(--accent);
       border: 2px solid var(--accent);
       cursor: pointer;
-      padding: clamp(.7rem, 1.2vw, 1.4rem);
+      padding: clamp(.55rem, .8vw, .85rem) clamp(.55rem, 1.2vw, 1.25rem);
       font: 400 var(--name-size)/1.15 var(--face);
       overflow-wrap: anywhere;
     }
@@ -104,7 +149,7 @@
     .families label:has(:checked) { color: var(--paper); background: var(--accent) }
     .families label:hover { box-shadow: inset 0 0 0 1px currentColor }
     .families label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px }
-    .family-label { margin-bottom: clamp(.75rem, 2.4vw, 2.5rem); gap: .3rem }
+    .family-label { margin-bottom: clamp(.25rem, .55vw, .6rem); gap: .3rem }
     input[type=radio] { cursor: pointer; margin: 0; width: 1.18rem; height: 1.18rem; accent-color: var(--accent) }
     #warning { color: var(--accent); margin-top: 1.25rem }
     .toolbar { padding-top: .5rem }
@@ -132,7 +177,7 @@
       background: var(--paper);
       color: var(--ink);
       caret-color: var(--accent);
-      font: 580 17vw/1.25 var(--face);
+      font: 400 17vw/1.25 var(--face);
       overflow-wrap: anywhere;
       text-align: center;
     }
@@ -194,10 +239,15 @@
       margin-bottom: 1rem;
     }
     h3 { font-size: clamp(1.85rem, 2.7vw, 3.2rem); line-height: 1.15; margin: 0 0 .3em }
-    article p { font-size: clamp(1.15rem, 1.5vw, 1.65rem) }
+    article p { font-size: clamp(1.15rem, 1.5vw, 1.65rem); white-space: pre-line }
     .bildfunk h3, .raster80 h3 { font-size: 40px }
     body:not(.wegweiser) h3 { font-weight: 400 }
     body:not(.wegweiser) article p { font-size: 20px }
+    body:is(.kraftwerk, .stahlbau, .mehrspur) article p {
+      font-size: clamp(1.6rem, 2.4vw, 2.7rem);
+      line-height: 1.2;
+    }
+    .register article p { font-variant-numeric: tabular-nums; white-space: pre-wrap }
     .examples > * { min-width: 0; overflow-wrap: anywhere }
     .file { gap: .4rem; margin-bottom: .65rem; font-size: clamp(1.1rem, 1.6vw, 1.8rem) }
     .file span { display: flex; gap: .85rem }
@@ -239,6 +289,7 @@
     }
     pre:focus-visible { outline-color: currentColor }
     .detail { border-top: 1px solid #78847e; padding-top: .4em; font-size: 30px }
+    :is(.stahlbau, .mehrspur) .lowercase { display: none }
     .alphabet { border-top: 1px solid; padding-top: 1.25rem }
     .alphabet p {
       overflow-wrap: anywhere;
@@ -248,8 +299,6 @@
     }
     footer { border-top: 1px solid; margin-top: var(--gutter); padding: 1.25rem 0 1.75rem }
     @media (max-width: 60rem) {
-      .families { grid-template-columns: repeat(2, minmax(0, 1fr)); --name-size: min(6.6vw, 3rem) }
-      .family-label { margin-bottom: .75rem }
       .examples { grid-template-columns: 1fr 1.25fr }
       .pair { font-size: 22vw }
       .files { grid-column: 1 / -1 }
@@ -268,9 +317,14 @@
       .pair { aspect-ratio: 2; font-size: 36vw }
       .alphabet p { font-size: 6vw }
     }
+    @media (max-width: 32rem) {
+      .families { grid-template-columns: repeat(2, minmax(0, 1fr)); --name-size: 6vw }
+      .families label { padding: .4rem .5rem }
+      .families label:last-child { grid-column: 1 / -1 }
+      .family-label { font-size: .8rem }
+    }
     @media (max-width: 25rem) {
-      .families label { padding: .55rem }
-      .family-label, .toolbar, button { font-size: .8rem }
+      .toolbar, button { font-size: .8rem }
       .toolbar { gap: .3rem }
       .file { font-size: 1.25rem }
       .detail { font-size: 20px }
@@ -285,7 +339,7 @@
       </svg>
       Ostsatz
     </h1>
-    <p>Freie Schriften, inspiriert von der Typografie der DDR</p>
+    <p>Neun freie Entwürfe, inspiriert von der Typografie der DDR</p>
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
@@ -301,23 +355,58 @@
       <label class="bildfunk">
         <span class="family-label ui">
           02 / TV
-          <input type="radio" name="family" id="bildfunk" value="Bildfunk" data-unit="20">
+          <input type="radio" name="family" id="bildfunk" value="Bildfunk" data-unit="20" aria-describedby="bildfunk-note">
         </span>
         Bildfunk
       </label>
       <label class="typenrad">
         <span class="family-label ui">
           03 / Büro
-          <input type="radio" name="family" id="typenrad" value="Typenrad">
+          <input type="radio" name="family" id="typenrad" value="Typenrad" aria-describedby="typenrad-note">
         </span>
         Typenrad
       </label>
       <label class="raster80">
         <span class="family-label ui">
           04 / Pixel
-          <input type="radio" name="family" id="raster80" value="Raster 80" data-unit="10">
+          <input type="radio" name="family" id="raster80" value="Raster 80" data-unit="10" aria-describedby="raster80-note">
         </span>
         Raster 80
+      </label>
+      <label class="kraftwerk">
+        <span class="family-label ui">
+          05 / Plakat
+          <input type="radio" name="family" id="kraftwerk" value="Kraftwerk" aria-describedby="kraftwerk-note">
+        </span>
+        Kraftwerk
+      </label>
+      <label class="stahlbau">
+        <span class="family-label ui">
+          06 / Kanten
+          <input type="radio" name="family" id="stahlbau" value="Stahlbau" aria-describedby="stahlbau-note">
+        </span>
+        Stahlbau
+      </label>
+      <label class="mehrspur">
+        <span class="family-label ui">
+          07 / Linien
+          <input type="radio" name="family" id="mehrspur" value="Mehrspur" aria-describedby="mehrspur-note">
+        </span>
+        Mehrspur
+      </label>
+      <label class="register">
+        <span class="family-label ui">
+          08 / Liste
+          <input type="radio" name="family" id="register" value="Register" aria-describedby="register-note">
+        </span>
+        Register
+      </label>
+      <label class="lesesaal">
+        <span class="family-label ui">
+          09 / Text
+          <input type="radio" name="family" id="lesesaal" value="Lesesaal" aria-describedby="lesesaal-note">
+        </span>
+        Lesesaal
       </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
@@ -341,6 +430,11 @@
       <p id="bildfunk-note" hidden>Das Raster von Bildfunk ist bei Vielfachen von 20&nbsp;px besonders scharf.</p>
       <p id="typenrad-note" hidden>Die Schrift ist vom Typenrad Quadro 10/12 für die Erika 3004 aus Erfurt inspiriert. Alle Zeichen sind gleich breit.</p>
       <p id="raster80-note" hidden>Raster 80 wirkt bei Vielfachen von 10&nbsp;px besonders scharf.</p>
+      <p id="kraftwerk-note" hidden>Kraftwerk ist eine schwarze Plakatschrift. Anregung für den Entwurf gab eine unveröffentlichte Studie von Werner Schulze aus dem Jahr 1985.</p>
+      <p id="stahlbau-note" hidden>Stahlbau setzt alles in Versalien. Die schräg geschnittenen Ecken greifen eine Idee aus einer unveröffentlichten Studie von Fritz Richter aus dem Jahr 1985 auf.</p>
+      <p id="mehrspur-note" hidden>Mehrspur setzt alle Buchstaben als Versalien aus drei parallelen Linien. Erhard Kaiser arbeitete bei seiner Quadro von 1985 mit vier Linien.</p>
+      <p id="register-note" hidden>Register verbindet schmale, hohe Kleinbuchstaben mit gleich breiten Tabellenziffern. Als Anregung diente die Minima von Karl-Heinz Lange aus dem Jahr 1984.</p>
+      <p id="lesesaal-note" hidden>Lesesaal ist eine humanistische Schrift mit einem doppelstöckigen g. Vorbild für den Strichkontrast war Karl-Heinz Langes Publica von 1983.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
@@ -369,8 +463,7 @@
       <article>
         <h2 class="heading ui">Lesetext</h2>
         <h3>Frühverkehr</h3>
-        <p>Um sechs fährt die erste Straßenbahn über die Brücke. Ihr Licht zieht einen gelben Streifen über das Wasser.
-          Am Ufer klappt der Kioskbesitzer die Läden auf.</p>
+        <p>Um sechs fährt die erste Straßenbahn über die Brücke. Ihr Licht zieht einen gelben Streifen über das Wasser. Am Ufer klappt der Kioskbesitzer die Läden auf.</p>
       </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
@@ -418,12 +511,42 @@
             <a href="fonts/OstsatzRaster80-Regular.woff2" aria-label="WOFF2 Raster 80 Regular" download>WOFF2</a>
           </span>
         </p>
+        <p class="file" id="kraftwerk-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzKraftwerk-Regular.ttf" aria-label="TTF Kraftwerk Regular" download>TTF</a>
+            <a href="fonts/OstsatzKraftwerk-Regular.woff2" aria-label="WOFF2 Kraftwerk Regular" download>WOFF2</a>
+          </span>
+        </p>
+        <p class="file" id="stahlbau-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzStahlbau-Regular.ttf" aria-label="TTF Stahlbau Regular" download>TTF</a>
+            <a href="fonts/OstsatzStahlbau-Regular.woff2" aria-label="WOFF2 Stahlbau Regular" download>WOFF2</a>
+          </span>
+        </p>
+        <p class="file" id="mehrspur-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzMehrspur-Regular.ttf" aria-label="TTF Mehrspur Regular" download>TTF</a>
+            <a href="fonts/OstsatzMehrspur-Regular.woff2" aria-label="WOFF2 Mehrspur Regular" download>WOFF2</a>
+          </span>
+        </p>
+        <p class="file" id="register-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzRegister-Regular.ttf" aria-label="TTF Register Regular" download>TTF</a>
+            <a href="fonts/OstsatzRegister-Regular.woff2" aria-label="WOFF2 Register Regular" download>WOFF2</a>
+          </span>
+        </p>
+        <p class="file" id="lesesaal-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzLesesaal-Regular.ttf" aria-label="TTF Lesesaal Regular" download>TTF</a>
+            <a href="fonts/OstsatzLesesaal-Regular.woff2" aria-label="WOFF2 Lesesaal Regular" download>WOFF2</a>
+          </span>
+        </p>
       </section>
     </div>
     <section class="alphabet">
       <h2 class="ui">Zeichenauswahl</h2>
       <p>ABCDEFGHIJKLM<wbr>NOPQRSTUVWXYZÄÖÜẞ<br>
-        abcdefghijklm<wbr>nopqrstuvwxyzäöüß<br>
+        <span class="lowercase">abcdefghijklm<wbr>nopqrstuvwxyzäöüß<br></span>
         0123456789 € &amp; % „…“ ? ! <span style="white-space:nowrap">← ↑ → ↓</span></p>
     </section>
   </main>
@@ -436,6 +559,16 @@
     const size = document.querySelector('#size');
     const weight = document.querySelector('#weight');
     const pair = document.querySelector('#pair');
+    const readingTitle = document.querySelector('article h3');
+    const readingText = document.querySelector('article p');
+    const original = [readingTitle.textContent, readingText.textContent, 'Ag'];
+    const readings = {
+      kraftwerk: ['Frühlingsfest', '6. Mai ab 14 Uhr\nStadtpark\nEintritt frei', 'Kk'],
+      stahlbau: ['Werkhalle 7', 'Tor 4 →\nAnlieferung\nab 6 Uhr', 'AE'],
+      mehrspur: ['Spätfilm', 'Kino am Ring\nFreitag\n22 Uhr', 'MS'],
+      register: ['Abfahrten', '07:18    Erfurt\n08:34    Leipzig\n10:55    Dresden\n12:09    Görlitz', '17'],
+      lesesaal: ['Gegenlicht', 'Ein heller Fleck wandert über die Buchrücken. Als er die unterste Reihe erreicht, packt die Frau am Fenster ihre Hefte ein und geht.', 'ag']
+    };
     const families = document.querySelectorAll('[name=family]');
     const views = document.querySelectorAll('[data-view]');
     const comparison = document.querySelector('.comparison');
@@ -502,7 +635,10 @@
       const isMonospaced = family.id === 'typenrad' || family.id === 'raster80';
       comparison.hidden = !isMonospaced;
       if (isMonospaced) compare(view);
-      pair.textContent = isMonospaced ? '0O' : 'Ag';
+      const [title, text, letters] = readings[family.id] || original;
+      readingTitle.textContent = title;
+      readingText.textContent = text;
+      pair.textContent = isMonospaced ? '0O' : letters;
       const download = document.querySelector('#download');
       download.href = document.querySelector('#' + family.id + '-files a').href;
       download.setAttribute('aria-label', 'TTF laden für ' + family.value);

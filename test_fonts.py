@@ -3,6 +3,9 @@
 import itertools
 import unittest
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import pathops
 import uharfbuzz as hb
@@ -12,6 +15,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
+import specimen
 from build import (
     FAMILY,
     OUT,
@@ -24,6 +28,8 @@ from build import (
 )
 from raster80 import ART, BLOCK, BOX, grid
 from screen import CELL, bitmaps, outline
+
+PRINT_FAMILIES = ("Kraftwerk", "Stahlbau", "Mehrspur", "Register", "Lesesaal")
 
 
 def shaped(font, text, kerning=True):
@@ -66,6 +72,7 @@ class Typeface(unittest.TestCase):
                 (SCREEN_STEM, SCREEN, ["Regular"]),
                 (TYPENRAD_STEM, "Ostsatz Typenrad", ["Regular"]),
                 (PIXEL_STEM, "Ostsatz Raster 80", ["Regular"]),
+                *((f"Ostsatz{n}", f"Ostsatz {n}", ["Regular"]) for n in PRINT_FAMILIES),
             ]:
                 for style in styles:
                     names = TTFont(OUT / f"{stem}-{style}.{ext}")["name"]
@@ -143,6 +150,132 @@ class Typeface(unittest.TestCase):
                         shaped(font, "TAV Äußere"), shaped(self.font(style), "TAV Äußere")
                     )
         self.assertTrue(all(a < b for a, b in itertools.pairwise(areas)))
+
+
+class PrintFamilies(unittest.TestCase):
+    def font(self, family, ext="ttf"):
+        return TTFont(OUT / f"Ostsatz{family}-Regular.{ext}")
+
+    def test_formats_and_coverage(self):
+        required = set(self.font("Wegweiser").getBestCmap())
+        self.assertEqual(len(required), 287)
+        for family in PRINT_FAMILIES:
+            desktop = self.font(family)
+            web = self.font(family, "woff2")
+            with self.subTest(family=family):
+                self.assertEqual(set(desktop.getBestCmap()), required)
+                self.assertEqual(web.getBestCmap(), desktop.getBestCmap())
+                self.assertEqual(web["hmtx"].metrics, desktop["hmtx"].metrics)
+                for f in (desktop, web):
+                    self.assertEqual(f["name"].getDebugName(6), f"Ostsatz{family}-Regular")
+                    self.assertIn("Open Font License", f["name"].getDebugName(13))
+                    self.assertEqual(f["OS/2"].fsType, 0)
+                    self.assertEqual(f["OS/2"].usWeightClass, 400)
+                    self.assertNotIn("fvar", f)
+                    self.assertEqual(f["OS/2"].sxHeight, f["glyf"]["x"].yMax)
+                for code, key in desktop.getBestCmap().items():
+                    g = desktop["glyf"][key]
+                    self.assertEqual(g, web["glyf"][key], key)
+                    self.assertGreater(desktop["hmtx"][key][0], 0, key)
+                    if chr(code).isspace():
+                        self.assertEqual(g.numberOfContours, 0, key)
+                        continue
+                    self.assertGreater(g.numberOfContours, 0, key)
+                    self.assertTrue(
+                        desktop["hhea"].descent <= g.yMin < g.yMax <= desktop["hhea"].ascent, key
+                    )
+                    self.assertLess(g.xMin, g.xMax, key)
+                    start = 0
+                    for end in g.endPtsOfContours:
+                        self.assertGreaterEqual(len(set(g.coordinates[start : end + 1])), 3, key)
+                        start = end + 1
+                for c in "Ľľ":
+                    hook = desktop["glyf"][desktop.getBestCmap()[ord(c)]]
+                    self.assertLess(hook.yMax, 770, c)
+                    self.assertEqual(hook.numberOfContours, 6 if family == "Mehrspur" else 2, c)
+
+    def test_shaping(self):
+        for family in PRINT_FAMILIES:
+            with self.subTest(family=family):
+                font = self.font(family)
+                self.assertEqual(shaped(font, "äöü"), shaped(font, "a\u0308o\u0308u\u0308"))
+                self.assertEqual(shaped(font, "\u0378")[0][0], 0)
+                self.assertTrue(
+                    all(gid and width > 0 for gid, width in shaped(font, "Grüße, ÖL – ẞ → 9 €"))
+                )
+                self.assertEqual(len({adv for _, adv in shaped(font, "0123456789")}), 1)
+                for c in "äörkg":
+                    lower, upper = [
+                        font["glyf"][font.getBestCmap()[ord(k)]] for k in (c, c.upper())
+                    ]
+                    self.assertEqual(lower == upper, family in ("Stahlbau", "Mehrspur"))
+
+    def test_designs(self):
+        def width(name):
+            return sum(
+                advance for _, advance in shaped(self.font(name), "Zentrale Auskunft 06 73 42")
+            )
+
+        self.assertLess(width("Register"), 0.86 * width("Wegweiser"))
+        self.assertGreater(width("Lesesaal"), 1.15 * width("Register"))
+        self.assertEqual(self.font("Lesesaal")["glyf"]["g"].numberOfContours, 3)
+        self.assertEqual(self.font("Register")["glyf"]["g"].numberOfContours, 2)
+        self.assertEqual(self.font("Mehrspur")["glyf"]["O"].numberOfContours, 6)
+        for family in ("Register", "Lesesaal"):
+            f = self.font(family)
+            self.assertLess(shaped(f, "To")[0][1], shaped(f, "To", False)[0][1])
+            self.assertEqual(shaped(f, "nn"), shaped(f, "nn", False))
+        for family in ("Kraftwerk", "Register"):
+            font = ImageFont.truetype(OUT / f"Ostsatz{family}-Regular.ttf", 80)
+            self.assertEqual(len({bytes(font.getmask(c)) for c in "Il1"}), 3)
+
+    def test_clearance(self):
+        for family in PRINT_FAMILIES:
+            font = self.font(family)
+            glyphs = font.getGlyphSet()
+            for pair in ("AV", "ÄV", "To", "Ta", "fr", "f!", "(j", "nn", "rg", "f\\", "\\_"):
+                with self.subTest(family=family, pair=pair):
+                    left, right = pathops.Path(), pathops.Path()
+                    for c, path in zip(pair, (left, right)):
+                        glyphs[font.getBestCmap()[ord(c)]].draw(path.getPen())
+                    shifted = right.transform(translateX=shaped(font, pair)[0][1])
+                    self.assertEqual(pathops.op(left, shifted, pathops.PathOp.INTERSECTION).area, 0)
+
+
+class Specimen(unittest.TestCase):
+    def test_print_pages(self):
+        pages = {}
+        draw = specimen.line
+
+        def record(pdf, x, top, text, size, style="Regular", *args, **kwargs):
+            pages.setdefault(pdf.getPageNumber(), []).append((style, text))
+            draw(pdf, x, top, text, size, style, *args, **kwargs)
+
+        with TemporaryDirectory() as tmp, patch.object(specimen, "ROOT", Path(tmp)):
+            with patch.object(specimen, "line", record):
+                specimen.main()
+            self.assertTrue((Path(tmp) / "Ostsatz.pdf").read_bytes().startswith(b"%PDF-"))
+            with Image.open(Path(tmp) / "Ostsatz.png") as cover:
+                self.assertEqual(cover.size, (2160, 1080))
+        self.assertEqual(set(pages), set(range(1, 10)))
+        for number, family in enumerate(PRINT_FAMILIES, 5):
+            lines = pages[number]
+            self.assertIn(("Bold", f"Ostsatz {family}"), lines)
+            self.assertIn(("Medium", f"{number:02} / 09"), lines)
+            self.assertEqual({style for style, _ in lines} & set(PRINT_FAMILIES), {family})
+        with self.assertRaisesRegex(ValueError, "missing glyphs"):
+            specimen.shape("A\u0378", "Register", 12)
+        with self.assertRaisesRegex(ValueError, "Outside the text area"):
+            specimen.line(None, specimen.RIGHT, 100, "Too wide", 24, "Lesesaal")
+
+    def test_missing_fonts(self):
+        with TemporaryDirectory() as tmp, patch.object(specimen, "ROOT", Path(tmp)):
+            paths = {name: Path(tmp) / f"{name}.ttf" for name in PRINT_FAMILIES}
+            with patch.dict(specimen.PATHS, paths), self.assertRaises(SystemExit) as exc:
+                specimen.main()
+            for path in paths.values():
+                self.assertIn(path.name, str(exc.exception))
+            self.assertFalse(list(Path(tmp).iterdir()))
 
 
 class Bildfunk(unittest.TestCase):

@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Atilde" format="2">
+  <advance width="664"/>
+  <unicode hex="00C3"/>
+  <outline>
+    <contour>
+      <point x="20" y="0" type="line"/>
+      <point x="303" y="0" type="line"/>
+      <point x="303" y="151" type="line"/>
+      <point x="361" y="151" type="line"/>
+      <point x="361" y="0" type="line"/>
+      <point x="644" y="0" type="line"/>
+      <point x="644" y="407" type="line" smooth="yes"/>
+      <point x="644" y="616"/>
+      <point x="533" y="722"/>
+      <point x="332" y="722" type="curve" smooth="yes"/>
+      <point x="131" y="722"/>
+      <point x="20" y="616"/>
+      <point x="20" y="407" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="303" y="332" type="line"/>
+      <point x="303" y="458" type="line" smooth="yes"/>
+      <point x="303" y="495"/>
+      <point x="310" y="510"/>
+      <point x="332" y="510" type="curve" smooth="yes"/>
+      <point x="354" y="510"/>
+      <point x="361" y="495"/>
+      <point x="361" y="458" type="curve" smooth="yes"/>
+      <point x="361" y="332" type="line"/>
+    </contour>
+    <contour>
+      <point x="161" y="806" type="curve"/>
+      <point x="227" y="806" type="line"/>
+      <point x="232" y="835"/>
+      <point x="243" y="849"/>
+      <point x="263" y="849" type="curve" smooth="yes"/>
+      <point x="298" y="849"/>
+      <point x="364" y="797"/>
+      <point x="414" y="797" type="curve" smooth="yes"/>
+      <point x="475" y="797"/>
+      <point x="501" y="844"/>
+      <point x="505" y="909" type="curve"/>
+      <point x="439" y="909" type="line"/>
+      <point x="436" y="877"/>
+      <point x="427" y="861"/>
+      <point x="404" y="861" type="curve" smooth="yes"/>
+      <point x="372" y="861"/>
+      <point x="307" y="914"/>
+      <point x="254" y="914" type="curve" smooth="yes"/>
+      <point x="195" y="914"/>
+      <point x="165" y="880"/>
+    </contour>
+  </outline>
+</glyph>
