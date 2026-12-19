@@ -126,9 +126,6 @@
       flex-wrap: wrap;
     }
     header { padding: 1.15rem 0 }
-    #filter-mono { border-top: 1px solid var(--rule); padding: .8rem 0 }
-    #filter-mono.highlight { border: 2px solid var(--plum); padding: 1rem; margin-bottom: 1rem }
-    #filter-mono a { color: var(--plum); font-weight: 650 }
     h1 { display: flex; align-items: center; gap: .7rem; font: 650 1.9rem/1.2 var(--wegweiser) }
     h1 svg { width: 1.52em; height: 1em; fill: var(--accent) }
     .families {
@@ -172,7 +169,7 @@
       border: none;
       border-radius: 0;
       resize: none;
-      margin: .5rem 0 1.8rem;
+      margin: .5rem 0;
       padding: 0;
       background: var(--paper);
       color: var(--ink);
@@ -181,6 +178,16 @@
       overflow-wrap: anywhere;
       text-align: center;
     }
+    .sentence {
+      margin: 0 auto clamp(1.25rem, 3vw, 3rem);
+      text-align: center;
+      text-wrap: balance;
+      font-size: clamp(1.5rem, 3.25vw, 3.5rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .bildfunk .sentence { font-size: 40px }
+    .raster80 .sentence { font-size: 50px }
     .controls {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -216,19 +223,22 @@
       input[type=range] { appearance: auto }
       .families label:has(:checked) { border-color: Highlight }
     }
-    .examples {
+    .examples, article {
       display: grid;
-      grid-template-columns: 1fr 1.15fr 1fr;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
       gap: var(--gutter);
       align-items: start;
-      margin-block: var(--gutter);
     }
+    .examples { margin-block: var(--gutter) }
+    article { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) }
+    figure { margin: 0 }
+    figcaption { margin-top: 1rem }
     .pair {
       display: grid;
       place-items: center;
       color: var(--paper);
       background: var(--accent);
-      font-size: min(14vw, 15rem);
+      font-size: min(10vw, 10.5rem);
       line-height: 1;
       aspect-ratio: 1.2;
       padding-bottom: .07em;
@@ -239,15 +249,25 @@
       margin-bottom: 1rem;
     }
     h3 { font-size: clamp(1.85rem, 2.7vw, 3.2rem); line-height: 1.15; margin: 0 0 .3em }
-    article p { font-size: clamp(1.15rem, 1.5vw, 1.65rem); white-space: pre-line }
+    .reading { font-size: clamp(1.125rem, 1.55vw, 1.6rem); line-height: 1.5 }
+    .reading p { text-wrap: pretty; hyphens: auto }
+    .reading p + p { margin-top: .8em }
+    .lesesaal .reading { font-size: clamp(1.25rem, 1.7vw, 1.85rem) }
+    :is(.bildfunk, .typenrad, .raster80) .reading { font-size: 20px }
     .bildfunk h3, .raster80 h3 { font-size: 40px }
     body:not(.wegweiser) h3 { font-weight: 400 }
-    body:not(.wegweiser) article p { font-size: 20px }
-    body:is(.kraftwerk, .stahlbau, .mehrspur) article p {
-      font-size: clamp(1.6rem, 2.4vw, 2.7rem);
-      line-height: 1.2;
+    .poster { font-size: clamp(1.45rem, 2.1vw, 2.25rem); line-height: 1.18 }
+    .poster h3 { font-size: 1.45em }
+    .poster p + p {
+      border-top: 1px solid var(--rule);
+      margin-top: .55em;
+      padding-top: .55em;
     }
-    .register article p { font-variant-numeric: tabular-nums; white-space: pre-wrap }
+    .poster span { color: var(--accent) }
+    .reading table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+    .reading :is(th, td) { text-align: left; padding: .2em 0; border-bottom: 1px solid var(--rule) }
+    .reading th { color: var(--accent); font-weight: 400 }
+    .reading :is(th, td):last-child { text-align: right }
     .examples > * { min-width: 0; overflow-wrap: anywhere }
     .file { gap: .4rem; margin-bottom: .65rem; font-size: clamp(1.1rem, 1.6vw, 1.8rem) }
     .file span { display: flex; gap: .85rem }
@@ -299,9 +319,8 @@
     }
     footer { border-top: 1px solid; margin-top: var(--gutter); padding: 1.25rem 0 1.75rem }
     @media (max-width: 60rem) {
-      .examples { grid-template-columns: 1fr 1.25fr }
-      .pair { font-size: 22vw }
-      .files { grid-column: 1 / -1 }
+      .examples { grid-template-columns: 1fr }
+      .pair { font-size: 14vw }
       .file { font-size: 1.6rem }
       .panels { grid-template-columns: minmax(0, 1fr) }
     }
@@ -312,9 +331,14 @@
       .switches { gap: .9rem }
       .controls { grid-template-columns: 1fr; gap: .5rem }
       .control label { min-width: 4rem }
-      textarea { margin-block: 1rem 1.75rem }
-      .examples { grid-template-columns: 1fr }
-      .pair { aspect-ratio: 2; font-size: 36vw }
+      textarea { margin-block: 1rem .5rem }
+      .bildfunk .sentence { font-size: 20px }
+      .raster80 .sentence { font-size: 30px }
+      article { grid-template-columns: 1fr }
+      figure { display: grid; grid-template-columns: 30% 1fr; gap: 1rem; align-items: center }
+      figcaption { margin-top: 0 }
+      .pair { font-size: 13vw; aspect-ratio: 1 }
+      .poster h3 { font-size: 1.25em }
       .alphabet p { font-size: 6vw }
     }
     @media (max-width: 32rem) {
@@ -343,7 +367,6 @@
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
-    <p class="ui" id="filter-mono">Ostsatz Terminal heißt jetzt <a href="https://github.com/jfilter/filter-mono">Filter Mono</a> und hat ein eigenes Projekt auf GitHub.</p>
     <div class="families" role="radiogroup" aria-label="Schriftfamilie">
       <label class="wegweiser">
         <span class="family-label ui">
@@ -416,6 +439,7 @@
       <button type="button" id="reset">Zurücksetzen</button>
     </div>
     <textarea id="sample" rows="1" spellcheck="false" autocapitalize="off">Typografie</textarea>
+    <p class="sentence">Kurz vor fünf legt die letzte Fähre ab.</p>
     <div class="controls ui">
       <div class="control">
         <label for="size">Größe</label>
@@ -459,11 +483,143 @@
       </div>
     </section>
     <div class="examples">
-      <p class="pair" id="pair" aria-hidden="true">Ag</p>
-      <article>
-        <h2 class="heading ui">Lesetext</h2>
-        <h3>Frühverkehr</h3>
-        <p>Um sechs fährt die erste Straßenbahn über die Brücke. Ihr Licht zieht einen gelben Streifen über das Wasser. Am Ufer klappt der Kioskbesitzer die Läden auf.</p>
+      <article id="wegweiser-reading">
+        <figure>
+          <p class="pair" aria-hidden="true">Ag</p>
+          <figcaption class="ui">Gert Wunderlichs Maxima gab den Anstoß zu Wegweiser. Beim kleinen g bleibt der Bogen unter der Zeile offen. Das l hat einen kurzen Fuß.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Stadtansicht</h2>
+          <h3>Frühverkehr</h3>
+          <p>Um sechs fährt die erste Straßenbahn über die Brücke. Ihr Licht zieht einen gelben Streifen über das Wasser. Am Ufer klappt der Kioskbesitzer die Läden auf.</p>
+          <p>Die Frau mit dem großen Koffer steht schon seit zehn Minuten an der Haltestelle. Gestern fuhr die Linie 8 noch zum Bahnhof. Heute zeigt ein Pfeil aus weißer Kreide um die Ecke.</p>
+          <p>Sie folgt ihm durch einen Torbogen, über den Hof der Druckerei und bis zur nächsten Straße. Dort wartet die Acht. Der Fahrer hält ihr die Tür auf und hebt den Koffer die drei Stufen hinauf.</p>
+        </div>
+      </article>
+      <article id="bildfunk-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">Rg</p>
+          <figcaption class="ui">Für das DDR-Fernsehen entwarf Axel Bertram die Videtur. Bei Bildfunk sitzen die kurzen Serifen und beide Bögen des g auf einem Raster aus 20 Einheiten.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Fernsehprogramm</h2>
+          <h3>Am Abend</h3>
+          <p>18.45 Uhr · Zwischen den Inseln<br>Eine Woche lang fährt die Kamera auf dem kleinen Postschiff mit. Vor Rügen nimmt der Kapitän drei Fahrräder, einen Korb Eier und ein Klavier an Bord.</p>
+          <p>19.30 Uhr · Das Wetter<br>Nachts an der Küste stellenweise Nebel. Im Süden klart es auf. Die Temperaturen sinken auf 8 bis 12 °C.</p>
+          <p>20.00 Uhr · Film ab!<br>Ein Platz im Parkett. Spielfilm in Schwarzweiß mit Musik aus dem Großen Sendesaal.</p>
+        </div>
+      </article>
+      <article id="typenrad-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">0O</p>
+          <figcaption class="ui">Auf der Schreibmaschine rückt der Wagen nach jedem Anschlag gleich weit vor. In Typenrad braucht ein i so viel Platz wie ein M. Der Strich kennzeichnet die Null.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Durchschlag eines Briefs</h2>
+          <h3>Fundsache</h3>
+          <p>Erfurt, 12. Oktober 1989<br>Betreff: Koffer Nr. 018</p>
+          <p>Liebe Kolleginnen und Kollegen,</p>
+          <p>heute früh ist bei uns ein grauer Koffer aus dem Zug eingetroffen. Darin liegen eine Schreibmaschine und zwei Farbbänder. Am Griff hängt ein Zettel mit der Aufschrift „Bühne links“.</p>
+          <p>Gehört die Maschine zu eurem neuen Stück? Wir schicken sie gern mit dem Abendzug zurück. Gebt uns bitte bis 16 Uhr Bescheid.</p>
+          <p>Mit besten Grüßen<br>Die Gepäckaufbewahrung</p>
+        </div>
+      </article>
+      <article id="raster80-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">0O</p>
+          <figcaption class="ui">Die 80 Spalten des KC 85 mit D004 waren die Anregung. Auf einem Bildschirm mit 640 Pixeln Breite passen bei 20 px Schriftgröße genau 80 Zeichen in eine Zeile.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Bildschirmprotokoll</h2>
+          <h3>Die Sternwarte</h3>
+          <p>22:04:17  SYSTEM BEREIT<br>Messplatz 03 · Kuppel West<br>Speicher frei: 28 672 Byte</p>
+          <p>&gt; LADE NACHT.TXT<br>21:45  Wolken ziehen nach Osten.<br>21:58  Der Mond steht tief über dem Dach der Schule.<br>22:02  Die ersten Sterne erscheinen im Sucher.</p>
+          <p>&gt; NOTIZ ANFÜGEN<br>22:09  Ein heller Punkt bewegt sich durch das Bild. Wir zählen fünf Sekunden, dann ist er weg.</p>
+          <p>&gt; SPEICHERN<br>NACHT.TXT gesichert ✓<br>Weitere Eingabe? [J/N]</p>
+        </div>
+      </article>
+      <article id="kraftwerk-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">Kk</p>
+          <figcaption class="ui">Die Rundungen von o und D lassen nur einen schmalen Spalt frei. Schau beim Wort „Konzert“ auf die hellen Stellen zwischen den kräftigen Strichen.</figcaption>
+        </figure>
+        <div class="reading poster">
+          <h2 class="heading ui">Veranstaltungsplakat</h2>
+          <h3>Frühlingsfest</h3>
+          <p>6. Mai im Stadtpark<br>Eintritt frei</p>
+          <p><span>14 Uhr</span> · Große Wiese<br>Die fliegenden Fische<br>Drachenbau für Kinder</p>
+          <p><span>17 Uhr</span> · Am Teich<br>Konzert für zwölf Blechbläser und eine Pauke</p>
+          <p><span>20 Uhr</span> · Tanz am Kiosk<br>Platten mitbringen!</p>
+        </div>
+      </article>
+      <article id="stahlbau-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">AE</p>
+          <figcaption class="ui">Beim A knickt der linke Schenkel auf Höhe des Querstrichs ab. Beim E verbinden zwei Schrägen die kurze linke Kante mit dem oberen und unteren Balken.</figcaption>
+        </figure>
+        <div class="reading poster">
+          <h2 class="heading ui">Wegweiser auf dem Werkgelände</h2>
+          <h3>Werkhalle 7</h3>
+          <p><span>Tor 4 →</span><br>Anlieferung ab 6 Uhr<br>Rampen 01 bis 08</p>
+          <p><span>Hof Süd ←</span><br>Stahl und Blech<br>Zuschnitt · Montage</p>
+          <p><span>Aufgang B ↑</span><br>Zeichensaal im 1. OG<br>Brücke zur Halle 12</p>
+          <p><span>Am Wasserturm →</span><br>Speisesaal und Kiosk</p>
+        </div>
+      </article>
+      <article id="mehrspur-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">MS</p>
+          <figcaption class="ui">Beim M laufen die drei Spuren über zwei gleich hohe Bögen. Beim S wechseln sie auf halber Höhe die Richtung. Am besten sieht man das in großen Titeln.</figcaption>
+        </figure>
+        <div class="reading poster">
+          <h2 class="heading ui">Kinoprogramm</h2>
+          <h3>Spätfilm</h3>
+          <p>Kino am Ring<br>Reihe 7 · Platz 12</p>
+          <p><span>Freitag · 22 Uhr</span><br>Musik im Tunnel<br>35 mm · Stereo</p>
+          <p><span>Samstag · 23 Uhr</span><br>Die letzte Fähre<br>Ein Film in Farbe</p>
+          <p><span>Sonntag · 21 Uhr</span><br>Orbit aus Glas<br>Mit Live-Musik</p>
+        </div>
+      </article>
+      <article id="register-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">17</p>
+          <figcaption class="ui">Die 1 hat einen breiten Fuß, die 4 ist oben offen. Vergleiche die Minuten in der ersten Spalte. Auch die schmale 1 hält die übrigen Ziffern an ihrem Platz.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Musterfahrplan</h2>
+          <h3 id="departures">Abfahrten</h3>
+          <table aria-labelledby="departures">
+            <thead>
+              <tr><th scope="col">Zeit</th><th scope="col">Zug</th><th scope="col">Ziel</th><th scope="col">Gleis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>07:18</td><td>RE 11</td><td>Erfurt</td><td>04</td></tr>
+              <tr><td>07:26</td><td>RB 24</td><td>Freiberg</td><td>12</td></tr>
+              <tr><td>07:49</td><td>RE 03</td><td>Jena</td><td>08</td></tr>
+              <tr><td>08:01</td><td>S 5</td><td>Zwickau</td><td>03</td></tr>
+              <tr><td>08:34</td><td>RE 16</td><td>Leipzig</td><td>11</td></tr>
+              <tr><td>09:07</td><td>RB 30</td><td>Grimma</td><td>07</td></tr>
+              <tr><td>09:51</td><td>RE 02</td><td>Halle (Saale)</td><td>01</td></tr>
+              <tr><td>10:55</td><td>RE 50</td><td>Dresden</td><td>09</td></tr>
+              <tr><td>11:12</td><td>RB 18</td><td>Döbeln</td><td>06</td></tr>
+              <tr><td>12:09</td><td>RE 21</td><td>Görlitz</td><td>15</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <article id="lesesaal-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">ag</p>
+          <figcaption class="ui">Beim a setzt der Bogen mit einem schrägen Schnitt an. Beim g schließt sich unter der Zeile eine zweite Schleife. Beide Formen stecken im Wort „Eingang“.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Kurzgeschichte</h2>
+          <h3>Gegenlicht</h3>
+          <p>Ein heller Fleck wandert über die Buchrücken. Als er die unterste Reihe erreicht, packt die Frau am Fenster ihre Hefte ein und geht. Am Eingang bleibt sie stehen. Sie hat den blauen Schirm vergessen.</p>
+          <p>Auf ihrem Platz sitzt schon ein Junge. Er hat die ganze Breite des Tischs mit einer Karte belegt und fährt mit dem Finger eine dünne grüne Linie entlang. Die Frau beugt sich über seine Schulter. Dort, wo die Linie den Fluss überquert, ist ein winziger schwarzer Punkt.</p>
+          <p>„Da habe ich gewohnt“, sagt sie. Der Junge rückt zur Seite. Zwischen zwei Falten im Papier findet sie die Gasse wieder, den Hof mit dem Brunnen und sogar den schmalen Weg hinunter zur Fähre.</p>
+          <p>Als die Glocke zur Schließung läutet, hat es längst aufgehört zu regnen. Der blaue Schirm lehnt noch immer am Fenster.</p>
+        </div>
       </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
@@ -558,17 +714,8 @@
     const sample = document.querySelector('#sample');
     const size = document.querySelector('#size');
     const weight = document.querySelector('#weight');
-    const pair = document.querySelector('#pair');
-    const readingTitle = document.querySelector('article h3');
-    const readingText = document.querySelector('article p');
-    const original = [readingTitle.textContent, readingText.textContent, 'Ag'];
-    const readings = {
-      kraftwerk: ['Frühlingsfest', '6. Mai ab 14 Uhr\nStadtpark\nEintritt frei', 'Kk'],
-      stahlbau: ['Werkhalle 7', 'Tor 4 →\nAnlieferung\nab 6 Uhr', 'AE'],
-      mehrspur: ['Spätfilm', 'Kino am Ring\nFreitag\n22 Uhr', 'MS'],
-      register: ['Abfahrten', '07:18    Erfurt\n08:34    Leipzig\n10:55    Dresden\n12:09    Görlitz', '17'],
-      lesesaal: ['Gegenlicht', 'Ein heller Fleck wandert über die Buchrücken. Als er die unterste Reihe erreicht, packt die Frau am Fenster ihre Hefte ein und geht.', 'ag']
-    };
+    const sentence = document.querySelector('.sentence');
+    const pair = document.querySelector('#wegweiser-reading .pair');
     const families = document.querySelectorAll('[name=family]');
     const views = document.querySelectorAll('[data-view]');
     const comparison = document.querySelector('.comparison');
@@ -616,7 +763,7 @@
         size.value = unit * Math.floor(sample.clientWidth * 96 / width / unit);
       }
       sample.style.fontSize = size.value + 'px';
-      sample.style.fontWeight = pair.style.fontWeight = currentWeight;
+      sample.style.fontWeight = sentence.style.fontWeight = pair.style.fontWeight = currentWeight;
       const label = size.value + ' px';
       size.setAttribute('aria-valuetext', label);
       document.querySelector('#size-value').textContent = label;
@@ -630,15 +777,12 @@
         const note = option.id === 'wegweiser' ? 'weight-control' : option.id + '-note';
         document.getElementById(note).hidden = !option.checked;
         document.getElementById(option.id + '-files').hidden = !option.checked;
+        document.getElementById(option.id + '-reading').hidden = !option.checked;
         document.body.classList.toggle(option.id, option.checked);
       }
       const isMonospaced = family.id === 'typenrad' || family.id === 'raster80';
       comparison.hidden = !isMonospaced;
       if (isMonospaced) compare(view);
-      const [title, text, letters] = readings[family.id] || original;
-      readingTitle.textContent = title;
-      readingText.textContent = text;
-      pair.textContent = isMonospaced ? '0O' : letters;
       const download = document.querySelector('#download');
       download.href = document.querySelector('#' + family.id + '-files a').href;
       download.setAttribute('aria-label', 'TTF laden für ' + family.value);
@@ -671,7 +815,6 @@
       update();
     });
     const requested = new URLSearchParams(location.search).get('schrift');
-    if (requested === 'terminal') document.querySelector('#filter-mono').classList.add('highlight');
     for (const option of families) {
       if (option.id === requested) option.checked = true;
     }
