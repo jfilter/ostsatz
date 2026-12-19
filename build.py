@@ -11,14 +11,17 @@ from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from ufo2ft import compileTTF, compileVariableTTF
 from ufoLib2 import Font
 
+from blitzlicht import master as blitzlicht
 from dessau import master as dessau
 from draw import master
 from foyer import master as foyer
 from gravur import master as gravur
 from kraftwerk import master as kraftwerk
 from leuchtpunkt import master as leuchtpunkt
+from masche import master as masche
 from mehrspur import master as mehrspur
 from messwarte import master as messwarte
+from schlaghose import master as schlaghose
 from stahlbau import master as stahlbau
 from stellwerk import master as stellwerk
 from text_faces import lesesaal, register
@@ -52,10 +55,13 @@ INSTRUMENTS = {
 SIGNAGE = {"Gravur": {"Eng": 3, "Regular": 5, "Breit": 7}, "Foyer": {"Regular": 5}}
 TECHNICAL_FAMILIES = ("Messwarte", "Vorschub", "Leuchtpunkt", "Gravur", "Stellwerk", "Foyer")
 # Drawing, x-height and OS/2 width class.
-TRANSPORT_FAMILIES = {
+DISPLAY_FAMILIES = {
     "Zielfilm": (zielfilm, 566, 4),
     "Zuglauf": (zuglauf, 504, 3),
     "Dessau": (dessau, 520, 5),
+    "Masche": (masche, 510, 5),
+    "Schlaghose": (schlaghose, 540, 5),
+    "Blitzlicht": (blitzlicht, 566, 5),
 }
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
@@ -265,8 +271,8 @@ def generate_technical():
             font.save(SOURCES / f"Ostsatz{family}-{style}.ufo", overwrite=True)
 
 
-def generate_transport():
-    for family, (build, x_height, width) in TRANSPORT_FAMILIES.items():
+def generate_display():
+    for family, (build, x_height, width) in DISPLAY_FAMILIES.items():
         font = build()
         set_info(font, f"Ostsatz {family}", "Regular", 400)
         font.info.xHeight = x_height
@@ -328,7 +334,7 @@ def compile_fonts():
 
 def compile_static():
     faces = [(stem, "Regular") for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM)]
-    for family in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *TRANSPORT_FAMILIES):
+    for family in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *DISPLAY_FAMILIES):
         for style in SIGNAGE.get(family, ("Regular",)):
             faces.append((f"Ostsatz{family}", style))
     for stem, style in faces:
@@ -352,6 +358,6 @@ if __name__ == "__main__":
         generate_monospaced()
         generate_print()
         generate_technical()
-        generate_transport()
+        generate_display()
     compile_fonts()
     compile_static()

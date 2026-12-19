@@ -4,6 +4,7 @@ import itertools
 import unittest
 from io import BytesIO
 from pathlib import Path
+from string import ascii_letters, digits
 from tempfile import TemporaryDirectory
 from typing import ClassVar
 from unittest.mock import patch
@@ -35,7 +36,14 @@ PRINT_FAMILIES = ("Kraftwerk", "Stahlbau", "Mehrspur", "Register", "Lesesaal")
 
 TECHNICAL = ("Messwarte", "Vorschub", "Leuchtpunkt", "Gravur", "Stellwerk", "Foyer")
 # x-height, figure width and OS/2 width class.
-TRANSPORT = {"Zielfilm": (566, 502, 4), "Zuglauf": (504, 468, 3), "Dessau": (520, 588, 5)}
+DISPLAY = {
+    "Zielfilm": (566, 502, 4),
+    "Zuglauf": (504, 468, 3),
+    "Dessau": (520, 588, 5),
+    "Masche": (510, 620, 5),
+    "Schlaghose": (540, 612, 5),
+    "Blitzlicht": (566, 630, 5),
+}
 WIDTHS = {"Eng": 3, "Regular": 5, "Breit": 7}
 
 
@@ -82,7 +90,7 @@ class Typeface(unittest.TestCase):
                 *((f"Ostsatz{n}", f"Ostsatz {n}", ["Regular"]) for n in PRINT_FAMILIES),
                 *(
                     (f"Ostsatz{n}", f"Ostsatz {n}", list(WIDTHS) if n == "Gravur" else ["Regular"])
-                    for n in (*TECHNICAL, *TRANSPORT)
+                    for n in (*TECHNICAL, *DISPLAY)
                 ),
             ]:
                 for style in styles:
@@ -241,11 +249,13 @@ class PrintFamilies(unittest.TestCase):
             self.assertEqual(len({bytes(font.getmask(c)) for c in "Il1"}), 3)
 
     def test_clearance(self):
-        for family in (*PRINT_FAMILIES, *TRANSPORT):
+        for family in (*PRINT_FAMILIES, *DISPLAY):
             font = self.font(family)
             glyphs = font.getGlyphSet()
             pairs = ("AV", "ÄV", "To", "Ta", "fr", "f!", "(j", "nn", "rg", "f\\", "\\_")
-            if family in TRANSPORT:
+            if family in ("Masche", "Schlaghose", "Blitzlicht"):
+                pairs += ("ma", "sc", "ch", "he", "ßl", "Gl", "ro", "TZ", "tz", "Wo", "85", "Är")
+            if family in ("Zielfilm", "Zuglauf", "Dessau"):
                 pairs += (
                     "Lö",
                     "öß",
@@ -285,7 +295,7 @@ class TechnicalFamilies(unittest.TestCase):
         return TTFont(OUT / f"Ostsatz{family}-{style}.{ext}")
 
     def test_formats_and_coverage(self):
-        for family in (*TECHNICAL, *TRANSPORT):
+        for family in (*TECHNICAL, *DISPLAY):
             mono = family in self.instruments
             reference = self.font("Typenrad" if mono else "Wegweiser").getBestCmap()
             for style in WIDTHS if family == "Gravur" else ("Regular",):
@@ -300,7 +310,7 @@ class TechnicalFamilies(unittest.TestCase):
                     for f in (font, web):
                         self.assertEqual(f["name"].getDebugName(6), f"Ostsatz{family}-{style}")
                         self.assertEqual(f["OS/2"].usWeightClass, 400)
-                        width_class = TRANSPORT[family][2] if family in TRANSPORT else WIDTHS[style]
+                        width_class = DISPLAY[family][2] if family in DISPLAY else WIDTHS[style]
                         self.assertEqual(f["OS/2"].usWidthClass, width_class)
                         self.assertEqual(f["OS/2"].fsType, 0)
                         self.assertIn("Open Font License", f["name"].getDebugName(13))
@@ -326,10 +336,10 @@ class TechnicalFamilies(unittest.TestCase):
                     self.assertEqual(shaped(font, "\u0378")[0][0], 0)
                     self.assertEqual(len({adv for _, adv in shaped(font, "0123456789")}), 1)
 
-    def test_transport(self):
+    def test_display_families(self):
         word = "Rückfahrt Lößnig – Straße 16 →"
         samples = set()
-        for family, (x_height, digit_width, _) in TRANSPORT.items():
+        for family, (x_height, digit_width, _) in DISPLAY.items():
             f = self.font(family)
             with self.subTest(family=family):
                 self.assertEqual(f["OS/2"].sCapHeight, 710)
@@ -345,7 +355,50 @@ class TechnicalFamilies(unittest.TestCase):
                 mask = ImageFont.truetype(OUT / f"Ostsatz{family}-Regular.ttf", 80)
                 self.assertEqual(len({bytes(mask.getmask(c)) for c in "0123456789"}), 10)
                 samples.add(bytes(mask.getmask(word)))
-        self.assertEqual(len(samples), 3)
+        self.assertEqual(len(samples), 6)
+
+    def test_fashion_details(self):
+        def mask(family, char):
+            font = ImageFont.truetype(OUT / f"Ostsatz{family}-Regular.ttf", 1000)
+            pixels = font.getmask(char, mode="L")
+            return Image.frombytes("L", pixels.size, bytes(pixels))
+
+        # In Masche the sides of the o are much thicker than its hairlines.
+        oval = mask("Masche", "o")
+        w, h = oval.size
+        across = sum(oval.getpixel((x, h // 2)) > 127 for x in range(w))
+        down = sum(oval.getpixel((w // 2, y)) > 127 for y in range(h))
+        self.assertGreater(down, 20)
+        self.assertGreater(across, 4 * down)
+
+        # The opening in Schlaghose sits well above the visual centre.
+        oval = mask("Schlaghose", "o")
+        w, h = oval.size
+        middle = [oval.getpixel((w // 2, y)) for y in range(h)]
+        opening = [y for y, ink in enumerate(middle) if ink < 128]
+        self.assertGreater(len(opening), 80)
+        self.assertLess(sum(opening) / len(opening), h * 0.44)
+        self.assertLess(mask("Schlaghose", "·").height, mask("Schlaghose", "•").height)
+
+        for fmt in ("ttf", "woff2"):
+            f = self.font("Blitzlicht", ext=fmt)
+            self.assertEqual(f["post"].italicAngle, -16)
+            self.assertAlmostEqual(
+                f["hhea"].caretSlopeRun / f["hhea"].caretSlopeRise, 0.287, places=3
+            )
+        # Check both complete stripes and the cut edges on solid stems.
+        flash = self.font("Blitzlicht")
+        for char in ascii_letters + digits:
+            stripes = mask("Blitzlicht", char)
+            bottom = flash["glyf"][flash.getBestCmap()[ord(char)]].yMin
+            baseline = stripes.height + bottom
+            for low, high in ((176, 202), (444, 470)):
+                gap = stripes.crop((0, baseline - high, stripes.width, baseline - low))
+                self.assertIsNone(gap.getbbox(), (char, low))
+                if char in "Hh8":
+                    for row in (baseline - high - 1, baseline - low):
+                        ink = stripes.crop((0, row, stripes.width, row + 1))
+                        self.assertIsNotNone(ink.getbbox(), (char, row))
 
     def test_instrument_cells(self):
         for family, (_, width, top, bottom) in self.instruments.items():
@@ -458,14 +511,14 @@ class Specimen(unittest.TestCase):
                 specimen.main()
             self.assertTrue((Path(tmp) / "Ostsatz.pdf").read_bytes().startswith(b"%PDF-"))
             with Image.open(Path(tmp) / "Ostsatz.png") as cover:
-                self.assertEqual(cover.size, (2160, 2160))
-        self.assertEqual(set(pages), set(range(1, 19)))
-        for number, family in enumerate((*PRINT_FAMILIES, *TECHNICAL, *TRANSPORT), 5):
+                self.assertEqual(cover.size, (2160, 2520))
+        self.assertEqual(set(pages), set(range(1, 22)))
+        for number, family in enumerate((*PRINT_FAMILIES, *TECHNICAL, *DISPLAY), 5):
             lines = pages[number]
             self.assertIn(("Bold", f"Ostsatz {family}"), lines)
-            self.assertIn(("Medium", f"{number:02} / 18"), lines)
+            self.assertIn(("Medium", f"{number:02} / 21"), lines)
             self.assertEqual(
-                {style for style, _ in lines} & {*PRINT_FAMILIES, *TECHNICAL, *TRANSPORT}, {family}
+                {style for style, _ in lines} & {*PRINT_FAMILIES, *TECHNICAL, *DISPLAY}, {family}
             )
         for style in ("GravurEng", "Gravur", "GravurBreit"):
             self.assertIn((style, "Gebläse 03"), pages[13])
@@ -473,6 +526,9 @@ class Specimen(unittest.TestCase):
             (16, "Zielfilm", "Lößnig"),
             (17, "Zuglauf", "Suhl - Meiningen"),
             (18, "Dessau", "E 11 002"),
+            (19, "Masche", "masche"),
+            (20, "Schlaghose", "Cord"),
+            (21, "Blitzlicht", "BLITZLICHT"),
         ):
             self.assertIn((family, phrase), pages[number])
         with self.assertRaisesRegex(ValueError, "missing glyphs"):
@@ -484,7 +540,7 @@ class Specimen(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.object(specimen, "ROOT", Path(tmp)):
             paths = {
                 name: Path(tmp) / f"{name}.ttf"
-                for name in (*PRINT_FAMILIES, *TECHNICAL, *TRANSPORT, "GravurEng", "GravurBreit")
+                for name in (*PRINT_FAMILIES, *TECHNICAL, *DISPLAY, "GravurEng", "GravurBreit")
             }
             with patch.dict(specimen.PATHS, paths), self.assertRaises(SystemExit) as exc:
                 specimen.main()

@@ -13,6 +13,7 @@ from reportlab.pdfbase.ttfonts import shapeFragWord
 from reportlab.pdfgen.canvas import Canvas
 
 from build import (
+    DISPLAY_FAMILIES,
     FAMILY,
     OUT,
     PIXEL_STEM,
@@ -23,7 +24,6 @@ from build import (
     STEM,
     STYLES,
     TECHNICAL_FAMILIES,
-    TRANSPORT_FAMILIES,
     TYPENRAD_STEM,
 )
 
@@ -31,7 +31,7 @@ PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
 PATHS["Typenrad"] = OUT / f"{TYPENRAD_STEM}-Regular.ttf"
 PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
-for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *TRANSPORT_FAMILIES):
+for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *DISPLAY_FAMILIES):
     PATHS[name] = OUT / f"Ostsatz{name}-Regular.ttf"
 for style in ("Eng", "Breit"):
     PATHS[f"Gravur{style}"] = OUT / f"OstsatzGravur-{style}.ttf"
@@ -47,12 +47,15 @@ ENAMEL, TILE, LIGHT = "#204C44", "#DED9BC", "#FFD750"
 TRAM, IVORY = "#15252F", "#FFF3CC"
 STRIPE, BOARD = "#AB3119", "#F7EED4"
 ENGINE, SILVER, OXIDE = "#1B2024", "#F3F1E4", "#81291C"
+RASPBERRY, BLUSH = "#BA0053", "#FFEEDE"
+DENIM, HIDE, COCOA = "#1D3354", "#F2BC77", "#552510"
+LILAC, ROSE, LIME, SKY = "#21142C", "#FFB6D2", "#DBFA82", "#9CE8FF"
 TITLES = (
     FAMILY,
     FAMILY,
     SCREEN,
     "Ostsatz Typenrad / Raster 80",
-    *(f"Ostsatz {name}" for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *TRANSPORT_FAMILIES)),
+    *(f"Ostsatz {name}" for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *DISPLAY_FAMILIES)),
 )
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
@@ -757,6 +760,95 @@ def dessau_page(pdf):
     )
 
 
+def masche_page(pdf):
+    page(pdf, 19)
+    berry, blush = HexColor(RASPBERRY), HexColor(BLUSH)
+    rule(pdf, 672, 0, W, blush, 596)
+    line(pdf, LEFT, 114, "Mode und Handarbeit", 23, "Masche")
+    line(pdf, RIGHT, 114, "Herbst 85", 23, "Masche", end=True)
+    rule(pdf, 130)
+    fit(pdf, 260, "masche", "Masche", berry)
+    rule(pdf, 292, color=berry, thickness=3)
+    fit(pdf, 381, "Mäntel aus Wolle", "Masche")
+    rule(pdf, 468, 0, W, berry, 58)
+    line(pdf, LEFT, 450, "Schnittbogen", 31, "Masche", blush)
+    line(pdf, RIGHT, 450, "36 bis 48", 31, "Masche", blush, end=True)
+    fit(pdf, 591, "Rot & Rosa", "Masche", berry)
+    line(pdf, LEFT, 647, "Ein Schal für zwei", 28, "Masche")
+    line(pdf, RIGHT, 647, "Modell 18", 28, "Masche", end=True)
+    colophon(
+        pdf,
+        "Masche   /   Modeheft",
+        "Im kleinen m verbinden feine Bögen die breiten Stämme. Das c endet in einer Kugel.",
+        "Die Anregung gab der Titel von „modische maschen“ aus dem Herbst 1985.",
+    )
+
+
+def schlaghose_page(pdf):
+    page(pdf, 20)
+    denim, hide, cocoa = map(HexColor, (DENIM, HIDE, COCOA))
+    rule(pdf, 672, 0, W, denim, 596)
+    fit(pdf, 175, "Schlaghose", "Schlaghose", hide)
+    # A stitched oval patch held by two loops of denim.
+    pdf.setFillColor(hide)
+    pdf.ellipse(LEFT, H - 534, RIGHT, H - 216, stroke=0, fill=1)
+    pdf.saveState()
+    pdf.setStrokeColor(cocoa)
+    pdf.setLineWidth(1.7)
+    pdf.setDash(6, 4)
+    pdf.ellipse(LEFT + 12, H - 522, RIGHT - 12, H - 228)
+    pdf.restoreState()
+    for x in (LEFT + 33, RIGHT - 33):
+        rule(pdf, 414, x - 5, 10, cocoa, 78)
+        rule(pdf, 400, 0 if x < W / 2 else x, LEFT + 33, denim, 50)
+    for text, top, size in (("Zwickau", 288, 30), ("Größe 48", 485, 29)):
+        line(
+            pdf, (W - shape(text, "Schlaghose", size)[0]) / 2, top, text, size, "Schlaghose", cocoa
+        )
+    fit(pdf, 420, "Cord", "Schlaghose", cocoa, x=LEFT + 85, width=WIDTH - 170)
+    rule(pdf, 572, color=hide)
+    line(pdf, LEFT, 631, "Weites Bein", 42, "Schlaghose", PAPER)
+    line(pdf, RIGHT, 631, "76 cm", 42, "Schlaghose", PAPER, end=True)
+    colophon(
+        pdf,
+        "Schlaghose   /   Jeansetikett",
+        "Im kleinen o liegt der Innenraum hoch. Dadurch wirkt der untere Bogen besonders schwer.",
+        "Vorbild für die Formen war der Aufnäher einer Goldfuchs-Jeans aus Zwickau.",
+    )
+
+
+def blitzlicht_page(pdf):
+    page(pdf, 21)
+    plum, rose = HexColor(LILAC), HexColor(ROSE)
+    rule(pdf, 672, 0, W, rose, 596)
+    # The packaging grid stays upright behind the slanted letters.
+    grid = HexColor("#D686AC")
+    for x in range(-10, 11):
+        rule(pdf, 672, W / 2 + x * 28, 0.65, grid, 596)
+    for top in range(94, 672, 28):
+        rule(pdf, top, 0, W, grid)
+    line(pdf, LEFT, 128, "Studio 85", 26, "Blitzlicht", plum)
+    line(pdf, RIGHT, 128, "Nr. 03", 26, "Blitzlicht", plum, end=True)
+    fit(pdf, 237, "BLITZLICHT", "Blitzlicht", plum, x=LEFT + 6, width=WIDTH - 12)
+    rule(pdf, 420, 0, W, plum, 150)
+    fit(pdf, 389, "FARBE", "Blitzlicht", rose, x=LEFT + 50, width=WIDTH - 100)
+    for i, (name, shade) in enumerate((("Rosa", ROSE), ("Eisblau", SKY), ("Limette", LIME))):
+        x = LEFT + (i + 0.5) * WIDTH / 3
+        pdf.setStrokeColor(plum)
+        pdf.setLineWidth(3)
+        pdf.setFillColor(HexColor(shade))
+        pdf.circle(x, H - 522, 58, stroke=1, fill=1)
+        number = f"0{i + 1}"
+        line(pdf, x - shape(number, "Blitzlicht", 49)[0] / 2, 539, number, 49, "Blitzlicht", plum)
+        line(pdf, x - shape(name, "Blitzlicht", 29)[0] / 2, 630, name, 29, "Blitzlicht", plum)
+    colophon(
+        pdf,
+        "Blitzlicht   /   Kosmetik",
+        "Die Buchstaben neigen sich um 16 Grad nach rechts. Beide Schnitte bleiben waagerecht.",
+        "Anregung für den Entwurf war die Verpackung der Kosmetikserie Florena Action von 1985.",
+    )
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
     width, height = 720, 360
@@ -822,6 +914,9 @@ def cover():
         ("Straßenbahn", "Zielfilm", "Zielfilm", "16   Lößnig", TRAM, IVORY),
         ("Städteexpress", "Zuglauf", "Zuglauf", "Berlin - Halle - Erfurt", BOARD, STRIPE),
         ("Lokschilder", "Dessau", "Dessau", "E 11 002", OXIDE, SILVER),
+        ("Modeheft", "Masche", "Masche", "Mäntel aus Wolle", BLUSH, RASPBERRY),
+        ("Jeans", "Schlaghose", "Schlaghose", "Cord   Größe 48", DENIM, HIDE),
+        ("Kosmetik", "Blitzlicht", "Blitzlicht", "FARBE   Studio 85", ROSE, LILAC),
     )
     image = Image.new("RGB", (3 * width, (len(cells) + 2) // 3 * height))
     pen = ImageDraw.Draw(image)
@@ -866,7 +961,7 @@ def main():
                 "Raster 80",
                 *PRINT_FAMILIES,
                 *TECHNICAL_FAMILIES,
-                *TRANSPORT_FAMILIES,
+                *DISPLAY_FAMILIES,
             )
         )
     )
@@ -889,6 +984,9 @@ def main():
     zielfilm_page(pdf)
     zuglauf_page(pdf)
     dessau_page(pdf)
+    masche_page(pdf)
+    schlaghose_page(pdf)
+    blitzlicht_page(pdf)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())

@@ -1,9 +1,10 @@
 # Ostsatz
 
-Ostsatz is a collection of eighteen original open-source typefaces inspired by
-East German printing, television, computers, industrial displays, signage and rail transport.
+Ostsatz is a collection of twenty-one original open-source typefaces inspired
+by East German printing, television, computers, industrial displays, signage,
+rail transport and fashion.
 
-[![The eighteen Ostsatz families, from Wegweiser to Dessau](Ostsatz.png)](Ostsatz.pdf)
+[![The twenty-one Ostsatz families, from Wegweiser to Blitzlicht](Ostsatz.png)](Ostsatz.pdf)
 
 [Try the fonts](https://jfilter.github.io/ostsatz/) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
@@ -47,9 +48,13 @@ be installed alongside the static weights.
 | [Ostsatz Zielfilm](https://jfilter.github.io/ostsatz/?schrift=zielfilm) | Regular 400 | [TTF](fonts/OstsatzZielfilm-Regular.ttf) | [WOFF2](fonts/OstsatzZielfilm-Regular.woff2) |
 | [Ostsatz Zuglauf](https://jfilter.github.io/ostsatz/?schrift=zuglauf) | Regular 400 | [TTF](fonts/OstsatzZuglauf-Regular.ttf) | [WOFF2](fonts/OstsatzZuglauf-Regular.woff2) |
 | [Ostsatz Dessau](https://jfilter.github.io/ostsatz/?schrift=dessau) | Regular 400 | [TTF](fonts/OstsatzDessau-Regular.ttf) | [WOFF2](fonts/OstsatzDessau-Regular.woff2) |
+| [Ostsatz Masche](https://jfilter.github.io/ostsatz/?schrift=masche) | Regular 400 | [TTF](fonts/OstsatzMasche-Regular.ttf) | [WOFF2](fonts/OstsatzMasche-Regular.woff2) |
+| [Ostsatz Schlaghose](https://jfilter.github.io/ostsatz/?schrift=schlaghose) | Regular 400 | [TTF](fonts/OstsatzSchlaghose-Regular.ttf) | [WOFF2](fonts/OstsatzSchlaghose-Regular.woff2) |
+| [Ostsatz Blitzlicht](https://jfilter.github.io/ostsatz/?schrift=blitzlicht) | Regular 400 | [TTF](fonts/OstsatzBlitzlicht-Regular.ttf) | [WOFF2](fonts/OstsatzBlitzlicht-Regular.woff2) |
 
 Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register, Lesesaal,
-Gravur, Foyer, Zielfilm, Zuglauf and Dessau each cover the same 287 characters.
+Gravur, Foyer, Zielfilm, Zuglauf, Dessau, Masche, Schlaghose and Blitzlicht
+each cover the same 287 characters.
 Stahlbau and Mehrspur render lowercase
 letters as capitals. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
@@ -190,6 +195,28 @@ The design extends those details into a full upper- and lowercase alphabet.
 All three are original interpretations. The photographs show specific
 vehicles and signs. They do not establish a single typeface for the network.
 
+### Fashion and packaging
+
+**Masche** pairs broad vertical strokes with fine arches and round terminals.
+Look at the lowercase *m* and *c* at headline size. The starting point was the
+pink masthead on the autumn 1985 issue of
+[*modische maschen*](https://ddr-geschichte.de/GESELLSCHAFT/Mode/Modehefte/modehefte.html).
+
+**Schlaghose** carries its weight low. The small counter in the *o* sits
+well above the centre. The [Goldfuchs jeans patch](https://commons.wikimedia.org/wiki/File:Goldfuchs-Jeans_Label.png)
+and [woven label](https://commons.wikimedia.org/wiki/File:Goldfuchs-Jeans_Etikett.jpeg)
+show the lettering at two sizes. The [Tuchfabrik Crimmitschau](https://www.tuchfabrik-crimmitschau.de/details-objekt-des-monats-archiv/jeans-stoff)
+identifies VEB Eldamo in Zwickau as the producer of the brand.
+
+**Blitzlicht** cuts two horizontal stripes through heavy letters leaning
+16 degrees to the right. The reference was the packaging of
+[Florena Action, introduced in 1985](https://www.ddr-museum.de/de/blog/2017/florena-nivea).
+Try the three background colours in the
+[interactive specimen](https://jfilter.github.io/ostsatz/?schrift=blitzlicht#blitzlicht-reading).
+
+The three display alphabets are new drawings. The historical examples
+show individual titles and marks, leaving most of the alphabet open to design.
+
 ## Edit and build
 
 The editable sources are the two Wegweiser masters in the
@@ -211,8 +238,11 @@ The editable sources are the two Wegweiser masters in the
 [Stellwerk](sources/OstsatzStellwerk-Regular.ufo),
 [Foyer](sources/OstsatzFoyer-Regular.ufo),
 [Zielfilm](sources/OstsatzZielfilm-Regular.ufo),
-[Zuglauf](sources/OstsatzZuglauf-Regular.ufo) and
-[Dessau](sources/OstsatzDessau-Regular.ufo).
+[Zuglauf](sources/OstsatzZuglauf-Regular.ufo),
+[Dessau](sources/OstsatzDessau-Regular.ufo),
+[Masche](sources/OstsatzMasche-Regular.ufo),
+[Schlaghose](sources/OstsatzSchlaghose-Regular.ufo) and
+[Blitzlicht](sources/OstsatzBlitzlicht-Regular.ufo).
 Keep corresponding points in the same order across the Wegweiser masters.
 The build uses no scans or third-party fonts.
 
@@ -229,7 +259,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The default build compiles the UFOs into `fonts/`. The specimen script
 uses those binaries to render the PDF and the image above.
 
-**Regenerating sources overwrites all twenty-one UFO masters and the designspace.**
+**Regenerating sources overwrites all twenty-four UFO masters and the designspace.**
 Save any manual edits first. To change the drawings programmatically,
 edit the relevant files and run `.venv/bin/python build.py --generate`
 in place of the default build.
@@ -246,8 +276,9 @@ in place of the default build.
 | [vorschub.py](vorschub.py) and [stellwerk.py](stellwerk.py) | Machine readouts, square cells and track graphics |
 | [gravur.py](gravur.py) and [foyer.py](foyer.py) | Engraving widths, sign lettering and arrows |
 | [zielfilm.py](zielfilm.py), [zuglauf.py](zuglauf.py) and [dessau.py](dessau.py) | Tram displays, route boards and locomotive lettering |
+| [masche.py](masche.py), [schlaghose.py](schlaghose.py) and [blitzlicht.py](blitzlicht.py) | Fashion magazines, denim labels and cosmetics packaging |
 | [build.py](build.py) | Font metadata, kerning for the text families and exports |
-| [specimen.py](specimen.py) | Eighteen-page PDF and cover image |
+| [specimen.py](specimen.py) | 21-page PDF and cover image |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 
 ## License

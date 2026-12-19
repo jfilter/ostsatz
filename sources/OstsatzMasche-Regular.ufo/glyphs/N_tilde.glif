@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ntilde" format="2">
+  <advance width="750"/>
+  <unicode hex="00D1"/>
+  <outline>
+    <contour>
+      <point x="20" y="0" type="line"/>
+      <point x="240" y="0" type="line"/>
+      <point x="240" y="24" type="line"/>
+      <point x="138" y="24" type="line"/>
+      <point x="138" y="619" type="line"/>
+      <point x="605" y="-10" type="line"/>
+      <point x="640" y="-10" type="line"/>
+      <point x="640" y="686" type="line"/>
+      <point x="733" y="686" type="line"/>
+      <point x="733" y="710" type="line"/>
+      <point x="509" y="710" type="line"/>
+      <point x="509" y="686" type="line"/>
+      <point x="611" y="686" type="line"/>
+      <point x="611" y="300" type="line"/>
+      <point x="295" y="710" type="line"/>
+      <point x="20" y="710" type="line"/>
+      <point x="20" y="686" type="line"/>
+      <point x="109" y="686" type="line"/>
+      <point x="109" y="24" type="line"/>
+      <point x="20" y="24" type="line"/>
+    </contour>
+    <contour>
+      <point x="203" y="796" type="qcurve"/>
+      <point x="224" y="796" type="line"/>
+      <point x="238" y="863"/>
+      <point x="278" y="863" type="qcurve" smooth="yes"/>
+      <point x="343" y="863"/>
+      <point x="382" y="778"/>
+      <point x="457" y="778" type="curve" smooth="yes"/>
+      <point x="538" y="778"/>
+      <point x="551" y="895" type="qcurve"/>
+      <point x="530" y="895" type="line"/>
+      <point x="514" y="828"/>
+      <point x="471" y="828" type="qcurve" smooth="yes"/>
+      <point x="421" y="828"/>
+      <point x="367" y="913"/>
+      <point x="300" y="913" type="curve" smooth="yes"/>
+      <point x="220" y="913"/>
+    </contour>
+  </outline>
+</glyph>

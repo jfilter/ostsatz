@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Achtzehn freie Schriftfamilien ausprobieren</title>
+  <title>Ostsatz – Einundzwanzig freie Schriftfamilien ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -111,6 +111,21 @@
       src: url("fonts/OstsatzDessau-Regular.woff2") format("woff2");
       font-display: swap;
     }
+    @font-face {
+      font-family: "Ostsatz Masche";
+      src: url("fonts/OstsatzMasche-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Schlaghose";
+      src: url("fonts/OstsatzSchlaghose-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Blitzlicht";
+      src: url("fonts/OstsatzBlitzlicht-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
       --paper: #f7f6f0;
@@ -118,6 +133,7 @@
       --terra: #bd350f;
       --cobalt: #123aa8;
       --plum: #732960;
+      --berry: #af0750;
       --pine: #056341;
       --rust: #8c2432;
       --steel: #235970;
@@ -139,6 +155,7 @@
         --terra: #ff886a;
         --cobalt: #97b5ff;
         --plum: #f0a2ce;
+        --berry: #ff91bf;
         --pine: #8ef3bf;
         --rust: #ff9d9f;
         --steel: #86d5fa;
@@ -178,6 +195,9 @@
     .zielfilm { --accent: var(--cobalt); --face: "Ostsatz Zielfilm", sans-serif }
     .zuglauf { --accent: var(--terra); --face: "Ostsatz Zuglauf", sans-serif }
     .dessau { --accent: var(--steel); --face: "Ostsatz Dessau", sans-serif }
+    .masche { --accent: var(--berry); --face: "Ostsatz Masche", serif }
+    .schlaghose { --accent: var(--ochre); --face: "Ostsatz Schlaghose", serif }
+    .blitzlicht { --accent: var(--violet); --face: "Ostsatz Blitzlicht", sans-serif }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -447,9 +467,59 @@
       background: #aaa99d;
     }
     .engine-digits { font-size: min(11cqi, 4rem); letter-spacing: .12em; margin: .25em 0 .55em }
+    :is(.masche, .schlaghose, .blitzlicht) .reading {
+      font-size: clamp(1.45rem, 2.2vw, 2.5rem);
+      line-height: 1.28;
+    }
+    :is(.masche, .schlaghose, .blitzlicht) .reading h3 { font-size: 1.36em }
+    .masche .pair, .schlaghose .pair, .blitzlicht .pair { font-size: min(9vw, 9.5rem) }
+    .issue, .patch, .pack { text-align: center; margin-bottom: .95rem }
+    .issue {
+      border-block: 4px solid;
+      color: #b90051;
+      background: #ffeede;
+      line-height: 1;
+      font-size: 24cqi;
+      padding: .1em .12em .22em;
+    }
+    .issue span { display: block; font-size: .29em; color: #28151b; margin-top: .45em }
+    .patch {
+      display: grid;
+      place-items: center;
+      color: #552510;
+      background: #1d3354;
+      font-size: 22cqi;
+      padding: .21em;
+    }
+    .patch div {
+      width: 92%;
+      background: #f2bc77;
+      border-radius: 50%;
+      outline: .02em dashed #7d411b;
+      outline-offset: -.1em;
+      padding: .13em 0 .23em;
+    }
+    .patch span { display: block; font-size: .25em; letter-spacing: .06em }
+    .pack {
+      color: #21142c;
+      background-color: #ffb6d2;
+      background-image: linear-gradient(#52264340 1px, transparent 1px),
+        linear-gradient(90deg, #52264340 1px, transparent 1px);
+      background-size: 5cqi 5cqi;
+      padding: .21em .12em .34em;
+      font-size: 16cqi;
+      line-height: 1.15;
+    }
+    .pack span { display: block; font-size: .44em; margin-top: .28em }
+    .reading:has(#shade-blue:checked) .pack { background-color: #9ce8ff }
+    .reading:has(#shade-lime:checked) .pack { background-color: #dbfa82 }
+    .shades { border: 0; margin: 0 0 1.1rem; padding: 0; min-width: 0 }
+    .shades legend { padding: 0; margin-bottom: .25rem }
+    .shades label { display: inline-flex; gap: .4rem; align-items: center; margin-right: .9rem; min-height: 2rem; cursor: pointer }
     @media (min-width: 62rem) {
       .families { grid-template-columns: repeat(6, minmax(0, 1fr)); --name-size: min(2.15vw, 2.22rem) }
       .families label { padding: .5rem min(.85vw, .875rem) }
+      .families :is(.masche, .schlaghose, .blitzlicht) { grid-column: span 2 }
     }
     :is(.stahlbau, .mehrspur, .leuchtpunkt) .lowercase { display: none }
     .alphabet { border-top: 1px solid; padding-top: 1.25rem }
@@ -480,6 +550,7 @@
       figure { display: grid; grid-template-columns: 30% 1fr; gap: 1rem; align-items: center }
       figcaption { margin-top: 0 }
       .pair { font-size: 13vw; aspect-ratio: 1 }
+      :is(.masche, .schlaghose, .blitzlicht) .pair { font-size: 12vw }
       .poster h3 { font-size: 1.25em }
       .alphabet p { font-size: 6vw }
     }
@@ -488,6 +559,7 @@
       .families label { padding: .4rem .5rem }
       .families .leuchtpunkt { font-size: 4.95vw }
       .families .stellwerk { font-size: 3.85vw }
+      .families .blitzlicht { grid-column: span 2 }
       .stellwerk .pair { font-size: 11vw }
       .family-label { font-size: .8rem }
     }
@@ -507,7 +579,7 @@
       </svg>
       Ostsatz
     </h1>
-    <p>Achtzehn freie Entwürfe, inspiriert von der Typografie der DDR</p>
+    <p>Einundzwanzig freie Entwürfe, inspiriert von der Typografie der DDR</p>
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
@@ -638,6 +710,27 @@
         </span>
         Dessau
       </label>
+      <label class="masche">
+        <span class="family-label ui">
+          19 / Mode
+          <input type="radio" name="family" id="masche" value="Masche" aria-describedby="masche-note">
+        </span>
+        Masche
+      </label>
+      <label class="schlaghose">
+        <span class="family-label ui">
+          20 / Jeans
+          <input type="radio" name="family" id="schlaghose" value="Schlaghose" aria-describedby="schlaghose-note">
+        </span>
+        Schlaghose
+      </label>
+      <label class="blitzlicht">
+        <span class="family-label ui">
+          21 / Kosmetik
+          <input type="radio" name="family" id="blitzlicht" value="Blitzlicht" aria-describedby="blitzlicht-note">
+        </span>
+        Blitzlicht
+      </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
     <div class="toolbar ui">
@@ -683,6 +776,9 @@
       <p id="zielfilm-note" hidden>Vorbild für Zielfilm ist die schmale Zielanzeige über dem Fahrerplatz einer Leipziger Straßenbahn. Die hohen Kleinbuchstaben lassen Platz für die Punkte über dem ö.</p>
       <p id="zuglauf-note" hidden>Die schwarzen Ortsnamen auf dem Zuglaufschild des Städteexpress „Rennsteig“ von 1976 gaben die Idee für Zuglauf. Die Buchstaben stehen eng, ihre Enden sind leicht gerundet.</p>
       <p id="dessau-note" hidden>Vorbild für Dessau waren die breiten Aluminiumziffern der ersten Elektroloks der Baureihe E 11. Die Ziffern und das gesamte Alphabet sind neu gezeichnet.</p>
+      <p id="masche-note" hidden>Die rosa Titelzeile von „modische maschen“ aus dem Herbst 1985 gab den Anstoß für Masche. In großen Schriftgraden sieht man die feinen Bögen zwischen den breiten Stämmen.</p>
+      <p id="schlaghose-note" hidden>Auf dem Aufnäher einer Goldfuchs-Jeans aus Zwickau liegt das Gewicht der Buchstaben weit unten. Bei Schlaghose zeigt sich das besonders deutlich am kleinen o.</p>
+      <p id="blitzlicht-note" hidden>Die Verpackungen der Kosmetikserie Florena Action von 1985 brachten uns auf die Idee. Zwei schmale Schnitte laufen auf festen Höhen durch die schrägen Buchstaben.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
@@ -994,6 +1090,54 @@ Z        +0,750    +0,750</div>
           <p>Von der anderen Seite der Halle ist der kleine Unterschied verschwunden. Was man noch sieht, ist die kurze Mitte des E und das dunkle Fenster in jeder Null.</p>
         </div>
       </article>
+      <article id="masche-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">mc</p>
+          <figcaption class="ui">Die Bögen im m sind an der höchsten Stelle fast so fein wie ein Faden. Beim c endet die obere Kurve in einer schweren Kugel.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Modeheft</h2>
+          <h3>Die letzte Reihe</h3>
+          <div class="issue">masche<span>Herbst 85</span></div>
+          <p>Der Schal ist fertig. Sie hält ihn vor den Spiegel und wickelt ihn zweimal um den Hals. An einer Seite reicht er bis zur Tasche, an der anderen kaum bis zum ersten Knopf.</p>
+          <p>Auf dem Foto im Heft trägt die Frau den Schal nur lose über der Schulter. So fällt er schön. So zieht es aber auch am Hals.</p>
+          <p>Sie löst den Knoten am Ende des roten Fadens und nimmt die Maschen wieder auf.</p>
+        </div>
+      </article>
+      <article id="schlaghose-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">oc</p>
+          <figcaption class="ui">Das Loch im o sitzt ein Stück über der Mitte. Daneben rollt sich das c nach innen. Beide Buchstaben stehen auf einem breiten, runden Bauch.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Jeansetikett</h2>
+          <h3>Zwei Keile</h3>
+          <div class="patch"><div>Cord<span>Größe 48</span></div></div>
+          <p>Auf dem Küchentisch liegt eine Hose. An beiden Beinen ist die Naht vom Saum bis zum Knie aufgetrennt.</p>
+          <p>Aus dem Rücken einer alten Jacke schneidet er zwei Dreiecke. Der Cord ist hellbraun, die Jeans fast schwarz.</p>
+          <p>Am Abend auf der Tanzfläche sieht man bei jedem Schritt einen hellen Streifen aufblitzen.</p>
+        </div>
+      </article>
+      <article id="blitzlicht-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">TZ</p>
+          <figcaption class="ui">Das T neigt sich nach vorn, beim Z läuft der mittlere Strich schräg vom oberen zum unteren Balken. Zwei helle Linien laufen waagerecht durch beide Buchstaben.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Kosmetik</h2>
+          <h3>Im Studio</h3>
+          <div class="pack">FARBE<span>Studio 85</span></div>
+          <fieldset class="shades ui">
+            <legend>Farbe der Packung</legend>
+            <label><input id="shade-pink" type="radio" name="shade" checked>Rosa</label>
+            <label><input id="shade-blue" type="radio" name="shade">Eisblau</label>
+            <label><input id="shade-lime" type="radio" name="shade">Limette</label>
+          </fieldset>
+          <p>Die Fotografin dreht die Dose um einen Fingerbreit. Jetzt steht das Wort schräg im Licht. Im Deckel spiegelt sich das ganze Fenster.</p>
+          <p>Ein Bogen schwarzer Karton verdeckt die Scheibe. Plötzlich ist der Schriftzug bis zum letzten Buchstaben zu lesen.</p>
+          <p>Es blitzt. Sie wechselt den Hintergrund von Rosa zu Eisblau und macht noch ein Bild.</p>
+        </div>
+      </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
         <div id="wegweiser-files">
@@ -1154,6 +1298,30 @@ Z        +0,750    +0,750</div>
             </span>
           </p>
         </div>
+        <div id="masche-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzMasche-Regular.ttf" aria-label="TTF Masche Regular" download>TTF</a>
+              <a href="fonts/OstsatzMasche-Regular.woff2" aria-label="WOFF2 Masche Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="schlaghose-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzSchlaghose-Regular.ttf" aria-label="TTF Schlaghose Regular" download>TTF</a>
+              <a href="fonts/OstsatzSchlaghose-Regular.woff2" aria-label="WOFF2 Schlaghose Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="blitzlicht-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzBlitzlicht-Regular.ttf" aria-label="TTF Blitzlicht Regular" download>TTF</a>
+              <a href="fonts/OstsatzBlitzlicht-Regular.woff2" aria-label="WOFF2 Blitzlicht Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
       </section>
     </div>
     <section class="alphabet">
@@ -1214,9 +1382,12 @@ Z        +0,750    +0,750</div>
 
     function update() {
       const currentWeight = family.id === 'wegweiser' ? weight.value : 400;
+      // Allow for ink outside the advance widths of slanted glyphs.
+      const overhang = family.id === 'blitzlicht' ? .16 : 0;
+      sample.style.paddingInline = overhang + 'em';
       if (fitting) {
         context.font = currentWeight + ' 100px ' + getComputedStyle(sample).fontFamily;
-        const width = context.measureText(sample.defaultValue).width;
+        const width = context.measureText(sample.defaultValue).width + 2 * overhang * 100;
         const unit = Number(family.dataset.unit || 1);
         size.value = unit * Math.floor(sample.clientWidth * 96 / width / unit);
       }
@@ -1283,6 +1454,7 @@ Z        +0,750    +0,750</div>
     window.addEventListener('resize', update);
     document.querySelector('#reset').addEventListener('click', () => {
       showDestination(0);
+      document.querySelector('#shade-pink').checked = true;
       weight.value = weight.defaultValue;
       widthChoice.value = 'Regular';
       sample.value = sample.defaultValue;
