@@ -17,6 +17,10 @@ FAMILY = "Ostsatz Wegweiser"
 STEM = FAMILY.replace(" ", "")
 SCREEN = "Ostsatz Bildfunk"
 SCREEN_STEM = SCREEN.replace(" ", "")
+TERMINAL = "Ostsatz Terminal"
+TERMINAL_STEM = TERMINAL.replace(" ", "")
+PIXEL = "Ostsatz Terminal 80"
+PIXEL_STEM = PIXEL.replace(" ", "")
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
 SOURCES = ROOT / "sources"
@@ -162,6 +166,31 @@ def generate_screen():
     font.save(SOURCES / f"{SCREEN_STEM}-Regular.ufo", overwrite=True)
 
 
+def generate_terminals():
+    from terminal import master as terminal_master
+    from terminal80 import master as pixel_master
+
+    for family, build, ascent, descent in [
+        (TERMINAL, terminal_master, 900, 300),
+        (PIXEL, pixel_master, 800, 200),
+    ]:
+        font = build()
+        set_info(font, family, "Regular", 400)
+        info = font.info
+        pixel = family == PIXEL
+        info.postscriptIsFixedPitch = True
+        info.openTypeOS2Panose = [2, 11, 5, 9, 3, 4, 3, 5, 2, 4]
+        info.openTypeOS2WidthClass = 3 if pixel else 5
+        info.capHeight, info.xHeight = (700, 500) if pixel else (702, 528)
+        info.ascender, info.descender = (700, -200) if pixel else (754, -226)
+        info.openTypeHheaAscender = info.openTypeOS2TypoAscender = info.openTypeOS2WinAscent = (
+            ascent
+        )
+        info.openTypeHheaDescender = info.openTypeOS2TypoDescender = -descent
+        info.openTypeOS2WinDescent = descent
+        font.save(SOURCES / (family.replace(" ", "") + "-Regular.ufo"), overwrite=True)
+
+
 def save(font, stem, style):
     font.recalcTimestamp = False
     font["head"].created = font["head"].modified = int(os.environ["SOURCE_DATE_EPOCH"]) + 2082844800
@@ -214,9 +243,12 @@ def compile_fonts():
         save(font, STEM, style)
 
 
-def compile_screen():
-    font = Font.open(SOURCES / f"{SCREEN_STEM}-Regular.ufo")
-    save(compileTTF(font, removeOverlaps=True), SCREEN_STEM, "Regular")
+def compile_static():
+    for stem in (SCREEN_STEM, TERMINAL_STEM, PIXEL_STEM):
+        font = Font.open(SOURCES / f"{stem}-Regular.ufo")
+        # Stroked paths in Terminal contain quadratic segments.
+        options = {"overlapsBackend": "pathops"} if stem == TERMINAL_STEM else {}
+        save(compileTTF(font, removeOverlaps=True, **options), stem, "Regular")
 
 
 if __name__ == "__main__":
@@ -230,5 +262,6 @@ if __name__ == "__main__":
         SOURCES.mkdir(exist_ok=True)
         generate()
         generate_screen()
+        generate_terminals()
     compile_fonts()
-    compile_screen()
+    compile_static()

@@ -1,4 +1,4 @@
-"""Build the two-family Ostsatz specimen from the static typefaces."""
+"""Build the Ostsatz specimen from the static typefaces."""
 
 from io import BytesIO
 from types import SimpleNamespace
@@ -12,10 +12,25 @@ from reportlab.pdfbase.ttfonts import TTFont as EmbeddedFont
 from reportlab.pdfbase.ttfonts import shapeFragWord
 from reportlab.pdfgen.canvas import Canvas
 
-from build import FAMILY, OUT, ROOT, SCREEN, SCREEN_STEM, STEM, STYLES
+from build import (
+    FAMILY,
+    OUT,
+    PIXEL_STEM,
+    ROOT,
+    SCREEN,
+    SCREEN_STEM,
+    STEM,
+    STYLES,
+    TERMINAL_STEM,
+)
 
 PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
+PATHS["Terminal"] = OUT / f"{TERMINAL_STEM}-Regular.ttf"
+PATHS["Terminal80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
+CHARCOAL, ORANGE = "#181C22", "#FF9869"
+EMERALD, MINT = "#0C221E", "#8EF3BF"
+TITLES = (FAMILY, FAMILY, SCREEN, "Ostsatz Terminal / Terminal 80")
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
 W, H = A4
@@ -51,10 +66,10 @@ def rule(pdf, top, x=LEFT, width=WIDTH, color=INK, thickness=0.65):
 
 def page(pdf, page_no):
     rule(pdf, H, 0, W, PAPER, H)
-    title = FAMILY if page_no < 3 else SCREEN
+    title = TITLES[page_no - 1]
     line(pdf, LEFT, 38, title, 12, "Bold")
     line(pdf, W / 2, 38, "Version 0.1", 11, "Medium")
-    line(pdf, RIGHT, 38, f"0{page_no} / 03", 11, "Medium", end=True)
+    line(pdf, RIGHT, 38, f"{page_no:02} / {len(TITLES):02}", 11, "Medium", end=True)
     rule(pdf, 52, thickness=1.5)
 
 
@@ -198,17 +213,73 @@ def screen_page(pdf):
     footer(pdf, INK)
 
 
+def terminal_page(pdf):
+    page(pdf, 4)
+    code = (
+        "function zeile(n, text) {",
+        "  const breite = n === 0 ? 40 : 80;",
+        "  return text.slice(0, breite);",
+        "}",
+    )
+    for i, (style, name, category, background, highlight) in enumerate(
+        (
+            ("Terminal", "Terminal", "03   /   MONOSPACE", CHARCOAL, ORANGE),
+            ("Terminal80", "Terminal 80", "04   /   PIXELRASTER", EMERALD, MINT),
+        )
+    ):
+        top = 76 + 296 * i
+        accent = HexColor(highlight)
+        advance = shape("0", style, 20)[0]
+        rule(pdf, top + 296, 0, W, HexColor(background), 296)
+        line(pdf, LEFT, top + 30, category, 11, "Bold", accent)
+        line(
+            pdf,
+            RIGHT,
+            top + 30,
+            f"20 pt   /   {advance:g} pt pro Zeichen",
+            11,
+            "Medium",
+            PAPER,
+            end=True,
+        )
+        line(pdf, LEFT, top + 108, name, 80, style, accent)
+        rule(pdf, top + 109, LEFT + shape(name, style, 80)[0] + 8, 32, accent, 6)
+        for j, text in enumerate(code):
+            line(pdf, LEFT, top + 148 + 25 * j, text, 20, style, PAPER)
+        line(pdf, LEFT, top + 271, "0O  1lI|  5S  8B  {[]}  =>", 30, style, accent)
+
+    line(pdf, LEFT, 707, "Eine Zeile, zwei Breiten", 15, "Bold")
+    line(
+        pdf,
+        LEFT,
+        733,
+        "Wo in Terminal 40 Zeichen stehen, passen bei gleicher Schriftgröße 60 in Terminal 80.",
+        12,
+    )
+    line(
+        pdf,
+        LEFT,
+        751,
+        "Die Null trägt in Terminal einen Schrägstrich, in Terminal 80 einen Punkt.",
+        12,
+    )
+    footer(pdf, INK)
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
-    image = Image.new("RGB", (1920, 480), "#C4330F")
+    image = Image.new("RGB", (1920, 960), "#C4330F")
     pen = ImageDraw.Draw(image)
     pen.rectangle((960, 0, 1919, 479), fill="#073DB9")
+    pen.rectangle((0, 480, 959, 959), fill=CHARCOAL)
+    pen.rectangle((960, 480, 1919, 959), fill=EMERALD)
 
-    def label(x, y, text, style, size):
+    def label(x, y, text, style, size, color="#F7F6F0"):
+        shape(text, style, size)
         font = ImageFont.truetype(PATHS[style], size)
         if font.getlength(text) > 840:
             raise ValueError(f"Cover line too wide: {text}")
-        pen.text((x, y), text, font=font, anchor="ls", fill="#F7F6F0")
+        pen.text((x, y), text, font=font, anchor="ls", fill=color)
 
     label(60, 84, "01   /   GROTESK", "Medium", 32)
     label(1020, 84, "02   /   RASTER", "Medium", 32)
@@ -216,6 +287,12 @@ def cover():
     label(1012, 281, "Bildfunk", "Bildfunk", 180)
     label(60, 416, "Hauptbahnhof   →   Gleis 8", "Regular", 48)
     label(1020, 416, "19.30 Uhr   Das Wetter", "Bildfunk", 40)
+    label(60, 564, "03   /   MONOSPACE", "Medium", 32, ORANGE)
+    label(1020, 564, "04   /   PIXELRASTER", "Medium", 32, MINT)
+    label(54, 761, "Terminal", "Terminal", 170, ORANGE)
+    label(1020, 761, "Terminal 80", "Terminal80", 180, MINT)
+    label(60, 896, 'print("Grüße aus Leipzig!")', "Terminal", 48)
+    label(1020, 896, 'print("Grüße aus Leipzig!")', "Terminal80", 50)
     image.save(ROOT / "Ostsatz.png")
 
 
@@ -229,11 +306,12 @@ def main():
     pdf = Canvas(output, pagesize=A4, initialFontName="Regular", invariant=True, lang="de-DE")
     pdf.setAuthor("civico GmbH")
     pdf.setCreator("civico GmbH")
-    pdf.setSubject("Wegweiser und Bildfunk")
+    pdf.setSubject("Wegweiser, Bildfunk, Terminal und Terminal 80")
     pdf.setTitle("Ostsatz / Schriftprobe 0.1")
     poster(pdf)
     samples(pdf)
     screen_page(pdf)
+    terminal_page(pdf)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())

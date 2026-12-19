@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Wegweiser und Bildfunk ausprobieren</title>
+  <title>Ostsatz – Wegweiser, Bildfunk, Terminal und Terminal 80 ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -16,17 +16,31 @@
       src: url("fonts/OstsatzBildfunk-Regular.woff2") format("woff2");
       font-display: swap;
     }
+    @font-face {
+      font-family: "Ostsatz Terminal";
+      src: url("fonts/OstsatzTerminal-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Terminal 80";
+      src: url("fonts/OstsatzTerminal80-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
       --paper: #f7f6f0;
       --ink: #151914;
       --terra: #bd350f;
       --cobalt: #123aa8;
+      --plum: #732960;
+      --pine: #056341;
       --rule: #a4a59e;
       --gutter: clamp(1.25rem, 3.6vw, 4rem);
       --ui: system-ui, sans-serif;
       --wegweiser: "Ostsatz Wegweiser", sans-serif;
       --bildfunk: "Ostsatz Bildfunk", monospace;
+      --terminal: "Ostsatz Terminal", monospace;
+      --terminal80: "Ostsatz Terminal 80", monospace;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -34,6 +48,8 @@
         --ink: #f7f6f0;
         --terra: #ff886a;
         --cobalt: #97b5ff;
+        --plum: #f0a2ce;
+        --pine: #8ef3bf;
         --rule: #797e76;
       }
     }
@@ -50,7 +66,9 @@
       font: 400 1rem/1.4 var(--face);
       font-synthesis: none;
     }
-    body.pixel { --accent: var(--cobalt); --face: var(--bildfunk) }
+    .bildfunk { --accent: var(--cobalt); --face: var(--bildfunk) }
+    .terminal { --accent: var(--plum); --face: var(--terminal) }
+    .terminal80 { --accent: var(--pine); --face: var(--terminal80) }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -67,21 +85,19 @@
     h1 svg { width: 1.52em; height: 1em; fill: var(--accent) }
     .families {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: .75rem;
+      --name-size: min(3.55vw, 3.9rem);
     }
     .families label {
-      color: var(--terra);
-      border: 2px solid var(--terra);
+      color: var(--accent);
+      border: 2px solid var(--accent);
       cursor: pointer;
-      padding: clamp(.7rem, 1.6vw, 1.7rem);
-      font: 600 min(6.6vw, 7rem)/1.15 var(--wegweiser);
+      padding: clamp(.7rem, 1.2vw, 1.4rem);
+      font: 400 var(--name-size)/1.15 var(--face);
+      overflow-wrap: anywhere;
     }
-    .families label:last-child {
-      color: var(--cobalt);
-      border-color: var(--cobalt);
-      font: 400 min(6.6vw, 7rem)/1.15 var(--bildfunk);
-    }
+    .families .wegweiser { --accent: var(--terra); --face: var(--wegweiser); font-weight: 600 }
     .families label:has(:checked) { color: var(--paper); background: var(--accent) }
     .families label:hover { box-shadow: inset 0 0 0 1px currentColor }
     .families label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px }
@@ -176,11 +192,50 @@
     }
     h3 { font-size: clamp(1.85rem, 2.7vw, 3.2rem); line-height: 1.15; margin: 0 0 .3em }
     article p { font-size: clamp(1.15rem, 1.5vw, 1.65rem) }
-    .pixel h3 { font-size: 40px; font-weight: 400 }
-    .pixel article p { font-size: 20px }
+    .bildfunk h3, .terminal80 h3 { font-size: 40px }
+    body:not(.wegweiser) h3 { font-weight: 400 }
+    body:not(.wegweiser) article p { font-size: 20px }
     .examples > * { min-width: 0; overflow-wrap: anywhere }
     .file { gap: .4rem; margin-bottom: .65rem; font-size: clamp(1.1rem, 1.6vw, 1.8rem) }
     .file span { display: flex; gap: .85rem }
+    .switches { display: flex; gap: 1.25rem; flex-wrap: wrap }
+    .switches button[aria-pressed=true] { color: var(--accent); text-decoration-thickness: .16em }
+    .comparison { padding-top: .75rem }
+    .panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+      margin-top: .5rem;
+    }
+    .panels section {
+      color: #faf6eb;
+      background: #181c22;
+      padding: clamp(1rem, 1.6vw, 1.6rem);
+      font: 400 20px/1.5 var(--face);
+    }
+    .panels .terminal80 { color: #cdfae0; background: #0c221e }
+    .panels h3 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+      color: #ff9869;
+      font-size: 30px;
+      margin: 0;
+    }
+    .panels .terminal80 h3 { color: #8ef3bf }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+      font: inherit;
+      max-height: 15em;
+      overflow: auto;
+      margin: .8em 0;
+    }
+    pre:focus-visible { outline-color: currentColor }
+    .detail { border-top: 1px solid #78847e; padding-top: .4em; font-size: 30px }
     .alphabet { border-top: 1px solid; padding-top: 1.25rem }
     .alphabet p {
       overflow-wrap: anywhere;
@@ -190,15 +245,19 @@
     }
     footer { border-top: 1px solid; margin-top: var(--gutter); padding: 1.25rem 0 1.75rem }
     @media (max-width: 60rem) {
+      .families { grid-template-columns: repeat(2, minmax(0, 1fr)); --name-size: min(6.6vw, 3rem) }
+      .family-label { margin-bottom: .75rem }
       .examples { grid-template-columns: 1fr 1.25fr }
       .pair { font-size: 22vw }
       .files { grid-column: 1 / -1 }
       .file { font-size: 1.6rem }
+      .panels { grid-template-columns: minmax(0, 1fr) }
     }
     @media (max-width: 45rem) {
       header p { order: 1; width: 100%; text-wrap: balance }
       h1 { font-size: 1.4rem; gap: .45rem }
       .families { gap: .45rem }
+      .switches { gap: .9rem }
       .controls { grid-template-columns: 1fr; gap: .5rem }
       .control label { min-width: 4rem }
       textarea { margin-block: 1rem 1.75rem }
@@ -211,6 +270,7 @@
       .family-label, .toolbar, button { font-size: .8rem }
       .toolbar { gap: .3rem }
       .file { font-size: 1.25rem }
+      .detail { font-size: 20px }
     }
   </style>
 </head>
@@ -227,19 +287,33 @@
   </header>
   <main>
     <div class="families" role="radiogroup" aria-label="Schriftfamilie">
-      <label>
+      <label class="wegweiser">
         <span class="family-label ui">
           01 / Grotesk
-          <input type="radio" name="family" id="wegweiser" checked>
+          <input type="radio" name="family" id="wegweiser" value="Wegweiser" checked>
         </span>
         Wegweiser
       </label>
-      <label>
+      <label class="bildfunk">
         <span class="family-label ui">
           02 / Raster
-          <input type="radio" name="family" id="bildfunk">
+          <input type="radio" name="family" id="bildfunk" value="Bildfunk" data-unit="20">
         </span>
         Bildfunk
+      </label>
+      <label class="terminal">
+        <span class="family-label ui">
+          03 / Mono
+          <input type="radio" name="family" id="terminal" value="Terminal">
+        </span>
+        Terminal
+      </label>
+      <label class="terminal80">
+        <span class="family-label ui">
+          04 / Mono
+          <input type="radio" name="family" id="terminal80" value="Terminal 80" data-unit="10">
+        </span>
+        Terminal 80
       </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
@@ -260,8 +334,32 @@
         <input type="range" id="weight" min="400" max="700" value="580">
         <span id="weight-value" aria-hidden="true"></span>
       </div>
-      <p id="grid" hidden>Das Raster von Bildfunk ist bei Vielfachen von 20&nbsp;px besonders scharf.</p>
+      <p id="bildfunk-note" hidden>Das Raster von Bildfunk ist bei Vielfachen von 20&nbsp;px besonders scharf.</p>
+      <p id="terminal-note" hidden>Die Zeichen sind gleich breit. Bei 20&nbsp;px belegt jedes Zeichen 12&nbsp;px.</p>
+      <p id="terminal80-note" hidden>Das schmale Raster von Terminal 80 ist bei Vielfachen von 10&nbsp;px besonders scharf.</p>
     </div>
+    <section class="comparison" hidden>
+      <div class="toolbar">
+        <h2 class="ui">Terminal und Terminal 80 bei 20&nbsp;px</h2>
+        <div class="switches" role="group" aria-label="Text im Vergleich">
+          <button type="button" data-view="code" aria-pressed="true">Code</button>
+          <button type="button" data-view="shell" aria-pressed="false">Konsole</button>
+          <button type="button" data-view="custom" aria-pressed="false">Eigener Text</button>
+        </div>
+      </div>
+      <div class="panels">
+        <section class="terminal">
+          <h3>Terminal <span class="ui">12 px pro Zeichen</span></h3>
+          <pre tabindex="0" aria-label="Text in Terminal"></pre>
+          <p class="detail">0O 1lI | {[]} =&gt;</p>
+        </section>
+        <section class="terminal80">
+          <h3>Terminal 80 <span class="ui">8 px pro Zeichen</span></h3>
+          <pre tabindex="0" aria-label="Text in Terminal 80"></pre>
+          <p class="detail">0O 1lI | {[]} =&gt;</p>
+        </section>
+      </div>
+    </section>
     <div class="examples">
       <p class="pair" id="pair" aria-hidden="true">Ag</p>
       <article>
@@ -304,6 +402,18 @@
             <a href="fonts/OstsatzBildfunk-Regular.woff2" aria-label="WOFF2 Bildfunk Regular" download>WOFF2</a>
           </span>
         </p>
+        <p class="file" id="terminal-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzTerminal-Regular.ttf" aria-label="TTF Terminal Regular" download>TTF</a>
+            <a href="fonts/OstsatzTerminal-Regular.woff2" aria-label="WOFF2 Terminal Regular" download>WOFF2</a>
+          </span>
+        </p>
+        <p class="file" id="terminal80-files" hidden>Regular 400
+          <span class="ui">
+            <a href="fonts/OstsatzTerminal80-Regular.ttf" aria-label="TTF Terminal 80 Regular" download>TTF</a>
+            <a href="fonts/OstsatzTerminal80-Regular.woff2" aria-label="WOFF2 Terminal 80 Regular" download>WOFF2</a>
+          </span>
+        </p>
       </section>
     </div>
     <section class="alphabet">
@@ -322,9 +432,37 @@
     const size = document.querySelector('#size');
     const weight = document.querySelector('#weight');
     const pair = document.querySelector('#pair');
-    const bildfunk = document.querySelector('#bildfunk');
+    const families = document.querySelectorAll('[name=family]');
+    const views = document.querySelectorAll('[data-view]');
+    const comparison = document.querySelector('.comparison');
+    const examples = {
+      code: [
+        'function zeile(s, n) {',
+        '  return s.slice(0, n);',
+        '}',
+        '',
+        'zeile("Grüße!", 80);'
+      ].join('\n'),
+      shell: [
+        '$ tree schriften/',
+        'schriften/',
+        '├── druck',
+        '└── bildschirm',
+        '    └── terminal'
+      ].join('\n')
+    };
     const context = document.createElement('canvas').getContext('2d');
     let fitting = true;
+    let family;
+    let view = 'code';
+
+    function compare(key) {
+      view = key;
+      for (const button of views) button.setAttribute('aria-pressed', button.dataset.view === key);
+      for (const pane of comparison.querySelectorAll('pre')) {
+        pane.textContent = key === 'custom' ? sample.value : examples[key];
+      }
+    }
 
     function adjustHeight() {
       sample.style.height = 'auto';
@@ -332,11 +470,11 @@
     }
 
     function update() {
-      const currentWeight = bildfunk.checked ? 400 : weight.value;
+      const currentWeight = family.id === 'wegweiser' ? weight.value : 400;
       if (fitting) {
         context.font = currentWeight + ' 100px ' + getComputedStyle(sample).fontFamily;
         const width = context.measureText(sample.defaultValue).width;
-        const unit = bildfunk.checked ? 20 : 1;
+        const unit = Number(family.dataset.unit || 1);
         size.value = unit * Math.floor(sample.clientWidth * 96 / width / unit);
       }
       sample.style.fontSize = size.value + 'px';
@@ -349,32 +487,52 @@
     }
 
     function selectFamily() {
-      const pixel = bildfunk.checked;
-      document.body.classList.toggle('pixel', pixel);
-      document.querySelector('#weight-control').hidden = pixel;
-      document.querySelector('#grid').hidden = !pixel;
-      document.querySelector('#wegweiser-files').hidden = pixel;
-      document.querySelector('#bildfunk-files').hidden = !pixel;
+      family = document.querySelector('[name=family]:checked');
+      for (const option of families) {
+        const note = option.id === 'wegweiser' ? 'weight-control' : option.id + '-note';
+        document.getElementById(note).hidden = !option.checked;
+        document.getElementById(option.id + '-files').hidden = !option.checked;
+        document.body.classList.toggle(option.id, option.checked);
+      }
+      const isTerminal = family.id === 'terminal' || family.id === 'terminal80';
+      comparison.hidden = !isTerminal;
+      if (isTerminal) compare(view);
+      pair.textContent = isTerminal ? '0O' : 'Ag';
       const download = document.querySelector('#download');
-      download.href = document.querySelector(pixel ? '#bildfunk-files a' : '#wegweiser-files a').href;
-      download.setAttribute('aria-label', pixel ? 'TTF laden für Bildfunk' : 'TTF laden für Wegweiser');
+      download.href = document.querySelector('#' + family.id + '-files a').href;
+      download.setAttribute('aria-label', 'TTF laden für ' + family.value);
       update();
     }
 
+    for (const button of views) {
+      button.addEventListener('click', () => {
+        compare(button.dataset.view);
+        if (view === 'custom') sample.focus();
+      });
+    }
     document.querySelector('.families').addEventListener('change', selectFamily);
     size.addEventListener('input', () => {
       fitting = false;
       update();
     });
     weight.addEventListener('input', update);
-    sample.addEventListener('input', adjustHeight);
+    sample.addEventListener('input', () => {
+      adjustHeight();
+      if (comparison.hidden) view = 'custom';
+      else compare('custom');
+    });
     window.addEventListener('resize', update);
     document.querySelector('#reset').addEventListener('click', () => {
       weight.value = weight.defaultValue;
       sample.value = sample.defaultValue;
       fitting = true;
+      compare('code');
       update();
     });
+    const requested = new URLSearchParams(location.search).get('schrift');
+    for (const option of families) {
+      if (option.id === requested) option.checked = true;
+    }
     selectFamily();
     document.fonts.ready.then(fonts => {
       document.querySelector('#warning').hidden = [...fonts].every(font => font.status === 'loaded');

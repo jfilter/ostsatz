@@ -12,8 +12,20 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
-from build import FAMILY, OUT, SCREEN, SCREEN_STEM, STEM, STYLES
+from build import (
+    FAMILY,
+    OUT,
+    PIXEL,
+    PIXEL_STEM,
+    SCREEN,
+    SCREEN_STEM,
+    STEM,
+    STYLES,
+    TERMINAL,
+    TERMINAL_STEM,
+)
 from screen import CELL, bitmaps, outline
+from terminal80 import ART, BLOCK, BOX, grid
 
 
 def shaped(font, text, kerning=True):
@@ -51,10 +63,15 @@ class Typeface(unittest.TestCase):
     def test_names(self):
         for ext in ("ttf", "woff2"):
             ids = set()
-            for stem, styles in [(STEM, [*STYLES, "Variable"]), (SCREEN_STEM, ["Regular"])]:
+            for stem, base, styles in [
+                (STEM, FAMILY, [*STYLES, "Variable"]),
+                (SCREEN_STEM, SCREEN, ["Regular"]),
+                (TERMINAL_STEM, TERMINAL, ["Regular"]),
+                (PIXEL_STEM, PIXEL, ["Regular"]),
+            ]:
                 for style in styles:
                     names = TTFont(OUT / f"{stem}-{style}.{ext}")["name"]
-                    family = FAMILY if stem == STEM else SCREEN
+                    family = base
                     if style == "Variable":
                         family += " Variable"
                     self.assertEqual(names.getBestFamilyName(), family)
@@ -185,6 +202,105 @@ class Bildfunk(unittest.TestCase):
         for rows in [("##", "#"), ("##", "X.")]:
             with self.assertRaisesRegex(ValueError, "test row 1"):
                 outline(Font().newGlyph("test"), 2, rows)
+
+
+class Terminals(unittest.TestCase):
+    faces = ((TERMINAL_STEM, 600, 900, -300), (PIXEL_STEM, 400, 800, -200))
+
+    def test_cells(self):
+        required = set(range(32, 127)) | set(map(ord, "ÄÖÜẞäöüß€→←↑↓✓─│┌┐└┘├┤┬┴┼▀▄█▌▐"))
+        charset = set(TTFont(OUT / f"{TERMINAL_STEM}-Regular.ttf").getBestCmap())
+        self.assertFalse(required - charset)
+        self.assertEqual(len(charset), 159)
+        for stem, width, top, bottom in self.faces:
+            for ext in ("ttf", "woff2"):
+                with self.subTest(family=stem, format=ext):
+                    font = TTFont(OUT / f"{stem}-Regular.{ext}")
+                    self.assertEqual(set(font.getBestCmap()), charset)
+                    self.assertEqual(font["head"].unitsPerEm, 1000)
+                    self.assertEqual(font["OS/2"].fsType, 0)
+                    self.assertIn("Open Font License", font["name"].getDebugName(13))
+                    self.assertEqual(font["post"].isFixedPitch, 1)
+                    self.assertEqual(font["OS/2"].panose.bProportion, 9)
+                    self.assertEqual(font["OS/2"].xAvgCharWidth, width)
+                    self.assertEqual({adv for adv, _ in font["hmtx"].metrics.values()}, {width})
+                    self.assertEqual((font["hhea"].ascent, font["hhea"].descent), (top, bottom))
+                    for code, key in font.getBestCmap().items():
+                        g = font["glyf"][key]
+                        if chr(code).isspace():
+                            self.assertEqual(g.numberOfContours, 0)
+                            continue
+                        self.assertGreater(g.numberOfContours, 0, key)
+                        self.assertTrue(0 <= g.xMin < g.xMax <= width, key)
+                        self.assertTrue(bottom <= g.yMin < g.yMax <= top, key)
+                    for ch in "─█":
+                        g = font["glyf"][font.getBestCmap()[ord(ch)]]
+                        self.assertEqual((g.xMin, g.xMax), (0, width))
+                    for ch in "│█":
+                        g = font["glyf"][font.getBestCmap()[ord(ch)]]
+                        self.assertEqual((g.yMin, g.yMax), (bottom, top))
+
+    def test_code_and_identifiers(self):
+        line = 'if (O0[i] !== null) { log("Grüße"); } // ✓'
+        for stem, width, _, _ in self.faces:
+            path = OUT / f"{stem}-Regular.ttf"
+            font = TTFont(path)
+            run = shaped(font, line)
+            self.assertEqual(len(run), len(line))
+            self.assertTrue(all(gid and advance == width for gid, advance in run))
+            self.assertEqual(shaped(font, "äöü"), shaped(font, "a\u0308o\u0308u\u0308"))
+            self.assertEqual(shaped(font, "\u0378"), [(0, width)])
+            for size in (20, 40):
+                raster = ImageFont.truetype(path, size)
+                labels = "0Oo1lI|8B5S"
+                self.assertEqual(len({bytes(raster.getmask(c)) for c in labels}), len(labels))
+                self.assertEqual(raster.getlength("0" * 80), 80 * size * width / 1000)
+
+    def test_accented_vowels(self):
+        font = TTFont(OUT / f"{TERMINAL_STEM}-Regular.ttf")
+
+        def lowercase(ch):
+            # Compare the exact curves before platform-specific rasterization.
+            glyph = font["glyf"][font.getBestCmap()[ord(ch)]]
+            body = []
+            start = 0
+            for end in glyph.endPtsOfContours:
+                coords = glyph.coordinates[start : end + 1]
+                if max(y for _, y in coords) <= 560:
+                    body.append((coords, glyph.flags[start : end + 1]))
+                start = end + 1
+            self.assertTrue(body)
+            return body
+
+        for group in ("aàá", "eèé", "iìí", "oòó", "uùú"):
+            for c in group[1:]:
+                with self.subTest(char=c):
+                    self.assertEqual(lowercase(c), lowercase(group[0]))
+                    glyph = font["glyf"][font.getBestCmap()[ord(c)]]
+                    self.assertGreater(glyph.yMax, 700)
+
+    def test_comparison_operators(self):
+        for plain, combined in (("<", "≤"), (">", "≥")):
+            with self.subTest(char=combined):
+                angle = {(x, y - 2) for x, y in grid(plain)}
+                self.assertEqual(grid(combined), angle | {(0, 7), (1, 7), (2, 7)})
+
+    def test_terminal80_raster(self):
+        self.assertEqual(len({frozenset(grid(c)) for c in ART}), len(ART))
+        for scale in (1, 2, 3, 4):
+            font = ImageFont.truetype(OUT / f"{PIXEL_STEM}-Regular.ttf", 10 * scale)
+            for c in ART | BOX | BLOCK:
+                with self.subTest(scale=scale, char=c):
+                    pixels = grid(c)
+                    if c in ART:
+                        self.assertLessEqual(len(ART[c].strip("0")), 8)
+                        self.assertTrue(all(0 <= x < 3 and 0 <= y < 10 for x, y in pixels))
+                    reference = Image.new("L", (4, 10))
+                    for xy in pixels:
+                        reference.putpixel(xy, 255)
+                    image = Image.new("L", (4 * scale, 10 * scale))
+                    ImageDraw.Draw(image).text((0, 8 * scale), c, font=font, anchor="ls", fill=255)
+                    self.assertEqual(image, reference.resize(image.size, Image.Resampling.NEAREST))
 
 
 if __name__ == "__main__":
