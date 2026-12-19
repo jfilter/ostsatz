@@ -1,16 +1,20 @@
 # Ostsatz
 
 Ostsatz is a collection of four original open-source typefaces inspired by
-East German print, television and computer design.
+East German print, television, typewriters and computers.
 
-[![Wegweiser, Bildfunk, Terminal and Raster 80 in use](Ostsatz.png)](Ostsatz.pdf)
+[![Wegweiser, Bildfunk, Typenrad and Raster 80 in use](Ostsatz.png)](Ostsatz.pdf)
 
 [Try the fonts](https://jfilter.github.io/ostsatz/) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
 To try the fonts, unpack the ZIP and open [index.html](index.html) locally.
-Type a line and switch between families to compare it. [Compare Terminal and Raster 80](https://jfilter.github.io/ostsatz/?schrift=terminal)
+Type a line and switch between families to compare it. [Compare Typenrad and Raster 80](https://jfilter.github.io/ostsatz/?schrift=typenrad)
 with code, shell output or your own text. The offline preview loads the
 fonts from the adjacent `fonts` folder.
+
+**Looking for Ostsatz Terminal?** It is now available as
+[Filter Mono](https://github.com/jfilter/filter-mono) with the same outlines
+and spacing. Use the new family name and file URLs in your project.
 
 ## Fonts
 
@@ -25,10 +29,10 @@ be installed alongside the static weights.
 | Ostsatz Wegweiser | Medium 500 | [TTF](fonts/OstsatzWegweiser-Medium.ttf) | [WOFF2](fonts/OstsatzWegweiser-Medium.woff2) |
 | Ostsatz Wegweiser | Bold 700 | [TTF](fonts/OstsatzWegweiser-Bold.ttf) | [WOFF2](fonts/OstsatzWegweiser-Bold.woff2) |
 | Ostsatz Bildfunk | Regular 400 | [TTF](fonts/OstsatzBildfunk-Regular.ttf) | [WOFF2](fonts/OstsatzBildfunk-Regular.woff2) |
-| Ostsatz Terminal | Regular 400 | [TTF](fonts/OstsatzTerminal-Regular.ttf) | [WOFF2](fonts/OstsatzTerminal-Regular.woff2) |
+| Ostsatz Typenrad | Regular 400 | [TTF](fonts/OstsatzTypenrad-Regular.ttf) | [WOFF2](fonts/OstsatzTypenrad-Regular.woff2) |
 | Ostsatz Raster 80 | Regular 400 | [TTF](fonts/OstsatzRaster80-Regular.ttf) | [WOFF2](fonts/OstsatzRaster80-Regular.woff2) |
 
-Wegweiser and Bildfunk each cover 287 characters. Terminal and Raster 80
+Wegweiser and Bildfunk each cover 287 characters. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
 arrows and basic box-drawing and block characters.
 
@@ -46,15 +50,17 @@ The letters have short serifs and a two-storey *g*. They are drawn on a
 20-cell grid per em and exported as scalable outlines. Try 20, 40 or 60 px
 at normal zoom to see the grid clearly.
 
-**Terminal** is a monospaced face for code. Its slashed zero, curved
-lowercase *l* and wide base on the digit *1* distinguish similar characters.
-Each cell is 0.6 em wide.
+**Typenrad** takes its angular curves from the Quadro 10/12 type wheel
+shown in the [Erika 3004 accessory sheet](https://erika-electronic.de/downloads/historische_dokumente.pdf#page=2).
+Look for the flat sides of the *o*, the bent arm of the *r* and the hook
+at the foot of the *t*. The design builds on Ostsatz Terminal, retaining
+its slashed zero and fixed width of 0.6 em.
 
 **Raster 80** uses a 4 × 10 grid inspired by the 80-column mode
 [documented in the KC 85 D004 manual](https://8bit-museum.de/scans/robotron/kc85-d004manual.pdf#page=18).
 Letters occupy up to three columns and eight rows. The fourth column
 separates adjacent letters. Each cell is 0.4 em wide. At 20 px, 80 characters
-span 640 px in Raster 80 and 960 px in Terminal. Try multiples of 10 px
+span 640 px in Raster 80 and 960 px in Typenrad. Try multiples of 10 px
 to keep the pixel grid crisp.
 
 ## Edit and build
@@ -62,7 +68,7 @@ to keep the pixel grid crisp.
 The editable sources are the two Wegweiser masters in the
 [designspace](sources/OstsatzWegweiser.designspace) and individual UFOs for
 [Bildfunk](sources/OstsatzBildfunk-Regular.ufo),
-[Terminal](sources/OstsatzTerminal-Regular.ufo) and
+[Typenrad](sources/OstsatzTypenrad-Regular.ufo) and
 [Raster 80](sources/OstsatzRaster80-Regular.ufo).
 Keep corresponding points in the same order across the Wegweiser masters.
 The build uses no scans or third-party fonts.
@@ -89,7 +95,7 @@ in place of the default build.
 | --- | --- |
 | [draw.py](draw.py) and [symbols.py](symbols.py) | Wegweiser curves and symbols |
 | [screen_letters.py](screen_letters.py) and [screen.py](screen.py) | Bildfunk bitmaps, accents and contour generation |
-| [terminal.py](terminal.py) and [raster80.py](raster80.py) | Monospaced outlines, bitmap masks and terminal graphics |
+| [typenrad.py](typenrad.py) and [raster80.py](raster80.py) | Monospaced outlines, bitmap masks and terminal graphics |
 | [build.py](build.py) | Font metadata, Wegweiser kerning and exports |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 

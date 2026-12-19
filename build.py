@@ -17,8 +17,8 @@ FAMILY = "Ostsatz Wegweiser"
 STEM = FAMILY.replace(" ", "")
 SCREEN = "Ostsatz Bildfunk"
 SCREEN_STEM = SCREEN.replace(" ", "")
-TERMINAL = "Ostsatz Terminal"
-TERMINAL_STEM = TERMINAL.replace(" ", "")
+TYPENRAD = "Ostsatz Typenrad"
+TYPENRAD_STEM = TYPENRAD.replace(" ", "")
 PIXEL = "Ostsatz Raster 80"
 PIXEL_STEM = PIXEL.replace(" ", "")
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
@@ -166,12 +166,12 @@ def generate_screen():
     font.save(SOURCES / f"{SCREEN_STEM}-Regular.ufo", overwrite=True)
 
 
-def generate_terminals():
+def generate_monospaced():
     from raster80 import master as pixel_master
-    from terminal import master as terminal_master
+    from typenrad import master as typenrad_master
 
     for family, build, ascent, descent in [
-        (TERMINAL, terminal_master, 900, 300),
+        (TYPENRAD, typenrad_master, 900, 300),
         (PIXEL, pixel_master, 800, 200),
     ]:
         font = build()
@@ -244,10 +244,10 @@ def compile_fonts():
 
 
 def compile_static():
-    for stem in (SCREEN_STEM, TERMINAL_STEM, PIXEL_STEM):
+    for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM):
         font = Font.open(SOURCES / f"{stem}-Regular.ufo")
-        # Stroked paths in Terminal contain quadratic segments.
-        options = {"overlapsBackend": "pathops"} if stem == TERMINAL_STEM else {}
+        # Stroked paths in Typenrad contain quadratic segments.
+        options = {"overlapsBackend": "pathops"} if stem == TYPENRAD_STEM else {}
         save(compileTTF(font, removeOverlaps=True, **options), stem, "Regular")
 
 
@@ -262,6 +262,6 @@ if __name__ == "__main__":
         SOURCES.mkdir(exist_ok=True)
         generate()
         generate_screen()
-        generate_terminals()
+        generate_monospaced()
     compile_fonts()
     compile_static()

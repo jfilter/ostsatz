@@ -20,7 +20,7 @@ from build import (
     SCREEN_STEM,
     STEM,
     STYLES,
-    TERMINAL_STEM,
+    TYPENRAD_STEM,
 )
 from raster80 import ART, BLOCK, BOX, grid
 from screen import CELL, bitmaps, outline
@@ -64,7 +64,7 @@ class Typeface(unittest.TestCase):
             for stem, base, styles in [
                 (STEM, FAMILY, [*STYLES, "Variable"]),
                 (SCREEN_STEM, SCREEN, ["Regular"]),
-                (TERMINAL_STEM, "Ostsatz Terminal", ["Regular"]),
+                (TYPENRAD_STEM, "Ostsatz Typenrad", ["Regular"]),
                 (PIXEL_STEM, "Ostsatz Raster 80", ["Regular"]),
             ]:
                 for style in styles:
@@ -202,12 +202,12 @@ class Bildfunk(unittest.TestCase):
                 outline(Font().newGlyph("test"), 2, rows)
 
 
-class Terminals(unittest.TestCase):
-    faces = ((TERMINAL_STEM, 600, 900, -300), (PIXEL_STEM, 400, 800, -200))
+class Monospaced(unittest.TestCase):
+    faces = ((TYPENRAD_STEM, 600, 900, -300), (PIXEL_STEM, 400, 800, -200))
 
     def test_cells(self):
         required = set(range(32, 127)) | set(map(ord, "ÄÖÜẞäöüß€→←↑↓✓─│┌┐└┘├┤┬┴┼▀▄█▌▐"))
-        charset = set(TTFont(OUT / f"{TERMINAL_STEM}-Regular.ttf").getBestCmap())
+        charset = set(TTFont(OUT / f"{TYPENRAD_STEM}-Regular.ttf").getBestCmap())
         self.assertFalse(required - charset)
         self.assertEqual(len(charset), 159)
         for stem, width, top, bottom in self.faces:
@@ -255,7 +255,7 @@ class Terminals(unittest.TestCase):
                 self.assertEqual(raster.getlength("0" * 80), 80 * size * width / 1000)
 
     def test_accented_vowels(self):
-        font = TTFont(OUT / f"{TERMINAL_STEM}-Regular.ttf")
+        font = TTFont(OUT / f"{TYPENRAD_STEM}-Regular.ttf")
 
         def lowercase(ch):
             # Compare the exact curves before platform-specific rasterization.

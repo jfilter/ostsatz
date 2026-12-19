@@ -21,16 +21,16 @@ from build import (
     SCREEN_STEM,
     STEM,
     STYLES,
-    TERMINAL_STEM,
+    TYPENRAD_STEM,
 )
 
 PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
-PATHS["Terminal"] = OUT / f"{TERMINAL_STEM}-Regular.ttf"
+PATHS["Typenrad"] = OUT / f"{TYPENRAD_STEM}-Regular.ttf"
 PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
 CHARCOAL, ORANGE = "#181C22", "#FF9869"
 EMERALD, MINT = "#0C221E", "#8EF3BF"
-TITLES = (FAMILY, FAMILY, SCREEN, "Ostsatz Terminal / Raster 80")
+TITLES = (FAMILY, FAMILY, SCREEN, "Ostsatz Typenrad / Raster 80")
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
 W, H = A4
@@ -213,17 +213,17 @@ def screen_page(pdf):
     footer(pdf, INK)
 
 
-def terminal_page(pdf):
+def monospace_page(pdf):
     page(pdf, 4)
-    code = (
-        "function zeile(n, text) {",
-        "  const breite = n === 0 ? 40 : 80;",
-        "  return text.slice(0, breite);",
-        "}",
+    letter = (
+        "Erfurt, den 12. Oktober 1989",
+        "Bestellung Nr. 08/89",
+        "Bitte liefern Sie zur Erprobung",
+        "zehn Farbbänder für die Erika 3004.",
     )
     for i, (style, name, category, background, highlight) in enumerate(
         (
-            ("Terminal", "Terminal", "03   /   CODE", CHARCOAL, ORANGE),
+            ("Typenrad", "Typenrad", "03   /   SCHREIBMASCHINE", CHARCOAL, ORANGE),
             ("Raster80", "Raster 80", "04   /   PIXEL", EMERALD, MINT),
         )
     ):
@@ -244,25 +244,18 @@ def terminal_page(pdf):
         )
         line(pdf, LEFT, top + 108, name, 80, style, accent)
         rule(pdf, top + 109, LEFT + shape(name, style, 80)[0] + 8, 32, accent, 6)
-        for j, text in enumerate(code):
+        for j, text in enumerate(letter):
             line(pdf, LEFT, top + 148 + 25 * j, text, 20, style, PAPER)
         line(pdf, LEFT, top + 271, "0O  1lI|  5S  8B  {[]}  =>", 30, style, accent)
 
-    line(pdf, LEFT, 707, "Eine Zeile, zwei Breiten", 15, "Bold")
-    line(
-        pdf,
-        LEFT,
-        733,
-        "Wo in Terminal 40 Zeichen stehen, passen bei gleicher Schriftgröße 60 in Raster 80.",
-        12,
+    line(pdf, LEFT, 701, "Eine Zeile, zwei Breiten", 15, "Bold")
+    notes = (
+        "Schriftproben von Quadro 10/12 für die Erika 3004 gaben den Anstoß zu Typenrad.",
+        "Wo in Typenrad 40 Zeichen stehen, passen bei gleicher Schriftgröße 60 in Raster 80.",
+        "Die Null trägt in Typenrad einen Schrägstrich, in Raster 80 einen Punkt.",
     )
-    line(
-        pdf,
-        LEFT,
-        751,
-        "Die Null trägt in Terminal einen Schrägstrich, in Raster 80 einen Punkt.",
-        12,
-    )
+    for i, text in enumerate(notes):
+        line(pdf, LEFT, 728 + i * 19, text, 12)
     footer(pdf, INK)
 
 
@@ -287,11 +280,11 @@ def cover():
     label(1012, 281, "Bildfunk", "Bildfunk", 180)
     label(60, 416, "Hauptbahnhof   →   Gleis 8", "Regular", 48)
     label(1020, 416, "19.30 Uhr   Das Wetter", "Bildfunk", 40)
-    label(60, 564, "03   /   CODE", "Medium", 32, ORANGE)
+    label(60, 564, "03   /   SCHREIBMASCHINE", "Medium", 32, ORANGE)
     label(1020, 564, "04   /   PIXEL", "Medium", 32, MINT)
-    label(54, 761, "Terminal", "Terminal", 170, ORANGE)
+    label(54, 761, "Typenrad", "Typenrad", 170, ORANGE)
     label(1020, 761, "Raster 80", "Raster80", 180, MINT)
-    label(60, 896, 'print("Grüße aus Leipzig!")', "Terminal", 48)
+    label(60, 896, "Erfurt, den 12. Oktober 1989", "Typenrad", 48)
     label(1020, 896, 'print("Grüße aus Leipzig!")', "Raster80", 50)
     image.save(ROOT / "Ostsatz.png")
 
@@ -306,12 +299,12 @@ def main():
     pdf = Canvas(output, pagesize=A4, initialFontName="Regular", invariant=True, lang="de-DE")
     pdf.setAuthor("civico GmbH")
     pdf.setCreator("civico GmbH")
-    pdf.setSubject("Wegweiser, Bildfunk, Terminal und Raster 80")
+    pdf.setSubject("Wegweiser, Bildfunk, Typenrad und Raster 80")
     pdf.setTitle("Ostsatz / Schriftprobe 0.1")
     poster(pdf)
     samples(pdf)
     screen_page(pdf)
-    terminal_page(pdf)
+    monospace_page(pdf)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())
