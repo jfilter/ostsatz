@@ -5,6 +5,7 @@ import unittest
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import ClassVar
 from unittest.mock import patch
 
 import pathops
@@ -30,6 +31,10 @@ from raster80 import ART, BLOCK, BOX, grid
 from screen import CELL, bitmaps, outline
 
 PRINT_FAMILIES = ("Kraftwerk", "Stahlbau", "Mehrspur", "Register", "Lesesaal")
+
+
+TECHNICAL = ("Messwarte", "Vorschub", "Leuchtpunkt", "Gravur", "Stellwerk", "Foyer")
+WIDTHS = {"Eng": 3, "Regular": 5, "Breit": 7}
 
 
 def shaped(font, text, kerning=True):
@@ -73,6 +78,10 @@ class Typeface(unittest.TestCase):
                 (TYPENRAD_STEM, "Ostsatz Typenrad", ["Regular"]),
                 (PIXEL_STEM, "Ostsatz Raster 80", ["Regular"]),
                 *((f"Ostsatz{n}", f"Ostsatz {n}", ["Regular"]) for n in PRINT_FAMILIES),
+                *(
+                    (f"Ostsatz{n}", f"Ostsatz {n}", list(WIDTHS) if n == "Gravur" else ["Regular"])
+                    for n in TECHNICAL
+                ),
             ]:
                 for style in styles:
                     names = TTFont(OUT / f"{stem}-{style}.{ext}")["name"]
@@ -242,6 +251,148 @@ class PrintFamilies(unittest.TestCase):
                     self.assertEqual(pathops.op(left, shifted, pathops.PathOp.INTERSECTION).area, 0)
 
 
+class TechnicalFamilies(unittest.TestCase):
+    # Repertoire size, cell width, top and bottom grid lines.
+    instruments: ClassVar = {
+        "Messwarte": (227, 640, 950, -250),
+        "Vorschub": (165, 520, 900, -200),
+        "Leuchtpunkt": (185, 600, 800, -200),
+        "Stellwerk": (196, 1000, 800, -200),
+    }
+
+    def font(self, family, style="Regular", ext="ttf"):
+        return TTFont(OUT / f"Ostsatz{family}-{style}.{ext}")
+
+    def test_formats_and_coverage(self):
+        for family in TECHNICAL:
+            mono = family in self.instruments
+            reference = self.font("Typenrad" if mono else "Wegweiser").getBestCmap()
+            for style in WIDTHS if family == "Gravur" else ("Regular",):
+                with self.subTest(family=family, style=style):
+                    font = self.font(family, style)
+                    web = self.font(family, style, "woff2")
+                    cm = font.getBestCmap()
+                    self.assertTrue(reference.keys() <= cm.keys())
+                    self.assertEqual(len(cm), self.instruments[family][0] if mono else 287)
+                    self.assertEqual(cm, web.getBestCmap())
+                    self.assertEqual(font["hmtx"].metrics, web["hmtx"].metrics)
+                    for f in (font, web):
+                        self.assertEqual(f["name"].getDebugName(6), f"Ostsatz{family}-{style}")
+                        self.assertEqual(f["OS/2"].usWeightClass, 400)
+                        self.assertEqual(f["OS/2"].usWidthClass, WIDTHS[style])
+                        self.assertEqual(f["OS/2"].fsType, 0)
+                        self.assertIn("Open Font License", f["name"].getDebugName(13))
+                        self.assertEqual(f["post"].isFixedPitch, int(mono))
+                        self.assertEqual("GPOS" in f, not mono)
+                        self.assertEqual(f["head"].unitsPerEm, 1000)
+                    for code, key in cm.items():
+                        g = font["glyf"][key]
+                        self.assertEqual(g, web["glyf"][key], key)
+                        self.assertGreater(font["hmtx"][key][0], 0, key)
+                        if chr(code).isspace():
+                            self.assertEqual(g.numberOfContours, 0, key)
+                            continue
+                        self.assertGreater(g.numberOfContours, 0, key)
+                        self.assertTrue(
+                            font["hhea"].descent <= g.yMin < g.yMax <= font["hhea"].ascent, key
+                        )
+                        self.assertLess(g.xMin, g.xMax, key)
+                    self.assertEqual(shaped(font, "äöü"), shaped(font, "a\u0308o\u0308u\u0308"))
+                    self.assertTrue(
+                        all(gid and adv > 0 for gid, adv in shaped(font, "Rücklauf 01 / 35 °C → ẞ"))
+                    )
+                    self.assertEqual(shaped(font, "\u0378")[0][0], 0)
+                    self.assertEqual(len({adv for _, adv in shaped(font, "0123456789")}), 1)
+
+    def test_instrument_cells(self):
+        for family, (_, width, top, bottom) in self.instruments.items():
+            f = self.font(family)
+            with self.subTest(family=family):
+                self.assertEqual({adv for adv, _ in f["hmtx"].metrics.values()}, {width})
+                self.assertEqual((f["hhea"].ascent, f["hhea"].descent), (top, bottom))
+                self.assertEqual(f["OS/2"].panose.bProportion, 9)
+                cm = f.getBestCmap()
+                for code, k in cm.items():
+                    g = f["glyf"][k]
+                    if not g.numberOfContours:
+                        continue
+                    # Diagonal rails overlap their neighbours at the tile corners.
+                    extra = (
+                        59
+                        if family == "Stellwerk" and chr(code) in "╱╲╳\ue000\ue001\ue002\ue003"
+                        else 0
+                    )
+                    self.assertTrue(-extra <= g.xMin < g.xMax <= width + extra, k)
+                for a, b in ("0O", "I1", "B8", "S5", "ßẞ"):
+                    self.assertNotEqual(f["glyf"][cm[ord(a)]], f["glyf"][cm[ord(b)]])
+                if family != "Leuchtpunkt":
+                    for c in "─█":
+                        g = f["glyf"][cm[ord(c)]]
+                        self.assertEqual((g.xMin, g.xMax), (0, width))
+                    for c in "│█":
+                        g = f["glyf"][cm[ord(c)]]
+                        self.assertEqual((g.yMin, g.yMax), (bottom, top))
+
+    def test_rails(self):
+        f = self.font("Stellwerk")
+
+        def edge(c, y):
+            g = f["glyf"][f.getBestCmap()[ord(c)]]
+            return sorted(x for x, h in g.coordinates if h == y)
+
+        for right, left in (("╱", "╱"), ("\ue000", "\ue003")):
+            self.assertEqual(edge(right, 800), [941, 1059])
+            self.assertEqual(edge(left, -200), [-59, 59])
+        for left, right in (("╲", "╲"), ("\ue001", "\ue002")):
+            self.assertEqual(edge(left, 800), [-59, 59])
+            self.assertEqual(edge(right, -200), [941, 1059])
+        self.assertEqual(edge("─", 800), [])
+        for family, chars in (("Messwarte", "╬╋┼"), ("Stellwerk", "┼⊕")):
+            f = self.font(family)
+            for c in chars:
+                g = f["glyf"][f.getBestCmap()[ord(c)]]
+                self.assertEqual(
+                    (g.xMin, g.xMax, g.yMin, g.yMax),
+                    (0, f["hhea"].advanceWidthMax, f["hhea"].descent, f["hhea"].ascent),
+                )
+
+    def test_lamps(self):
+        f = self.font("Leuchtpunkt")
+        self.assertEqual(sum(a for _, a in shaped(f, "LINIE 02 BEREIT   48 STK")), 14400)
+        for code, k in f.getBestCmap().items():
+            g = f["glyf"][k]
+            if not g.numberOfContours:
+                continue
+            dots = set()
+            start = 0
+            for end in g.endPtsOfContours:
+                x, y = zip(*g.coordinates[start : end + 1])
+                self.assertEqual((max(x) - min(x), max(y) - min(y)), (80, 80))
+                self.assertTrue(any(flag & 1 == 0 for flag in g.flags[start : end + 1]))
+                self.assertIn(min(x), range(60, 461, 100))
+                self.assertIn(min(y), range(0, 601, 100))
+                dots.add((min(x), min(y)))
+                start = end + 1
+            self.assertEqual(len(dots), g.numberOfContours)
+            if chr(code) == "█":
+                self.assertEqual(len(dots), 35)
+        self.assertEqual(f["glyf"]["A"], f["glyf"]["a"])
+
+    def test_engraving_widths(self):
+        lengths = []
+        for style in WIDTHS:
+            font = self.font("Gravur", style)
+            lengths.append(sum(w for _, w in shaped(font, "Gebläse 03")))
+            hyphen = font["glyf"][font.getBestCmap()[ord("-")]]
+            self.assertEqual(hyphen.yMax - hyphen.yMin, 74)
+            for char, strokes in (("|", 1), ("¦", 2)):
+                bar = font["glyf"][font.getBestCmap()[ord(char)]]
+                self.assertEqual(bar.numberOfContours, strokes)
+                self.assertEqual(bar.xMax - bar.xMin, 74)
+        self.assertLess(lengths[0], lengths[1])
+        self.assertLess(lengths[1], lengths[2])
+
+
 class Specimen(unittest.TestCase):
     def test_print_pages(self):
         pages = {}
@@ -256,13 +407,17 @@ class Specimen(unittest.TestCase):
                 specimen.main()
             self.assertTrue((Path(tmp) / "Ostsatz.pdf").read_bytes().startswith(b"%PDF-"))
             with Image.open(Path(tmp) / "Ostsatz.png") as cover:
-                self.assertEqual(cover.size, (2160, 1080))
-        self.assertEqual(set(pages), set(range(1, 10)))
-        for number, family in enumerate(PRINT_FAMILIES, 5):
+                self.assertEqual(cover.size, (2160, 1800))
+        self.assertEqual(set(pages), set(range(1, 16)))
+        for number, family in enumerate((*PRINT_FAMILIES, *TECHNICAL), 5):
             lines = pages[number]
             self.assertIn(("Bold", f"Ostsatz {family}"), lines)
-            self.assertIn(("Medium", f"{number:02} / 09"), lines)
-            self.assertEqual({style for style, _ in lines} & set(PRINT_FAMILIES), {family})
+            self.assertIn(("Medium", f"{number:02} / 15"), lines)
+            self.assertEqual(
+                {style for style, _ in lines} & {*PRINT_FAMILIES, *TECHNICAL}, {family}
+            )
+        for style in ("GravurEng", "Gravur", "GravurBreit"):
+            self.assertIn((style, "Gebläse 03"), pages[13])
         with self.assertRaisesRegex(ValueError, "missing glyphs"):
             specimen.shape("A\u0378", "Register", 12)
         with self.assertRaisesRegex(ValueError, "Outside the text area"):
@@ -270,7 +425,10 @@ class Specimen(unittest.TestCase):
 
     def test_missing_fonts(self):
         with TemporaryDirectory() as tmp, patch.object(specimen, "ROOT", Path(tmp)):
-            paths = {name: Path(tmp) / f"{name}.ttf" for name in PRINT_FAMILIES}
+            paths = {
+                name: Path(tmp) / f"{name}.ttf"
+                for name in (*PRINT_FAMILIES, *TECHNICAL, "GravurEng", "GravurBreit")
+            }
             with patch.dict(specimen.PATHS, paths), self.assertRaises(SystemExit) as exc:
                 specimen.main()
             for path in paths.values():

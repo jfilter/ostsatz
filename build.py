@@ -12,10 +12,16 @@ from ufo2ft import compileTTF, compileVariableTTF
 from ufoLib2 import Font
 
 from draw import master
+from foyer import master as foyer
+from gravur import master as gravur
 from kraftwerk import master as kraftwerk
+from leuchtpunkt import master as leuchtpunkt
 from mehrspur import master as mehrspur
+from messwarte import master as messwarte
 from stahlbau import master as stahlbau
+from stellwerk import master as stellwerk
 from text_faces import lesesaal, register
+from vorschub import master as vorschub
 
 FAMILY = "Ostsatz Wegweiser"
 STEM = FAMILY.replace(" ", "")
@@ -33,6 +39,15 @@ PRINT_FAMILIES = {
     "Register": (register, 548, 0.68),
     "Lesesaal": (lesesaal, 510, 0.85),
 }
+# Drawing, cap height, x-height, ascender, descender and line metrics.
+INSTRUMENTS = {
+    "Messwarte": (messwarte, 700, 500, 750, -200, 950, -250),
+    "Vorschub": (vorschub, 700, 500, 700, -200, 900, -200),
+    "Leuchtpunkt": (leuchtpunkt, 680, 680, 680, -100, 800, -200),
+    "Stellwerk": (stellwerk, 660, 480, 660, -200, 800, -200),
+}
+SIGNAGE = {"Gravur": {"Eng": 3, "Regular": 5, "Breit": 7}, "Foyer": {"Regular": 5}}
+TECHNICAL_FAMILIES = ("Messwarte", "Vorschub", "Leuchtpunkt", "Gravur", "Stellwerk", "Foyer")
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
 SOURCES = ROOT / "sources"
@@ -215,6 +230,32 @@ def generate_print():
         font.save(SOURCES / f"Ostsatz{family}-Regular.ufo", overwrite=True)
 
 
+def generate_technical():
+    for family, (build, cap, x, asc, desc, top, bottom) in INSTRUMENTS.items():
+        font = build()
+        set_info(font, f"Ostsatz {family}", "Regular", 400)
+        info = font.info
+        info.postscriptIsFixedPitch = True
+        info.openTypeOS2Panose = [2, 11, 5, 9, 3, 4, 3, 5, 2, 4]
+        info.capHeight, info.xHeight = cap, x
+        info.ascender, info.descender = asc, desc
+        info.openTypeHheaAscender = info.openTypeOS2TypoAscender = info.openTypeOS2WinAscent = top
+        info.openTypeHheaDescender = info.openTypeOS2TypoDescender = bottom
+        info.openTypeOS2WinDescent = -bottom
+        font.save(SOURCES / f"Ostsatz{family}-Regular.ufo", overwrite=True)
+    for family, styles in SIGNAGE.items():
+        for style, width in styles.items():
+            font = gravur(style) if family == "Gravur" else foyer()
+            set_info(font, f"Ostsatz {family}", style, 400)
+            info = font.info
+            info.xHeight = 510 if family == "Gravur" else 530
+            info.openTypeOS2WidthClass = width
+            if style != "Regular":
+                info.styleMapFamilyName = f"Ostsatz {family} {style}"
+                info.styleMapStyleName = "regular"
+            font.save(SOURCES / f"Ostsatz{family}-{style}.ufo", overwrite=True)
+
+
 def save(font, stem, style):
     font.recalcTimestamp = False
     font["head"].created = font["head"].modified = int(os.environ["SOURCE_DATE_EPOCH"]) + 2082844800
@@ -268,11 +309,15 @@ def compile_fonts():
 
 
 def compile_static():
-    for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM, *("Ostsatz" + f for f in PRINT_FAMILIES)):
-        font = Font.open(SOURCES / f"{stem}-Regular.ufo")
+    faces = [(stem, "Regular") for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM)]
+    for family in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES):
+        for style in SIGNAGE.get(family, ("Regular",)):
+            faces.append((f"Ostsatz{family}", style))
+    for stem, style in faces:
+        font = Font.open(SOURCES / f"{stem}-{style}.ufo")
         # Some stroked paths contain quadratic segments.
         options = {"overlapsBackend": "pathops"} if stem not in (SCREEN_STEM, PIXEL_STEM) else {}
-        save(compileTTF(font, removeOverlaps=True, **options), stem, "Regular")
+        save(compileTTF(font, removeOverlaps=True, **options), stem, style)
 
 
 if __name__ == "__main__":
@@ -288,5 +333,6 @@ if __name__ == "__main__":
         generate_screen()
         generate_monospaced()
         generate_print()
+        generate_technical()
     compile_fonts()
     compile_static()

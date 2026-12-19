@@ -22,6 +22,7 @@ from build import (
     SCREEN_STEM,
     STEM,
     STYLES,
+    TECHNICAL_FAMILIES,
     TYPENRAD_STEM,
 )
 
@@ -29,19 +30,25 @@ PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
 PATHS["Typenrad"] = OUT / f"{TYPENRAD_STEM}-Regular.ttf"
 PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
-for name in PRINT_FAMILIES:
+for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES):
     PATHS[name] = OUT / f"Ostsatz{name}-Regular.ttf"
+for style in ("Eng", "Breit"):
+    PATHS[f"Gravur{style}"] = OUT / f"OstsatzGravur-{style}.ttf"
 POPPY, GOLD = "#FF6040", "#FFC92B"
 VIOLET, PINK = "#33184F", "#FF9CCB"
 GREEN, WINE = "#005945", "#872042"
 CHARCOAL, ORANGE = "#181C22", "#FF9869"
 EMERALD, MINT = "#0C221E", "#8EF3BF"
+PANEL, PHOSPHOR = "#102420", "#97F6B1"
+MACHINE, ICE = "#0A4773", "#CAE8FF"
+DISPLAY, LAMP = "#1B0E10", "#FF6347"
+ENAMEL, TILE, LIGHT = "#204C44", "#DED9BC", "#FFD750"
 TITLES = (
     FAMILY,
     FAMILY,
     SCREEN,
     "Ostsatz Typenrad / Raster 80",
-    *(f"Ostsatz {name}" for name in PRINT_FAMILIES),
+    *(f"Ostsatz {name}" for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES)),
 )
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
@@ -482,10 +489,189 @@ def lesesaal_page(pdf):
     )
 
 
+def messwarte_page(pdf):
+    page(pdf, 10)
+    green, amber = HexColor(PHOSPHOR), HexColor(GOLD)
+    rule(pdf, 672, 0, W, HexColor(PANEL), 596)
+    line(pdf, LEFT, 113, "Kühlwasser   /   Kreis 02", 17, "Messwarte", green)
+    line(pdf, RIGHT, 113, "14.28 Uhr", 17, "Messwarte", PAPER, end=True)
+    rule(pdf, 131, color=green)
+    fit(pdf, 223, "Messwarte", "Messwarte", green)
+    diagram = (
+        "    ┌──────────┐",
+        "  ┌─┤ Pumpe 01 ├───┐",
+        "  │ └──────────┘   │",
+        "──┤                ├───▶ K 02",
+        "  │ ┌──────────┐   │",
+        "  └─┤ Pumpe 02 ├───┘",
+        "    └──────────┘",
+    )
+    size = WIDTH / shape(max(diagram, key=len), "Messwarte", 1)[0]
+    for row, text in enumerate(diagram):
+        line(pdf, LEFT, 274 + row * 1.2 * size, text, size, "Messwarte", green)
+    for i, (name, value) in enumerate(
+        (("Vorlauf", "18,4 °C"), ("Rücklauf", "36,8 °C"), ("Druck", "245 kPa"))
+    ):
+        top = 495 + i * 58
+        rule(pdf, top, color=green)
+        line(pdf, LEFT, top + 40, name, 30, "Messwarte", PAPER)
+        line(pdf, RIGHT, top + 40, value, 30, "Messwarte", amber, end=True)
+    colophon(
+        pdf,
+        "Messwarte   /   Prozessleittechnik",
+        "Das Schaubild besteht aus Schriftzeichen. Bei 120 % Zeilenhöhe schließen die Rohre bündig.",
+        "Vorbild für die Zeichenwahl war der Symboleditor des Teltower Leitsystems audatec.",
+    )
+
+
+def vorschub_page(pdf):
+    page(pdf, 11)
+    blue = HexColor(MACHINE)
+    rule(pdf, 226, 0, W, blue, 150)
+    fit(pdf, 192, "Vorschub", "Vorschub", PAPER)
+    line(pdf, LEFT, 269, "Achse", 20, "Vorschub", blue)
+    line(pdf, RIGHT, 269, "Position in mm", 20, "Vorschub", blue, end=True)
+    for i, (axis, value) in enumerate(
+        (("X", "+0248.650"), ("Y", "−0012.080"), ("Z", "+0300.125"), ("W", "+0000.000"))
+    ):
+        top = 285 + 77 * i
+        rule(pdf, top, color=blue)
+        line(pdf, LEFT, top + 59, axis, 58, "Vorschub", blue)
+        line(pdf, RIGHT, top + 59, value, 58, "Vorschub", end=True)
+    rule(pdf, 593, color=blue, thickness=2)
+    for i in range(81):
+        tick = 19 if i % 10 == 0 else 12 if i % 5 == 0 else 6
+        rule(pdf, 593 + tick, LEFT + i * (WIDTH - 1) / 80, 1, blue, tick)
+    line(pdf, LEFT, 657, "O0   I1   S5   B8", 28, "Vorschub", blue)
+    line(pdf, RIGHT, 657, "0123456789", 28, "Vorschub", blue, end=True)
+    colophon(
+        pdf,
+        "Vorschub   /   Maschinenanzeige",
+        "In der Null verläuft ein schräger Strich. Beim großen O bleibt die Mitte frei.",
+        "Die Programmieransicht der CNC 600-3 gab die Idee für den Ziffernvergleich.",
+    )
+
+
+def leuchtpunkt_page(pdf):
+    page(pdf, 12)
+    red, dim = HexColor(LAMP), HexColor("#48201D")
+    rule(pdf, 672, 0, W, HexColor(DISPLAY), 596)
+    line(pdf, LEFT, 125, "LEUCHTPUNKT", 33, "Leuchtpunkt", red)
+    line(pdf, RIGHT, 125, "5 × 7", 33, "Leuchtpunkt", red, end=True)
+    for text, color in (("██", dim), ("24", red)):
+        fit(pdf, 455, text, "Leuchtpunkt", color)
+    # The same unlit positions remain visible behind each message.
+    for i, message in enumerate(
+        ("HALLE 03 / PUMPE BEREIT", "MOTOR 2   ↑   1250 U/MIN", "TEMPERATUR         62 °C")
+    ):
+        size = (WIDTH - 5 * 7) / shape("0" * 24, "Leuchtpunkt", 1)[0]
+        if len(message) > 24:
+            raise ValueError(f"Display overflow: {message}")
+        for group in range(6):
+            x = LEFT + group * (4 * size * 0.6 + 7)
+            content = message.ljust(24)[group * 4 : group * 4 + 4]
+            line(pdf, x, 520 + i * 56, "████", size, "Leuchtpunkt", dim)
+            line(pdf, x, 520 + i * 56, content, size, "Leuchtpunkt", red)
+    colophon(
+        pdf,
+        "Leuchtpunkt   /   Punktmatrix",
+        "Jeder Buchstabe hat fünf Spalten und sieben Zeilen. Sechs Gruppen ergeben 24 Stellen.",
+        "Die Anzeige des Handgeräts K9425 und der Baustein VQC 10 gaben den Anstoß.",
+    )
+
+
+def gravur_page(pdf):
+    page(pdf, 13)
+    ink = HexColor(ENAMEL)
+    fit(pdf, 195, "Gravur", "Gravur", ink)
+    for i, (style, label) in enumerate(
+        (("GravurEng", "Eng"), ("Gravur", "Regular"), ("GravurBreit", "Breit"))
+    ):
+        top = 223 + i * 151
+        rule(pdf, top + 130, color=ink, thickness=130)
+        for x in (LEFT + 13, RIGHT - 13):
+            for y in (top + 13, top + 117):
+                pdf.setFillColor(PAPER)
+                pdf.circle(x, H - y, 3.8, stroke=0, fill=1)
+        line(pdf, LEFT + 36, top + 35, label, 17, style, PAPER)
+        line(pdf, RIGHT - 36, top + 35, "48 pt", 17, style, PAPER, end=True)
+        line(pdf, LEFT + 36, top + 99, "Gebläse 03", 48, style, PAPER)
+    colophon(
+        pdf,
+        "Gravur   /   Drei Breiten",
+        "Die Striche der drei Schilder sind gleich stark. Ihre runden Enden erinnern an eine Fräse.",
+        "Anregung für die drei Breiten war die TGL 0-1451 vom September 1962, Seite 9.",
+    )
+
+
+def stellwerk_page(pdf):
+    page(pdf, 14)
+    tile = HexColor(TILE)
+    fit(pdf, 147, "Stellwerk", "Stellwerk")
+    line(pdf, LEFT, 211, "West", 21, "Stellwerk")
+    line(pdf, RIGHT, 211, "Ost", 21, "Stellwerk", end=True)
+    rule(pdf, 539, 0, W, tile, 297)
+    # Private-use tracks have a horizontal through line and one diagonal arm.
+    ne, nw, se, sw = "\ue000\ue001\ue002\ue003"
+    tracks = (
+        "         ①",
+        f"   ╶─{sw}───────{se}─╴",
+        "    ╱         ╲",
+        "   ╱     ②     ╲",
+        f"──{ne}─{se}─────────{sw}─{nw}──",
+        "     ╲       ╱",
+        "      ╲  ③  ╱",
+        f"      ╶{nw}───{ne}╴",
+    )
+    size = WIDTH / 19
+    height = len(tracks) * size
+    top = 390.5 - height / 2
+    grid = HexColor("#C8C2A4")
+    for col in range(20):
+        rule(pdf, top + height, LEFT + col * size, 0.42, grid, height)
+    for row in range(len(tracks) + 1):
+        rule(pdf, top + row * size, color=grid, thickness=0.42)
+    for i, text in enumerate(tracks):
+        line(pdf, LEFT, top + (i + 0.8) * size, text, size, "Stellwerk", RED if i == 4 else INK)
+    line(pdf, LEFT, 588, "Strecke A", 24, "Stellwerk", RED)
+    line(pdf, RIGHT, 588, "Gleis 02", 24, "Stellwerk", RED, end=True)
+    rule(pdf, 610)
+    line(pdf, LEFT, 655, "Abzweige", 24, "Stellwerk")
+    line(pdf, RIGHT, 655, f"─{ne}─ ─{nw}─ ─{se}─ ─{sw}─", 20, "Stellwerk", end=True)
+    colophon(
+        pdf,
+        "Stellwerk   /   Gleisbild",
+        "Linien, Abzweige und Ziffern stehen im gleichen Raster. Jedes Feld lässt sich austauschen.",
+        "Das RFT-Druckblatt Si-So 20 zeigt einen Gleisbildtisch mit Feldern von 40 × 40 mm.",
+    )
+
+
+def foyer_page(pdf):
+    page(pdf, 15)
+    yellow = HexColor(LIGHT)
+    rule(pdf, 672, 0, W, INK, 596)
+    line(pdf, LEFT, 361, "5", 365, "Foyer", yellow)
+    line(pdf, RIGHT, 164, "Foyer", 82, "Foyer", PAPER, end=True)
+    line(pdf, RIGHT, 354, "↑", 177, "Foyer", yellow, end=True)
+    for i, (destination, arrow) in enumerate(
+        (("Großer Saal", "→"), ("Dachgarten", "↑"), ("Garderobe", "←"))
+    ):
+        top = 393 + i * 89
+        rule(pdf, top, color=PAPER)
+        line(pdf, LEFT, top + 61, destination, 48, "Foyer", PAPER)
+        line(pdf, RIGHT, top + 61, arrow, 52, "Foyer", yellow, end=True)
+    colophon(
+        pdf,
+        "Foyer   /   Leuchtschrift",
+        "Die große Fünf markiert das Geschoss. Breite Pfeile weisen den Weg zu den Räumen.",
+        "Die Leuchttafeln im Palast der Republik in Berlin waren die Anregung für diesen Entwurf.",
+    )
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
     width, height = 720, 360
-    image = Image.new("RGB", (3 * width, 3 * height))
+    image = Image.new("RGB", (3 * width, 5 * height))
     pen = ImageDraw.Draw(image)
     cream, black = "#F7F6F0", "#151914"
     cells = (
@@ -540,6 +726,12 @@ def cover():
             cream,
         ),
         ("Lesetext", "Lesesaal", "Lesesaal", "Die letzte Seite", cream, WINE),
+        ("Leitstand", "Messwarte", "Messwarte", "Pumpe 02 ───▶ 245 kPa", PANEL, PHOSPHOR),
+        ("Maschine", "Vorschub", "Vorschub", "X +0248.650   Y −0012.080", ICE, MACHINE),
+        ("Punktmatrix", "Leuchtpunkt", "LEUCHTPUNKT", "HALLE 03 / PUMPE BEREIT", DISPLAY, LAMP),
+        ("Geräteschild", "Gravur", "Gravur", "Gebläse 03   220 V", ENAMEL, cream),
+        ("Gleisbild", "Stellwerk", "Stellwerk", "West ──⊕── Ost", TILE, black),
+        ("Leuchtschrift", "Foyer", "Foyer", "Großer Saal   →   5", black, LIGHT),
     )
     for i, (category, style, title, sample, background, color) in enumerate(cells):
         x, y = i % 3 * width, i // 3 * height
@@ -573,7 +765,11 @@ def main():
     pdf = Canvas(output, pagesize=A4, initialFontName="Regular", invariant=True, lang="de-DE")
     pdf.setAuthor("civico GmbH")
     pdf.setCreator("civico GmbH")
-    pdf.setSubject(", ".join(("Wegweiser", "Bildfunk", "Typenrad", "Raster 80", *PRINT_FAMILIES)))
+    pdf.setSubject(
+        ", ".join(
+            ("Wegweiser", "Bildfunk", "Typenrad", "Raster 80", *PRINT_FAMILIES, *TECHNICAL_FAMILIES)
+        )
+    )
     pdf.setTitle("Ostsatz / Schriftprobe 0.1")
     poster(pdf)
     samples(pdf)
@@ -584,6 +780,12 @@ def main():
     mehrspur_page(pdf)
     register_page(pdf)
     lesesaal_page(pdf)
+    messwarte_page(pdf)
+    vorschub_page(pdf)
+    leuchtpunkt_page(pdf)
+    gravur_page(pdf)
+    stellwerk_page(pdf)
+    foyer_page(pdf)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())

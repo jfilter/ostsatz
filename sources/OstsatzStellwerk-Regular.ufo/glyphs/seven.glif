@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="seven" format="2">
+  <advance width="1000"/>
+  <unicode hex="0037"/>
+  <outline>
+    <contour>
+      <point x="184" y="548" type="line"/>
+      <point x="698" y="548" type="line"/>
+      <point x="323" y="61" type="line"/>
+      <point x="411" y="-7" type="line"/>
+      <point x="856" y="570" type="line" smooth="yes"/>
+      <point x="868" y="585"/>
+      <point x="868" y="604" type="qcurve" smooth="yes"/>
+      <point x="868" y="615"/>
+      <point x="859" y="636"/>
+      <point x="844" y="651"/>
+      <point x="823" y="660"/>
+      <point x="812" y="660" type="qcurve" smooth="yes"/>
+      <point x="184" y="660" type="line"/>
+    </contour>
+  </outline>
+</glyph>

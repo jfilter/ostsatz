@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brokenbar" format="2">
+  <advance width="249"/>
+  <unicode hex="00A6"/>
+  <outline>
+    <contour>
+      <point x="161" y="-76" type="qcurve" smooth="yes"/>
+      <point x="161" y="215" type="line" smooth="yes"/>
+      <point x="161" y="222"/>
+      <point x="155" y="236"/>
+      <point x="145" y="246"/>
+      <point x="131" y="252"/>
+      <point x="117" y="252"/>
+      <point x="103" y="246"/>
+      <point x="93" y="236"/>
+      <point x="87" y="222"/>
+      <point x="87" y="215" type="qcurve" smooth="yes"/>
+      <point x="87" y="-76" type="line" smooth="yes"/>
+      <point x="87" y="-83"/>
+      <point x="93" y="-97"/>
+      <point x="103" y="-107"/>
+      <point x="117" y="-113"/>
+      <point x="131" y="-113"/>
+      <point x="145" y="-107"/>
+      <point x="155" y="-97"/>
+      <point x="161" y="-83"/>
+    </contour>
+    <contour>
+      <point x="161" y="446" type="qcurve" smooth="yes"/>
+      <point x="161" y="737" type="line" smooth="yes"/>
+      <point x="161" y="744"/>
+      <point x="155" y="758"/>
+      <point x="145" y="768"/>
+      <point x="131" y="774"/>
+      <point x="117" y="774"/>
+      <point x="103" y="768"/>
+      <point x="93" y="758"/>
+      <point x="87" y="744"/>
+      <point x="87" y="737" type="qcurve" smooth="yes"/>
+      <point x="87" y="446" type="line" smooth="yes"/>
+      <point x="87" y="439"/>
+      <point x="93" y="425"/>
+      <point x="103" y="415"/>
+      <point x="117" y="409"/>
+      <point x="131" y="409"/>
+      <point x="145" y="415"/>
+      <point x="155" y="425"/>
+      <point x="161" y="439"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,9 +1,9 @@
 # Ostsatz
 
-Ostsatz is a collection of nine original open-source typefaces inspired by
-East German print, television, typewriters and computers.
+Ostsatz is a collection of fifteen original open-source typefaces inspired by
+East German printing, television, computers, industrial displays and signage.
 
-[![The nine Ostsatz families, from Wegweiser to Lesesaal](Ostsatz.png)](Ostsatz.pdf)
+[![The fifteen Ostsatz families, from Wegweiser to Foyer](Ostsatz.png)](Ostsatz.pdf)
 
 [Try the fonts](https://jfilter.github.io/ostsatz/) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
@@ -22,7 +22,7 @@ Install a TTF file on your computer or use WOFF2 on the web. The variable
 edition of Wegweiser has its own family name in the font menu, so it can
 be installed alongside the static weights.
 
-| Family | Weight | Desktop | Web |
+| Family | Style | Desktop | Web |
 | --- | --- | --- | --- |
 | [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Variable 400–700 | [TTF](fonts/OstsatzWegweiser-Variable.ttf) | [WOFF2](fonts/OstsatzWegweiser-Variable.woff2) |
 | [Ostsatz Wegweiser](https://jfilter.github.io/ostsatz/?schrift=wegweiser) | Regular 400 | [TTF](fonts/OstsatzWegweiser-Regular.ttf) | [WOFF2](fonts/OstsatzWegweiser-Regular.woff2) |
@@ -36,9 +36,17 @@ be installed alongside the static weights.
 | [Ostsatz Mehrspur](https://jfilter.github.io/ostsatz/?schrift=mehrspur) | Regular 400 | [TTF](fonts/OstsatzMehrspur-Regular.ttf) | [WOFF2](fonts/OstsatzMehrspur-Regular.woff2) |
 | [Ostsatz Register](https://jfilter.github.io/ostsatz/?schrift=register) | Regular 400 | [TTF](fonts/OstsatzRegister-Regular.ttf) | [WOFF2](fonts/OstsatzRegister-Regular.woff2) |
 | [Ostsatz Lesesaal](https://jfilter.github.io/ostsatz/?schrift=lesesaal) | Regular 400 | [TTF](fonts/OstsatzLesesaal-Regular.ttf) | [WOFF2](fonts/OstsatzLesesaal-Regular.woff2) |
+| [Ostsatz Messwarte](https://jfilter.github.io/ostsatz/?schrift=messwarte) | Regular 400 | [TTF](fonts/OstsatzMesswarte-Regular.ttf) | [WOFF2](fonts/OstsatzMesswarte-Regular.woff2) |
+| [Ostsatz Vorschub](https://jfilter.github.io/ostsatz/?schrift=vorschub) | Regular 400 | [TTF](fonts/OstsatzVorschub-Regular.ttf) | [WOFF2](fonts/OstsatzVorschub-Regular.woff2) |
+| [Ostsatz Leuchtpunkt](https://jfilter.github.io/ostsatz/?schrift=leuchtpunkt) | Regular 400 | [TTF](fonts/OstsatzLeuchtpunkt-Regular.ttf) | [WOFF2](fonts/OstsatzLeuchtpunkt-Regular.woff2) |
+| [Ostsatz Gravur](https://jfilter.github.io/ostsatz/?schrift=gravur) | Eng 400 | [TTF](fonts/OstsatzGravur-Eng.ttf) | [WOFF2](fonts/OstsatzGravur-Eng.woff2) |
+| [Ostsatz Gravur](https://jfilter.github.io/ostsatz/?schrift=gravur) | Regular 400 | [TTF](fonts/OstsatzGravur-Regular.ttf) | [WOFF2](fonts/OstsatzGravur-Regular.woff2) |
+| [Ostsatz Gravur](https://jfilter.github.io/ostsatz/?schrift=gravur) | Breit 400 | [TTF](fonts/OstsatzGravur-Breit.ttf) | [WOFF2](fonts/OstsatzGravur-Breit.woff2) |
+| [Ostsatz Stellwerk](https://jfilter.github.io/ostsatz/?schrift=stellwerk) | Regular 400 | [TTF](fonts/OstsatzStellwerk-Regular.ttf) | [WOFF2](fonts/OstsatzStellwerk-Regular.woff2) |
+| [Ostsatz Foyer](https://jfilter.github.io/ostsatz/?schrift=foyer) | Regular 400 | [TTF](fonts/OstsatzFoyer-Regular.ttf) | [WOFF2](fonts/OstsatzFoyer-Regular.woff2) |
 
-Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register and Lesesaal
-each cover the same 287 characters. Stahlbau and Mehrspur render lowercase
+Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register, Lesesaal,
+Gravur and Foyer each cover the same 287 characters. Stahlbau and Mehrspur render lowercase
 letters as capitals. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
 arrows and basic box-drawing and block characters.
@@ -72,7 +80,7 @@ to keep the pixel grid crisp.
 
 ### Five designs inspired by the 1980s
 
-The five new alphabets are original interpretations. The historical specimens
+The five alphabets are original interpretations. The historical specimens
 linked below show the ideas that informed them. All outlines, spacing and
 character sets in the downloads belong to the Ostsatz designs.
 
@@ -103,6 +111,58 @@ Karl-Heinz Lange’s [Publica](https://www.typografie.info/3/Schriften/fonts.htm
 from 1983 suggested the contrast between thick and thin strokes. See the
 [Publica specimen](https://www.klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Lange/KHLange.pdf#page=2).
 
+### Control rooms, machines and public buildings
+
+The six families below are original designs. Their references document
+equipment, signage and lettering conventions. The historical images and
+character generators are separate from the font sources.
+
+**Messwarte** takes its cue from the [audatec operator stations](https://www.robotrontechnik.de/html/computer/audatec.htm#bp)
+made in Teltow and their [symbol editor](https://www.robotrontechnik.de/html/computer/audatec.htm#strap).
+Use the light, heavy or double lines to draw a process diagram. Set
+`line-height: 1.2` and preserve spaces to join adjacent rows.
+
+**Vorschub** has a slashed zero and narrow cells for signed coordinates.
+Try O0, I1 and S5 in the specimen on page 11. The reference was the
+[Numerik CNC 600-3 programming display](https://www.robotrontechnik.de/html/computer/cnc.htm#cnc600_software).
+The font also includes µ, Ω and the diameter sign ⌀.
+
+**Leuchtpunkt** uses a 5 × 7 grid of round dots. A row of 24 positions
+spans 14.4 em. The references were the [K9425 keypad for the Robotron P6000](https://www.robotrontechnik.de/html/computer/p6000.htm)
+and the [VQC 10 display module](https://www.tiffe.de/Robotron/sonstiges/Datenblaetter2019/Optoelectronic_1981.pdf#page=13).
+Letters appear as capitals. Try 30, 40 or 60 px for clearly separated dots.
+
+**Gravur** comes in three widths. For the core letters and figures,
+the paths change width before the strokes are drawn. This keeps stroke
+thickness and round ends consistent. Some additional symbols use scaled
+Wegweiser outlines.
+[Page 9 of TGL 0-1451](https://bauarchivddr.bbr-server.de/bauarchivddr/archiv/tglarchiv/tgl0-1bis0-x/tgl0-1001bis0-1500/tgl-0-1451-sep-1962.pdf#page=9)
+shows three widths for machine engraving. Gravur explores this idea
+without claiming conformity to the standard.
+
+**Stellwerk** uses a square cell inspired by the 40 × 40 mm tiles shown in
+[the WSSB track diagram desk brochure](https://rail-sim.de/forum/wcf/attachment/126357-wssb-rft-gleisbildtische-pdf/#page=4).
+Use `line-height: 1`, no tracking and preserved spaces. In addition to
+box drawing, diagonals and circled digits, the font assigns four switches
+to the Unicode Private Use Area. Each has a horizontal track with a branch
+to the upper right (U+E000), upper left (U+E001), lower right (U+E002)
+or lower left (U+E003). These codes are specific to Stellwerk.
+
+**Foyer** pairs large numerals with broad arrows. The illuminated
+[wayfinding system in Berlin’s Palast der Republik](https://pdr.humboldtforum.org/ein-ausgekluegeltes-design-fuer-die-orientierung/)
+suggested the design. The Humboldt Forum credits Klaus Wittkugel with
+the pictograms and Peter Rockel with the support system. The source
+does not identify a typeface for the direction signs.
+
+The four new fixed-width designs include the full Typenrad character set.
+
+| Family | Characters | Advance | Line height |
+| --- | ---: | ---: | ---: |
+| Messwarte | 227 | 0.64 em | 1.2 |
+| Vorschub | 165 | 0.52 em | 1.1 |
+| Leuchtpunkt | 185 | 0.60 em | 1 |
+| Stellwerk | 196 | 1 em | 1 |
+
 ## Edit and build
 
 The editable sources are the two Wegweiser masters in the
@@ -113,8 +173,16 @@ The editable sources are the two Wegweiser masters in the
 [Kraftwerk](sources/OstsatzKraftwerk-Regular.ufo),
 [Stahlbau](sources/OstsatzStahlbau-Regular.ufo),
 [Mehrspur](sources/OstsatzMehrspur-Regular.ufo),
-[Register](sources/OstsatzRegister-Regular.ufo) and
-[Lesesaal](sources/OstsatzLesesaal-Regular.ufo).
+[Register](sources/OstsatzRegister-Regular.ufo),
+[Lesesaal](sources/OstsatzLesesaal-Regular.ufo),
+[Messwarte](sources/OstsatzMesswarte-Regular.ufo),
+[Vorschub](sources/OstsatzVorschub-Regular.ufo),
+[Leuchtpunkt](sources/OstsatzLeuchtpunkt-Regular.ufo),
+[Gravur Eng](sources/OstsatzGravur-Eng.ufo),
+[Gravur Regular](sources/OstsatzGravur-Regular.ufo),
+[Gravur Breit](sources/OstsatzGravur-Breit.ufo),
+[Stellwerk](sources/OstsatzStellwerk-Regular.ufo) and
+[Foyer](sources/OstsatzFoyer-Regular.ufo).
 Keep corresponding points in the same order across the Wegweiser masters.
 The build uses no scans or third-party fonts.
 
@@ -131,7 +199,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The default build compiles the UFOs into `fonts/`. The specimen script
 uses those binaries to render the PDF and the image above.
 
-**Regenerating sources overwrites all ten UFO masters and the designspace.**
+**Regenerating sources overwrites all eighteen UFO masters and the designspace.**
 Save any manual edits first. To change the drawings programmatically,
 edit the relevant files and run `.venv/bin/python build.py --generate`
 in place of the default build.
@@ -144,8 +212,11 @@ in place of the default build.
 | [kraftwerk.py](kraftwerk.py) and [stahlbau.py](stahlbau.py) | Poster lettering and spacing |
 | [mehrspur.py](mehrspur.py) | Triple-line capitals, figures and symbols |
 | [text_faces.py](text_faces.py) | Register and Lesesaal drawings built on Wegweiser |
+| [messwarte.py](messwarte.py) and [leuchtpunkt.py](leuchtpunkt.py) | Process graphics and dot matrix signs |
+| [vorschub.py](vorschub.py) and [stellwerk.py](stellwerk.py) | Machine readouts, square cells and track graphics |
+| [gravur.py](gravur.py) and [foyer.py](foyer.py) | Engraving widths, sign lettering and arrows |
 | [build.py](build.py) | Font metadata, kerning for the text families and exports |
-| [specimen.py](specimen.py) | Nine-page PDF and cover image |
+| [specimen.py](specimen.py) | Fifteen-page PDF and cover image |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 
 ## License

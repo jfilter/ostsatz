@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="itilde" format="2">
+  <advance width="252"/>
+  <unicode hex="0129"/>
+  <outline>
+    <contour>
+      <point x="78" y="530" type="line"/>
+      <point x="78" y="0" type="line"/>
+      <point x="172" y="0" type="line"/>
+      <point x="172" y="530" type="line"/>
+    </contour>
+    <contour>
+      <point x="15" y="638" type="curve"/>
+      <point x="57" y="638" type="line"/>
+      <point x="60" y="667"/>
+      <point x="68" y="681"/>
+      <point x="80" y="681" type="curve" smooth="yes"/>
+      <point x="103" y="681"/>
+      <point x="146" y="629"/>
+      <point x="178" y="629" type="curve" smooth="yes"/>
+      <point x="217" y="629"/>
+      <point x="234" y="676"/>
+      <point x="237" y="741" type="curve"/>
+      <point x="194" y="741" type="line"/>
+      <point x="192" y="709"/>
+      <point x="186" y="693"/>
+      <point x="171" y="693" type="curve" smooth="yes"/>
+      <point x="151" y="693"/>
+      <point x="109" y="746"/>
+      <point x="75" y="746" type="curve" smooth="yes"/>
+      <point x="37" y="746"/>
+      <point x="17" y="712"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Umacron" format="2">
+  <advance width="720"/>
+  <unicode hex="016A"/>
+  <outline>
+    <contour>
+      <point x="76" y="710" type="line"/>
+      <point x="76" y="283" type="line" smooth="yes"/>
+      <point x="76" y="218"/>
+      <point x="94" y="164" type="qcurve" smooth="yes"/>
+      <point x="114" y="109"/>
+      <point x="151" y="70" type="qcurve" smooth="yes"/>
+      <point x="189" y="30"/>
+      <point x="243" y="9" type="qcurve" smooth="yes"/>
+      <point x="296" y="-11"/>
+      <point x="424" y="-11"/>
+      <point x="477" y="9" type="qcurve" smooth="yes"/>
+      <point x="531" y="30"/>
+      <point x="569" y="70" type="qcurve" smooth="yes"/>
+      <point x="606" y="109"/>
+      <point x="626" y="164" type="qcurve" smooth="yes"/>
+      <point x="644" y="218"/>
+      <point x="644" y="283" type="qcurve" smooth="yes"/>
+      <point x="644" y="710" type="line"/>
+      <point x="544" y="710" type="line"/>
+      <point x="544" y="283" type="line" smooth="yes"/>
+      <point x="544" y="189"/>
+      <point x="496" y="138" type="qcurve" smooth="yes"/>
+      <point x="449" y="89"/>
+      <point x="271" y="89"/>
+      <point x="224" y="138" type="qcurve" smooth="yes"/>
+      <point x="176" y="189"/>
+      <point x="176" y="283" type="qcurve" smooth="yes"/>
+      <point x="176" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="210" y="812" type="line"/>
+      <point x="510" y="812" type="line"/>
+      <point x="510" y="873" type="line"/>
+      <point x="210" y="873" type="line"/>
+    </contour>
+  </outline>
+</glyph>

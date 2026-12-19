@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="grave" format="2">
+  <advance width="1000"/>
+  <unicode hex="0060"/>
+  <outline>
+    <contour>
+      <point x="334" y="653" type="line"/>
+      <point x="560" y="512" type="line"/>
+      <point x="645" y="571" type="line"/>
+      <point x="419" y="712" type="line"/>
+    </contour>
+  </outline>
+</glyph>

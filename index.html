@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Neun freie Schriftfamilien ausprobieren</title>
+  <title>Ostsatz – Fünfzehn freie Schriftfamilien ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -54,6 +54,46 @@
       font-family: "Ostsatz Lesesaal";
       src: url("fonts/OstsatzLesesaal-Regular.woff2") format("woff2");
       font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Messwarte";
+      src: url("fonts/OstsatzMesswarte-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Vorschub";
+      src: url("fonts/OstsatzVorschub-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Leuchtpunkt";
+      src: url("fonts/OstsatzLeuchtpunkt-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Gravur";
+      src: url("fonts/OstsatzGravur-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Gravur Eng";
+      src: url("fonts/OstsatzGravur-Eng.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Gravur Breit";
+      src: url("fonts/OstsatzGravur-Breit.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Stellwerk";
+      src: url("fonts/OstsatzStellwerk-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Foyer";
+      src: url("fonts/OstsatzFoyer-Regular.woff2") format("woff2");
       font-display: swap;
     }
     :root {
@@ -114,6 +154,12 @@
     .mehrspur { --accent: var(--violet); --face: "Ostsatz Mehrspur", sans-serif }
     .register { --accent: var(--olive); --face: "Ostsatz Register", sans-serif }
     .lesesaal { --accent: var(--ochre); --face: "Ostsatz Lesesaal", sans-serif }
+    .messwarte { --accent: var(--steel); --face: "Ostsatz Messwarte", monospace }
+    .vorschub { --accent: var(--cobalt); --face: "Ostsatz Vorschub", monospace }
+    .leuchtpunkt { --accent: var(--rust); --face: "Ostsatz Leuchtpunkt", monospace }
+    .gravur { --accent: var(--olive); --face: "Ostsatz Gravur", sans-serif }
+    .stellwerk { --accent: var(--pine); --face: "Ostsatz Stellwerk", monospace }
+    .foyer { --accent: var(--plum); --face: "Ostsatz Foyer", sans-serif }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -135,6 +181,9 @@
       --name-size: min(4.35vw, 4.45rem);
     }
     .families label {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       color: var(--accent);
       border: 2px solid var(--accent);
       cursor: pointer;
@@ -309,7 +358,38 @@
     }
     pre:focus-visible { outline-color: currentColor }
     .detail { border-top: 1px solid #78847e; padding-top: .4em; font-size: 30px }
-    :is(.stahlbau, .mehrspur) .lowercase { display: none }
+    .families .leuchtpunkt { font-size: calc(var(--name-size) * .87) }
+    .families .stellwerk { font-size: calc(var(--name-size) * .64) }
+    .stellwerk .reading { font-size: clamp(1rem, 1.3vw, 1.375rem) }
+    .stellwerk .pair { font-size: min(8vw, 8rem) }
+    .reading { container-type: inline-size }
+    .diagram, .plates, .wayfinding {
+      margin-bottom: 1.1rem;
+      padding: .8em;
+      background: #10273a;
+      color: #a7f5eb;
+      font-size: min(7cqi, 3.25rem);
+      line-height: 1.2;
+      white-space: pre;
+    }
+    .vorschub .diagram { background: #0e234a; color: #e2f2ff; font-size: min(6.6cqi, 2.85rem) }
+    .leuchtpunkt .diagram { background: #250f14; color: #ff7b5d; font-size: min(6cqi, 2.8rem) }
+    .stellwerk .diagram { background: #183833; color: #ffdf71; font-size: min(6.25cqi, 3rem); line-height: 1 }
+    .plates, .wayfinding { display: grid; gap: .25em; font-size: min(9cqi, 4rem); padding: 0 }
+    .plates { color: var(--ink); background: transparent }
+    .plates div { border: 1px solid; padding: .15em .4em; display: flex; align-items: center; justify-content: space-between }
+    .plates .ui { font-size: .8rem }
+    .wayfinding { color: #fff8df; background: #492239; padding: .5em .7em }
+    .wayfinding span + span { border-top: 2px solid; padding-top: .2em; text-align: right }
+    #gravur-note select { font: inherit; margin: 0 0 .4rem .8rem; padding: .25rem .4rem }
+    .narrow, .gravur:has(#width [value=Eng]:checked) :is(#sample,.sentence,.pair,.alphabet,.reading) { font-family: "Ostsatz Gravur Eng", sans-serif }
+    .wide, .gravur:has(#width [value=Breit]:checked) :is(#sample,.sentence,.pair,.alphabet,.reading) { font-family: "Ostsatz Gravur Breit", sans-serif }
+    .plates { font-family: "Ostsatz Gravur", sans-serif }
+    @media (min-width: 62rem) {
+      .families { grid-template-columns: repeat(5, minmax(0, 1fr)); --name-size: min(2.74vw, 2.85rem) }
+      .families label { padding: .5rem .85vw }
+    }
+    :is(.stahlbau, .mehrspur, .leuchtpunkt) .lowercase { display: none }
     .alphabet { border-top: 1px solid; padding-top: 1.25rem }
     .alphabet p {
       overflow-wrap: anywhere;
@@ -345,6 +425,9 @@
       .families { grid-template-columns: repeat(2, minmax(0, 1fr)); --name-size: 6vw }
       .families label { padding: .4rem .5rem }
       .families label:last-child { grid-column: 1 / -1 }
+      .families .leuchtpunkt { font-size: 4.95vw }
+      .families .stellwerk { font-size: 3.85vw }
+      .stellwerk .pair { font-size: 11vw }
       .family-label { font-size: .8rem }
     }
     @media (max-width: 25rem) {
@@ -363,7 +446,7 @@
       </svg>
       Ostsatz
     </h1>
-    <p>Neun freie Entwürfe, inspiriert von der Typografie der DDR</p>
+    <p>Fünfzehn freie Entwürfe, inspiriert von der Typografie der DDR</p>
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
@@ -431,6 +514,48 @@
         </span>
         Lesesaal
       </label>
+      <label class="messwarte">
+        <span class="family-label ui">
+          10 / Pult
+          <input type="radio" name="family" id="messwarte" value="Messwarte" aria-describedby="messwarte-note">
+        </span>
+        Messwarte
+      </label>
+      <label class="vorschub">
+        <span class="family-label ui">
+          11 / CNC
+          <input type="radio" name="family" id="vorschub" value="Vorschub" aria-describedby="vorschub-note">
+        </span>
+        Vorschub
+      </label>
+      <label class="leuchtpunkt">
+        <span class="family-label ui">
+          12 / LED
+          <input type="radio" name="family" id="leuchtpunkt" value="Leuchtpunkt" data-unit="10" aria-describedby="leuchtpunkt-note">
+        </span>
+        Leuchtpunkt
+      </label>
+      <label class="gravur">
+        <span class="family-label ui">
+          13 / Schild
+          <input type="radio" name="family" id="gravur" value="Gravur" aria-describedby="gravur-note">
+        </span>
+        Gravur
+      </label>
+      <label class="stellwerk">
+        <span class="family-label ui">
+          14 / Bahn
+          <input type="radio" name="family" id="stellwerk" value="Stellwerk" aria-describedby="stellwerk-note">
+        </span>
+        Stellwerk
+      </label>
+      <label class="foyer">
+        <span class="family-label ui">
+          15 / Palast
+          <input type="radio" name="family" id="foyer" value="Foyer" aria-describedby="foyer-note">
+        </span>
+        Foyer
+      </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
     <div class="toolbar ui">
@@ -459,6 +584,20 @@
       <p id="mehrspur-note" hidden>Mehrspur setzt alle Buchstaben als Versalien aus drei parallelen Linien. Erhard Kaiser arbeitete bei seiner Quadro von 1985 mit vier Linien.</p>
       <p id="register-note" hidden>Register verbindet schmale, hohe Kleinbuchstaben mit gleich breiten Tabellenziffern. Als Anregung diente die Minima von Karl-Heinz Lange aus dem Jahr 1984.</p>
       <p id="lesesaal-note" hidden>Lesesaal ist eine humanistische Schrift mit einem doppelstöckigen g. Vorbild für den Strichkontrast war Karl-Heinz Langes Publica von 1983.</p>
+      <p id="messwarte-note" hidden>Messwarte greift die Zeichen der audatec-Bedienpulte aus Teltow auf. Bei einer Zeilenhöhe von 1,2 schließen die Linien der Rahmen aneinander an.</p>
+      <p id="vorschub-note" hidden>Anregung für Vorschub gab der Bildschirm der Numerik CNC 600-3. Das schmale Zeichenfeld lässt neben der Bezeichnung einer Achse Platz für Vorzeichen und Nachkommastellen.</p>
+      <p id="leuchtpunkt-note" hidden>Die Anzeige am Robotron K9425 hatte 24 Stellen. Leuchtpunkt setzt die Buchstaben als Versalien aus bis zu 35 runden Punkten. Probiere 30, 40 oder 60 px.</p>
+      <div id="gravur-note" hidden>
+        <label for="width">Breite</label>
+        <select id="width">
+          <option value="Eng">Eng</option>
+          <option value="Regular" selected>Regular</option>
+          <option value="Breit">Breit</option>
+        </select>
+        <p>Die DDR-Norm TGL 0-1451 zeigt drei Breiten für Maschinengravur. Bei den Buchstaben und Ziffern von Gravur bleibt die Strichstärke beim Wechsel der Breite gleich.</p>
+      </div>
+      <p id="stellwerk-note" hidden>Beim Gleisbildtisch des WSSB Berlin maß ein Feld 40 × 40 mm. Stellwerk setzt Buchstaben, Ziffern und Gleise in quadratische Felder. Für Gleispläne passt die Zeilenhöhe 1.</p>
+      <p id="foyer-note" hidden>Foyer nimmt die leuchtenden Wegweiser im Berliner Palast der Republik zum Ausgangspunkt. Die Buchstaben, Ziffern und Pfeile sind neu gezeichnet.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
@@ -621,6 +760,102 @@
           <p>Als die Glocke zur Schließung läutet, hat es längst aufgehört zu regnen. Der blaue Schirm lehnt noch immer am Fenster.</p>
         </div>
       </article>
+      <article id="messwarte-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">┼╬</p>
+          <figcaption class="ui">Ein dünnes Kreuz, ein doppeltes Kreuz. Für die Kästen und Abzweige auf dieser Seite reichen die Zeichen der Schrift. Auch die Linien haben eine feste Breite.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Schichtbuch</h2>
+          <h3>Am Wehr</h3>
+          <div class="diagram" role="img" aria-label="Messwerte am Wehr. Oberwasser 4,82 Meter, Unterwasser 2,36 Meter.">╔════════════════╗
+║ PEGEL   06:40  ║
+╠════════════════╣
+║ OBEN    4,82 m ║
+║ UNTEN   2,36 m ║
+╚════════════════╝</div>
+          <p>06:40  Der Nebel steht über dem Obergraben. Auf dem Bildschirm laufen die beiden Pegelkurven seit einer Stunde fast parallel.</p>
+          <p>07:15  Ein Anruf von der Schleuse. Das erste Frachtschiff des Tages wartet vor dem Tor. Die Schleusenwärterin sieht von ihrem Fenster aus nur die Buglampe.</p>
+          <p>07:32  Der Pegel fällt um drei Zentimeter. Durch die Scheibe sind jetzt auch die roten Buchstaben am Bug zu lesen. Das Schiff heißt Möwe.</p>
+        </div>
+      </article>
+      <article id="vorschub-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">O0</p>
+          <figcaption class="ui">Die Null trägt einen Schrägstrich, die Mitte des großen O bleibt frei. In der Zeile O010 tauchen beide direkt nebeneinander auf.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Werkstattprotokoll</h2>
+          <h3>Los O010</h3>
+          <div class="diagram" role="img" aria-label="Positionsanzeige der drei Achsen in Millimetern">ACHSE      SOLL       IST
+X       +82,500   +82,500
+Y       -16,250   -16,248
+Z        +0,750    +0,750</div>
+          <p>08:05  Auf dem Tisch liegt ein kleines Rad aus Messing. Der alte Auftragszettel nennt zwölf Bohrungen, die Zeichnung daneben zeigt nur elf.</p>
+          <p>08:20  Die fehlende Bohrung ist unter einem Ölfleck verschwunden. Gegen das Fenster gehalten kommt der Kreis wieder zum Vorschein.</p>
+          <p>09:10  Aus der Messkabine kommt die erste Probe zurück. Auf dem Anhänger stehen drei Buchstaben und die Nummer O010.</p>
+        </div>
+      </article>
+      <article id="leuchtpunkt-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">08</p>
+          <figcaption class="ui">Jede Stelle besteht aus fünf Spalten und sieben Reihen. Die Diagonale in der Null und der Steg in der Acht nutzen dieselben fünf Spalten.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Meldungen der Nachtschicht</h2>
+          <h3>24 Stellen</h3>
+          <div class="diagram" role="img" aria-label="Anzeige mit 24 Stellen. Linie 02 bereit, 48 Stück">LINIE 02 BEREIT   48 STK</div>
+          <p>22:00  SCHICHTWECHSEL<br>DER LETZTE WAGEN ROLLT AUS DER HALLE. AM GROSSEN TOR WARTET DIE NACHTSCHICHT.</p>
+          <p>23:16  LINIE 02 BEREIT<br>48 STÜCK IM MAGAZIN. DIE NUMMER AUF DER ERSTEN KISTE STIMMT MIT DER ANZEIGE ÜBEREIN.</p>
+          <p>00:04  AUFTRAG BEENDET<br>DIE PUNKTE ERLÖSCHEN VON LINKS NACH RECHTS. EIN ROTER STRICH BLEIBT STEHEN.</p>
+        </div>
+      </article>
+      <article id="gravur-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">R3</p>
+          <figcaption class="ui">Die Enden an R und 3 sind rund wie die Spur eines Fräsers. An der gleichen Beschriftung kannst du vergleichen, wie viel Platz jede Breite braucht.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">An der Schalttafel</h2>
+          <h3>Drehzahl</h3>
+          <div class="plates"><div><span class="ui">Eng</span><span class="narrow">Motor 12</span></div><div><span class="ui">Regular</span>Motor 12</div><div><span class="ui">Breit</span><span class="wide">Motor 12</span></div></div>
+          <p>Am Rand des Pults sitzt ein kleines Schild. Zwei Schrauben halten es fest. Unter dem Drehknopf steht in engen Buchstaben das Wort Feineinstellung.</p>
+          <p>In der Mitte bleibt mehr Platz. Dort sind die Namen der drei Motoren in einer Reihe eingraviert. Jede Ziffer sitzt genau unter dem zugehörigen Schalter.</p>
+          <p>Ganz oben, über die Breite der Tafel verteilt, stehen nur zwei Wörter. Links der Vorlauf, rechts der Rücklauf.</p>
+        </div>
+      </article>
+      <article id="stellwerk-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">A2</p>
+          <figcaption class="ui">Das A benennt ein Signal, die 2 ein Gleis. Beide beanspruchen genau ein Feld im Plan. Mit den Abzweigen der Schrift lassen sich mehrere Strecken verbinden.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Gleisbild</h2>
+          <h3>Westkopf</h3>
+          <div class="diagram" role="img" aria-label="Gleisplan mit Abzweig von Gleis eins zu Gleis zwei"> A    ②    B
+  ╶─&#xE003;────&#xE002;─╴
+   ╱      ╲
+──&#xE000;────────&#xE001;──
+      ①</div>
+          <p>05:18  Aus Richtung Westen nähert sich der erste Zug. Auf dem Tisch leuchtet ein Feld nach dem anderen auf.</p>
+          <p>05:21  Auf Gleis 2 wartet der kurze Triebwagen. Ein Fahrrad lehnt an der Bank unter der Uhr.</p>
+          <p>05:24  Der Zug fährt weiter. Am Westkopf erlischt das letzte Licht.</p>
+        </div>
+      </article>
+      <article id="foyer-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">5→</p>
+          <figcaption class="ui">Die große 5 und der breite Pfeil sollen schon vom anderen Ende der Halle aus zu erkennen sein. Die Wörter darunter liest man erst beim Näherkommen.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Abendprogramm</h2>
+          <h3>Saal 5 →</h3>
+          <div class="wayfinding"><span>← Garderobe</span><span>Galerie ↑</span><span>Rang 2 →</span></div>
+          <p>Die Türen öffnen um halb sieben. Wer seinen Mantel schon abgegeben hat, folgt den weißen Pfeilen durch das Foyer bis zur breiten Treppe.</p>
+          <p>Oben teilen sich die Wege. Nach links geht es zur Galerie mit Blick auf die Spree. Rechts, unter der leuchtenden 5, beginnt der kurze Gang zum Saal.</p>
+          <p>Kurz vor sieben erlischt das Licht in den Vitrinen. Über den Köpfen bleiben nur noch die hellen Ziffern stehen. Aus dem Saal kommt der erste Ton.</p>
+        </div>
+      </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
         <div id="wegweiser-files">
@@ -697,6 +932,66 @@
             <a href="fonts/OstsatzLesesaal-Regular.woff2" aria-label="WOFF2 Lesesaal Regular" download>WOFF2</a>
           </span>
         </p>
+        <div id="messwarte-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzMesswarte-Regular.ttf" aria-label="TTF Messwarte Regular" download>TTF</a>
+              <a href="fonts/OstsatzMesswarte-Regular.woff2" aria-label="WOFF2 Messwarte Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="vorschub-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzVorschub-Regular.ttf" aria-label="TTF Vorschub Regular" download>TTF</a>
+              <a href="fonts/OstsatzVorschub-Regular.woff2" aria-label="WOFF2 Vorschub Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="leuchtpunkt-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzLeuchtpunkt-Regular.ttf" aria-label="TTF Leuchtpunkt Regular" download>TTF</a>
+              <a href="fonts/OstsatzLeuchtpunkt-Regular.woff2" aria-label="WOFF2 Leuchtpunkt Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="gravur-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzGravur-Regular.ttf" aria-label="TTF Gravur Regular" download>TTF</a>
+              <a href="fonts/OstsatzGravur-Regular.woff2" aria-label="WOFF2 Gravur Regular" download>WOFF2</a>
+            </span>
+          </p>
+          <p class="file narrow">Eng 400
+            <span class="ui">
+              <a href="fonts/OstsatzGravur-Eng.ttf" aria-label="TTF Gravur Eng" download>TTF</a>
+              <a href="fonts/OstsatzGravur-Eng.woff2" aria-label="WOFF2 Gravur Eng" download>WOFF2</a>
+            </span>
+          </p>
+          <p class="file wide">Breit 400
+            <span class="ui">
+              <a href="fonts/OstsatzGravur-Breit.ttf" aria-label="TTF Gravur Breit" download>TTF</a>
+              <a href="fonts/OstsatzGravur-Breit.woff2" aria-label="WOFF2 Gravur Breit" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="stellwerk-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzStellwerk-Regular.ttf" aria-label="TTF Stellwerk Regular" download>TTF</a>
+              <a href="fonts/OstsatzStellwerk-Regular.woff2" aria-label="WOFF2 Stellwerk Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="foyer-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzFoyer-Regular.ttf" aria-label="TTF Foyer Regular" download>TTF</a>
+              <a href="fonts/OstsatzFoyer-Regular.woff2" aria-label="WOFF2 Foyer Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
       </section>
     </div>
     <section class="alphabet">
@@ -713,6 +1008,7 @@
   <script>
     const sample = document.querySelector('#sample');
     const size = document.querySelector('#size');
+    const widthChoice = document.querySelector('#width');
     const weight = document.querySelector('#weight');
     const sentence = document.querySelector('.sentence');
     const pair = document.querySelector('#wegweiser-reading .pair');
@@ -780,12 +1076,14 @@
         document.getElementById(option.id + '-reading').hidden = !option.checked;
         document.body.classList.toggle(option.id, option.checked);
       }
-      const isMonospaced = family.id === 'typenrad' || family.id === 'raster80';
-      comparison.hidden = !isMonospaced;
-      if (isMonospaced) compare(view);
+      const showComparison = family.id === 'typenrad' || family.id === 'raster80';
+      comparison.hidden = !showComparison;
+      if (showComparison) compare(view);
       const download = document.querySelector('#download');
-      download.href = document.querySelector('#' + family.id + '-files a').href;
-      download.setAttribute('aria-label', 'TTF laden für ' + family.value);
+      const width = family.id === 'gravur' ? widthChoice.value : '';
+      const selector = width ? 'a[href$="-' + width + '.ttf"]' : 'a';
+      download.href = document.querySelector('#' + family.id + '-files ' + selector).href;
+      download.setAttribute('aria-label', ('TTF laden für ' + family.value + ' ' + width).trim());
       update();
     }
 
@@ -796,6 +1094,7 @@
       });
     }
     document.querySelector('.families').addEventListener('change', selectFamily);
+    widthChoice.addEventListener('change', selectFamily);
     size.addEventListener('input', () => {
       fitting = false;
       update();
@@ -809,17 +1108,19 @@
     window.addEventListener('resize', update);
     document.querySelector('#reset').addEventListener('click', () => {
       weight.value = weight.defaultValue;
+      widthChoice.value = 'Regular';
       sample.value = sample.defaultValue;
       fitting = true;
       compare('code');
-      update();
+      selectFamily();
     });
     const requested = new URLSearchParams(location.search).get('schrift');
     for (const option of families) {
       if (option.id === requested) option.checked = true;
     }
     selectFamily();
-    document.fonts.ready.then(fonts => {
+    Promise.allSettled([...document.fonts].map(font => font.load())).then(async () => {
+      const fonts = await document.fonts.ready;
       document.querySelector('#warning').hidden = [...fonts].every(font => font.status === 'loaded');
       update();
     });
