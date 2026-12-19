@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="700" default="400"/>
+  </axes>
+  <sources>
+    <source filename="OstsatzWegweiser-Regular.ufo" name="Ostsatz Wegweiser Regular" familyname="Ostsatz Wegweiser" stylename="Regular">
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="OstsatzWegweiser-Bold.ufo" name="Ostsatz Wegweiser Bold" familyname="Ostsatz Wegweiser" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Ostsatz Wegweiser Regular" familyname="Ostsatz Wegweiser" stylename="Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Ostsatz Wegweiser Medium" familyname="Ostsatz Wegweiser" stylename="Medium">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Ostsatz Wegweiser Bold" familyname="Ostsatz Wegweiser" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

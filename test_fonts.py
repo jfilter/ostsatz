@@ -1,0 +1,191 @@
+"""Run against built static and variable binaries, including the web exports."""
+
+import itertools
+import unittest
+from io import BytesIO
+
+import pathops
+import uharfbuzz as hb
+from fontTools.pens.areaPen import AreaPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
+from PIL import Image, ImageDraw, ImageFont
+
+from build import FAMILY, OUT, SCREEN, SCREEN_STEM, STEM, STYLES
+from screen import CELL, bitmaps, outline
+
+
+def shaped(font, text, kerning=True):
+    binary = BytesIO()
+    font.save(binary)
+    face = hb.Font(hb.Face(binary.getvalue()))
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    hb.shape(face, buf, {"kern": kerning})
+    return [(g.codepoint, p.x_advance) for g, p in zip(buf.glyph_infos, buf.glyph_positions)]
+
+
+class Typeface(unittest.TestCase):
+    def font(self, style, ext="ttf"):
+        return TTFont(OUT / f"{STEM}-{style}.{ext}")
+
+    def test_formats(self):
+        names = set()
+        for style in [*STYLES, "Variable"]:
+            desktop = self.font(style)
+            web = self.font(style, "woff2")
+            self.assertEqual(desktop.getBestCmap(), web.getBestCmap())
+            self.assertEqual(desktop["hmtx"].metrics, web["hmtx"].metrics)
+            for f in (desktop, web):
+                self.assertEqual(f["OS/2"].fsType, 0)
+                self.assertEqual(f["OS/2"].usWeightClass, STYLES.get(style, 400))
+                self.assertIn("Open Font License", f["name"].getDebugName(13))
+                self.assertEqual("fvar" in f, style == "Variable")
+                self.assertIn("GPOS", f)
+                self.assertNotIn("DSIG", f)
+            self.assertNotIn(desktop["name"].getDebugName(6), names)
+            names.add(desktop["name"].getDebugName(6))
+
+    def test_names(self):
+        for ext in ("ttf", "woff2"):
+            ids = set()
+            for stem, styles in [(STEM, [*STYLES, "Variable"]), (SCREEN_STEM, ["Regular"])]:
+                for style in styles:
+                    names = TTFont(OUT / f"{stem}-{style}.{ext}")["name"]
+                    family = FAMILY if stem == STEM else SCREEN
+                    if style == "Variable":
+                        family += " Variable"
+                    self.assertEqual(names.getBestFamilyName(), family)
+                    self.assertEqual(
+                        names.getBestSubFamilyName(), "Regular" if style == "Variable" else style
+                    )
+                    self.assertIn("civico GmbH", names.getDebugName(0))
+                    self.assertNotIn(names.getDebugName(3), ids)
+                    ids.add(names.getDebugName(3))
+
+    def test_text(self):
+        for style in STYLES:
+            f = self.font(style)
+            required = {*range(32, 127), *range(160, 256), *map(ord, "ẞ€„“”–—…←→↑↓")}
+            self.assertFalse(required - f.getBestCmap().keys())
+            text = "Übergröße „Zwölf“ – Straße, GRÜẞE 24,50 € →"
+            self.assertTrue(all(i and advance > 0 for i, advance in shaped(f, text)))
+            self.assertEqual(shaped(f, "äöü"), shaped(f, "a\u0308o\u0308u\u0308"))
+            self.assertEqual(shaped(f, "\u0378")[0][0], 0)
+            for pair in ("AV", "To", "ÄV"):
+                self.assertLess(shaped(f, pair)[0][1], shaped(f, pair, False)[0][1])
+            self.assertGreater(shaped(f, "(j")[0][1], shaped(f, "(j", False)[0][1])
+            self.assertEqual(shaped(f, "nn"), shaped(f, "nn", False))
+            self.assertEqual(len({adv for _, adv in shaped(f, "0123456789")}), 1)
+            for ch in "ĺľ":
+                self.assertEqual(f["glyf"][f.getBestCmap()[ord(ch)]].numberOfContours, 2)
+            z = f["glyf"][f.getBestCmap()[ord("z")]]
+            self.assertGreaterEqual(sum(x < 60 and y >= 375 for x, y in z.coordinates), 2)
+
+    def test_clearance(self):
+        for style in STYLES:
+            font = self.font(style)
+            glyphs = font.getGlyphSet()
+            for pair in ("(ȷ", "[ȷ", "\\ȷ", "_ȷ", "f˜", "_j", "nn"):
+                with self.subTest(style=style, pair=pair):
+                    left, right = pathops.Path(), pathops.Path()
+                    for c, path in zip(pair, (left, right)):
+                        glyphs[font.getBestCmap()[ord(c)]].draw(path.getPen())
+                    advance = shaped(font, pair)[0][1]
+                    shifted = right.transform(translateX=advance)
+                    overlap = pathops.op(left, shifted, pathops.PathOp.INTERSECTION)
+                    self.assertEqual(overlap.area, 0)
+
+    def test_weight_axis(self):
+        f = self.font("Variable")
+        (a,) = f["fvar"].axes
+        self.assertEqual(
+            (a.axisTag, a.minValue, a.defaultValue, a.maxValue), ("wght", 400, 400, 700)
+        )
+        self.assertEqual(
+            [i.coordinates["wght"] for i in f["fvar"].instances], list(STYLES.values())
+        )
+        areas = []
+        for weight in range(400, 701, 50):
+            font = instantiateVariableFont(f, {"wght": weight})
+            glyphs = font.getGlyphSet()
+            for code, key in font.getBestCmap().items():
+                if chr(code).isspace():
+                    continue
+                bounds = BoundsPen(glyphs)
+                glyphs[key].draw(bounds)
+                self.assertIsNotNone(bounds.bounds, key)
+                self.assertGreaterEqual(bounds.bounds[1], font["hhea"].descent, key)
+                self.assertLessEqual(bounds.bounds[3], font["hhea"].ascent, key)
+            area = AreaPen(glyphs)
+            glyphs[font.getBestCmap()[ord("o")]].draw(area)
+            areas.append(abs(area.value))
+            for style, expected in STYLES.items():
+                if weight == expected:
+                    self.assertEqual(
+                        shaped(font, "TAV Äußere"), shaped(self.font(style), "TAV Äußere")
+                    )
+        self.assertTrue(all(a < b for a, b in itertools.pairwise(areas)))
+
+
+class Bildfunk(unittest.TestCase):
+    path = OUT / f"{SCREEN_STEM}-Regular.ttf"
+
+    def test_formats_and_grid(self):
+        desktop = TTFont(self.path)
+        web = TTFont(self.path.with_suffix(".woff2"))
+        self.assertEqual(desktop.getBestCmap(), web.getBestCmap())
+        self.assertEqual(desktop["hmtx"].metrics, web["hmtx"].metrics)
+        wegweiser = TTFont(OUT / f"{STEM}-Regular.ttf")
+        self.assertEqual(set(wegweiser.getBestCmap()), set(desktop.getBestCmap()))
+        for f in (desktop, web):
+            self.assertEqual(f["OS/2"].fsType, 0)
+            self.assertEqual(f["OS/2"].usWeightClass, 400)
+            self.assertIn("Open Font License", f["name"].getDebugName(13))
+            self.assertNotIn("fvar", f)
+            for code, key in f.getBestCmap().items():
+                with self.subTest(glyph=key):
+                    width, bearing = f["hmtx"][key]
+                    self.assertEqual(width % CELL, 0)
+                    self.assertGreater(width, 0)
+                    if chr(code).isspace():
+                        continue
+                    g = f["glyf"][key]
+                    self.assertGreaterEqual(bearing, CELL)
+                    self.assertLessEqual(g.xMax, width - CELL)
+                    self.assertGreaterEqual(g.yMin, f["hhea"].descent)
+                    self.assertLessEqual(g.yMax, f["hhea"].ascent)
+                    self.assertTrue(all(x % CELL == y % CELL == 0 for x, y in g.coordinates))
+        self.assertEqual(len({adv for _, adv in shaped(desktop, "0123456789")}), 1)
+        self.assertEqual(shaped(desktop, "äöü"), shaped(desktop, "a\u0308o\u0308u\u0308"))
+        self.assertTrue(all(gid for gid, _ in shaped(desktop, "Grüße aus Weißensee – 14 °C → ẞ")))
+
+    def test_pixels(self):
+        for scale in (1, 2, 3):
+            font = ImageFont.truetype(self.path, 20 * scale)
+            for c, (top, rows) in bitmaps().items():
+                if len(c) != 1:
+                    continue
+                with self.subTest(scale=scale, char=c):
+                    grid = Image.new("L", (len(rows[0]) + 2, 24))
+                    for y, row in enumerate(rows):
+                        for x, pixel in enumerate(row):
+                            if pixel == "#":
+                                grid.putpixel((x + 1, 19 - top + y), 255)
+                    image = Image.new("L", (grid.width * scale, grid.height * scale))
+                    ImageDraw.Draw(image).text((0, 19 * scale), c, font=font, anchor="ls", fill=255)
+                    expected = grid.resize(image.size, Image.Resampling.NEAREST)
+                    self.assertTrue(image == expected, f"Raster mismatch at {scale * 20}px for {c}")
+
+    def test_invalid_bitmap(self):
+        from ufoLib2 import Font
+
+        for rows in [("##", "#"), ("##", "X.")]:
+            with self.assertRaisesRegex(ValueError, "test row 1"):
+                outline(Font().newGlyph("test"), 2, rows)
+
+
+if __name__ == "__main__":
+    unittest.main()

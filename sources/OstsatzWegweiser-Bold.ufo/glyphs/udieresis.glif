@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udieresis" format="2">
+  <advance width="551"/>
+  <unicode hex="00FC"/>
+  <outline>
+    <contour>
+      <point x="486" y="510" type="line"/>
+      <point x="350" y="510" type="line"/>
+      <point x="350" y="222" type="line" smooth="yes"/>
+      <point x="350" y="168"/>
+      <point x="309" y="109"/>
+      <point x="258" y="109" type="curve" smooth="yes"/>
+      <point x="235" y="109"/>
+      <point x="200" y="138"/>
+      <point x="200" y="191" type="curve" smooth="yes"/>
+      <point x="200" y="510" type="line"/>
+      <point x="64" y="510" type="line"/>
+      <point x="64" y="177" type="line" smooth="yes"/>
+      <point x="64" y="60"/>
+      <point x="100" y="-11"/>
+      <point x="196" y="-11" type="curve" smooth="yes"/>
+      <point x="247" y="-11"/>
+      <point x="326" y="21"/>
+      <point x="355" y="82" type="curve"/>
+      <point x="355" y="0" type="line"/>
+      <point x="486" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="133" y="660" type="curve" smooth="yes"/>
+      <point x="133" y="620"/>
+      <point x="149" y="604"/>
+      <point x="189" y="604" type="curve" smooth="yes"/>
+      <point x="229" y="604"/>
+      <point x="245" y="620"/>
+      <point x="245" y="660" type="curve" smooth="yes"/>
+      <point x="245" y="700"/>
+      <point x="229" y="716"/>
+      <point x="189" y="716" type="curve" smooth="yes"/>
+      <point x="149" y="716"/>
+      <point x="133" y="700"/>
+    </contour>
+    <contour>
+      <point x="307" y="660" type="curve" smooth="yes"/>
+      <point x="307" y="620"/>
+      <point x="323" y="604"/>
+      <point x="363" y="604" type="curve" smooth="yes"/>
+      <point x="403" y="604"/>
+      <point x="419" y="620"/>
+      <point x="419" y="660" type="curve" smooth="yes"/>
+      <point x="419" y="700"/>
+      <point x="403" y="716"/>
+      <point x="363" y="716" type="curve" smooth="yes"/>
+      <point x="323" y="716"/>
+      <point x="307" y="700"/>
+    </contour>
+  </outline>
+</glyph>
