@@ -1,4 +1,4 @@
-"""Three columns of ink in a four-by-ten cell for Ostsatz Terminal 80."""
+"""Three columns of ink in a four-by-ten cell for Ostsatz Raster 80."""
 
 import pyclipper
 from ufoLib2 import Font

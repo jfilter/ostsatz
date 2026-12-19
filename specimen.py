@@ -27,10 +27,10 @@ from build import (
 PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
 PATHS["Terminal"] = OUT / f"{TERMINAL_STEM}-Regular.ttf"
-PATHS["Terminal80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
+PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
 CHARCOAL, ORANGE = "#181C22", "#FF9869"
 EMERALD, MINT = "#0C221E", "#8EF3BF"
-TITLES = (FAMILY, FAMILY, SCREEN, "Ostsatz Terminal / Terminal 80")
+TITLES = (FAMILY, FAMILY, SCREEN, "Ostsatz Terminal / Raster 80")
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
 W, H = A4
@@ -223,8 +223,8 @@ def terminal_page(pdf):
     )
     for i, (style, name, category, background, highlight) in enumerate(
         (
-            ("Terminal", "Terminal", "03   /   MONOSPACE", CHARCOAL, ORANGE),
-            ("Terminal80", "Terminal 80", "04   /   PIXELRASTER", EMERALD, MINT),
+            ("Terminal", "Terminal", "03   /   CODE", CHARCOAL, ORANGE),
+            ("Raster80", "Raster 80", "04   /   PIXEL", EMERALD, MINT),
         )
     ):
         top = 76 + 296 * i
@@ -253,14 +253,14 @@ def terminal_page(pdf):
         pdf,
         LEFT,
         733,
-        "Wo in Terminal 40 Zeichen stehen, passen bei gleicher Schriftgröße 60 in Terminal 80.",
+        "Wo in Terminal 40 Zeichen stehen, passen bei gleicher Schriftgröße 60 in Raster 80.",
         12,
     )
     line(
         pdf,
         LEFT,
         751,
-        "Die Null trägt in Terminal einen Schrägstrich, in Terminal 80 einen Punkt.",
+        "Die Null trägt in Terminal einen Schrägstrich, in Raster 80 einen Punkt.",
         12,
     )
     footer(pdf, INK)
@@ -282,17 +282,17 @@ def cover():
         pen.text((x, y), text, font=font, anchor="ls", fill=color)
 
     label(60, 84, "01   /   GROTESK", "Medium", 32)
-    label(1020, 84, "02   /   RASTER", "Medium", 32)
+    label(1020, 84, "02   /   FERNSEHEN", "Medium", 32)
     label(56, 281, "Wegweiser", "Bold", 164)
     label(1012, 281, "Bildfunk", "Bildfunk", 180)
     label(60, 416, "Hauptbahnhof   →   Gleis 8", "Regular", 48)
     label(1020, 416, "19.30 Uhr   Das Wetter", "Bildfunk", 40)
-    label(60, 564, "03   /   MONOSPACE", "Medium", 32, ORANGE)
-    label(1020, 564, "04   /   PIXELRASTER", "Medium", 32, MINT)
+    label(60, 564, "03   /   CODE", "Medium", 32, ORANGE)
+    label(1020, 564, "04   /   PIXEL", "Medium", 32, MINT)
     label(54, 761, "Terminal", "Terminal", 170, ORANGE)
-    label(1020, 761, "Terminal 80", "Terminal80", 180, MINT)
+    label(1020, 761, "Raster 80", "Raster80", 180, MINT)
     label(60, 896, 'print("Grüße aus Leipzig!")', "Terminal", 48)
-    label(1020, 896, 'print("Grüße aus Leipzig!")', "Terminal80", 50)
+    label(1020, 896, 'print("Grüße aus Leipzig!")', "Raster80", 50)
     image.save(ROOT / "Ostsatz.png")
 
 
@@ -306,7 +306,7 @@ def main():
     pdf = Canvas(output, pagesize=A4, initialFontName="Regular", invariant=True, lang="de-DE")
     pdf.setAuthor("civico GmbH")
     pdf.setCreator("civico GmbH")
-    pdf.setSubject("Wegweiser, Bildfunk, Terminal und Terminal 80")
+    pdf.setSubject("Wegweiser, Bildfunk, Terminal und Raster 80")
     pdf.setTitle("Ostsatz / Schriftprobe 0.1")
     poster(pdf)
     samples(pdf)

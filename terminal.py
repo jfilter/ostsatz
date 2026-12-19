@@ -7,7 +7,7 @@ from fontTools.svgLib.path import parse_path
 
 from draw import Drawing, name
 from draw import master as wegweiser
-from terminal80 import BOX
+from raster80 import BOX
 
 
 def master():

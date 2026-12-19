@@ -15,17 +15,15 @@ from PIL import Image, ImageDraw, ImageFont
 from build import (
     FAMILY,
     OUT,
-    PIXEL,
     PIXEL_STEM,
     SCREEN,
     SCREEN_STEM,
     STEM,
     STYLES,
-    TERMINAL,
     TERMINAL_STEM,
 )
+from raster80 import ART, BLOCK, BOX, grid
 from screen import CELL, bitmaps, outline
-from terminal80 import ART, BLOCK, BOX, grid
 
 
 def shaped(font, text, kerning=True):
@@ -66,8 +64,8 @@ class Typeface(unittest.TestCase):
             for stem, base, styles in [
                 (STEM, FAMILY, [*STYLES, "Variable"]),
                 (SCREEN_STEM, SCREEN, ["Regular"]),
-                (TERMINAL_STEM, TERMINAL, ["Regular"]),
-                (PIXEL_STEM, PIXEL, ["Regular"]),
+                (TERMINAL_STEM, "Ostsatz Terminal", ["Regular"]),
+                (PIXEL_STEM, "Ostsatz Raster 80", ["Regular"]),
             ]:
                 for style in styles:
                     names = TTFont(OUT / f"{stem}-{style}.{ext}")["name"]
@@ -285,7 +283,7 @@ class Terminals(unittest.TestCase):
                 angle = {(x, y - 2) for x, y in grid(plain)}
                 self.assertEqual(grid(combined), angle | {(0, 7), (1, 7), (2, 7)})
 
-    def test_terminal80_raster(self):
+    def test_raster80_raster(self):
         self.assertEqual(len({frozenset(grid(c)) for c in ART}), len(ART))
         for scale in (1, 2, 3, 4):
             font = ImageFont.truetype(OUT / f"{PIXEL_STEM}-Regular.ttf", 10 * scale)

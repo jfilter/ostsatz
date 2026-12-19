@@ -11,7 +11,7 @@
     <key>descender</key>
     <integer>-200</integer>
     <key>familyName</key>
-    <string>Ostsatz Terminal 80</string>
+    <string>Ostsatz Raster 80</string>
     <key>openTypeHheaAscender</key>
     <integer>800</integer>
     <key>openTypeHheaDescender</key>
@@ -66,7 +66,7 @@
     <key>postscriptUnderlineThickness</key>
     <integer>56</integer>
     <key>styleMapFamilyName</key>
-    <string>Ostsatz Terminal 80</string>
+    <string>Ostsatz Raster 80</string>
     <key>styleMapStyleName</key>
     <string>regular</string>
     <key>styleName</key>

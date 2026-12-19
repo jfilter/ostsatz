@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Wegweiser, Bildfunk, Terminal und Terminal 80 ausprobieren</title>
+  <title>Ostsatz – Wegweiser, Bildfunk, Terminal und Raster 80 ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -22,8 +22,8 @@
       font-display: swap;
     }
     @font-face {
-      font-family: "Ostsatz Terminal 80";
-      src: url("fonts/OstsatzTerminal80-Regular.woff2") format("woff2");
+      font-family: "Ostsatz Raster 80";
+      src: url("fonts/OstsatzRaster80-Regular.woff2") format("woff2");
       font-display: swap;
     }
     :root {
@@ -40,7 +40,7 @@
       --wegweiser: "Ostsatz Wegweiser", sans-serif;
       --bildfunk: "Ostsatz Bildfunk", monospace;
       --terminal: "Ostsatz Terminal", monospace;
-      --terminal80: "Ostsatz Terminal 80", monospace;
+      --raster80: "Ostsatz Raster 80", monospace;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -68,7 +68,7 @@
     }
     .bildfunk { --accent: var(--cobalt); --face: var(--bildfunk) }
     .terminal { --accent: var(--plum); --face: var(--terminal) }
-    .terminal80 { --accent: var(--pine); --face: var(--terminal80) }
+    .raster80 { --accent: var(--pine); --face: var(--raster80) }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -192,7 +192,7 @@
     }
     h3 { font-size: clamp(1.85rem, 2.7vw, 3.2rem); line-height: 1.15; margin: 0 0 .3em }
     article p { font-size: clamp(1.15rem, 1.5vw, 1.65rem) }
-    .bildfunk h3, .terminal80 h3 { font-size: 40px }
+    .bildfunk h3, .raster80 h3 { font-size: 40px }
     body:not(.wegweiser) h3 { font-weight: 400 }
     body:not(.wegweiser) article p { font-size: 20px }
     .examples > * { min-width: 0; overflow-wrap: anywhere }
@@ -213,7 +213,7 @@
       padding: clamp(1rem, 1.6vw, 1.6rem);
       font: 400 20px/1.5 var(--face);
     }
-    .panels .terminal80 { color: #cdfae0; background: #0c221e }
+    .panels .raster80 { color: #cdfae0; background: #0c221e }
     .panels h3 {
       display: flex;
       align-items: baseline;
@@ -224,7 +224,7 @@
       font-size: 30px;
       margin: 0;
     }
-    .panels .terminal80 h3 { color: #8ef3bf }
+    .panels .raster80 h3 { color: #8ef3bf }
     pre {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -296,24 +296,24 @@
       </label>
       <label class="bildfunk">
         <span class="family-label ui">
-          02 / Raster
+          02 / TV
           <input type="radio" name="family" id="bildfunk" value="Bildfunk" data-unit="20">
         </span>
         Bildfunk
       </label>
       <label class="terminal">
         <span class="family-label ui">
-          03 / Mono
+          03 / Code
           <input type="radio" name="family" id="terminal" value="Terminal">
         </span>
         Terminal
       </label>
-      <label class="terminal80">
+      <label class="raster80">
         <span class="family-label ui">
-          04 / Mono
-          <input type="radio" name="family" id="terminal80" value="Terminal 80" data-unit="10">
+          04 / Pixel
+          <input type="radio" name="family" id="raster80" value="Raster 80" data-unit="10">
         </span>
-        Terminal 80
+        Raster 80
       </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
@@ -336,11 +336,11 @@
       </div>
       <p id="bildfunk-note" hidden>Das Raster von Bildfunk ist bei Vielfachen von 20&nbsp;px besonders scharf.</p>
       <p id="terminal-note" hidden>Die Zeichen sind gleich breit. Bei 20&nbsp;px belegt jedes Zeichen 12&nbsp;px.</p>
-      <p id="terminal80-note" hidden>Das schmale Raster von Terminal 80 ist bei Vielfachen von 10&nbsp;px besonders scharf.</p>
+      <p id="raster80-note" hidden>Raster 80 wirkt bei Vielfachen von 10&nbsp;px besonders scharf.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
-        <h2 class="ui">Terminal und Terminal 80 bei 20&nbsp;px</h2>
+        <h2 class="ui">Terminal und Raster 80 bei 20&nbsp;px</h2>
         <div class="switches" role="group" aria-label="Text im Vergleich">
           <button type="button" data-view="code" aria-pressed="true">Code</button>
           <button type="button" data-view="shell" aria-pressed="false">Konsole</button>
@@ -353,9 +353,9 @@
           <pre tabindex="0" aria-label="Text in Terminal"></pre>
           <p class="detail">0O 1lI | {[]} =&gt;</p>
         </section>
-        <section class="terminal80">
-          <h3>Terminal 80 <span class="ui">8 px pro Zeichen</span></h3>
-          <pre tabindex="0" aria-label="Text in Terminal 80"></pre>
+        <section class="raster80">
+          <h3>Raster 80 <span class="ui">8 px pro Zeichen</span></h3>
+          <pre tabindex="0" aria-label="Text in Raster 80"></pre>
           <p class="detail">0O 1lI | {[]} =&gt;</p>
         </section>
       </div>
@@ -408,10 +408,10 @@
             <a href="fonts/OstsatzTerminal-Regular.woff2" aria-label="WOFF2 Terminal Regular" download>WOFF2</a>
           </span>
         </p>
-        <p class="file" id="terminal80-files" hidden>Regular 400
+        <p class="file" id="raster80-files" hidden>Regular 400
           <span class="ui">
-            <a href="fonts/OstsatzTerminal80-Regular.ttf" aria-label="TTF Terminal 80 Regular" download>TTF</a>
-            <a href="fonts/OstsatzTerminal80-Regular.woff2" aria-label="WOFF2 Terminal 80 Regular" download>WOFF2</a>
+            <a href="fonts/OstsatzRaster80-Regular.ttf" aria-label="TTF Raster 80 Regular" download>TTF</a>
+            <a href="fonts/OstsatzRaster80-Regular.woff2" aria-label="WOFF2 Raster 80 Regular" download>WOFF2</a>
           </span>
         </p>
       </section>
@@ -424,7 +424,7 @@
     </section>
   </main>
   <footer>
-    <span>© 2026 civico GmbH</span>
+    <span>© 2026 Johannes Filter</span>
     <a href="OFL.txt">SIL Open Font License 1.1</a>
   </footer>
   <script>
@@ -494,10 +494,10 @@
         document.getElementById(option.id + '-files').hidden = !option.checked;
         document.body.classList.toggle(option.id, option.checked);
       }
-      const isTerminal = family.id === 'terminal' || family.id === 'terminal80';
-      comparison.hidden = !isTerminal;
-      if (isTerminal) compare(view);
-      pair.textContent = isTerminal ? '0O' : 'Ag';
+      const isMonospaced = family.id === 'terminal' || family.id === 'raster80';
+      comparison.hidden = !isMonospaced;
+      if (isMonospaced) compare(view);
+      pair.textContent = isMonospaced ? '0O' : 'Ag';
       const download = document.querySelector('#download');
       download.href = document.querySelector('#' + family.id + '-files a').href;
       download.setAttribute('aria-label', 'TTF laden für ' + family.value);

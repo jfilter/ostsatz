@@ -19,7 +19,7 @@ SCREEN = "Ostsatz Bildfunk"
 SCREEN_STEM = SCREEN.replace(" ", "")
 TERMINAL = "Ostsatz Terminal"
 TERMINAL_STEM = TERMINAL.replace(" ", "")
-PIXEL = "Ostsatz Terminal 80"
+PIXEL = "Ostsatz Raster 80"
 PIXEL_STEM = PIXEL.replace(" ", "")
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
@@ -167,8 +167,8 @@ def generate_screen():
 
 
 def generate_terminals():
+    from raster80 import master as pixel_master
     from terminal import master as terminal_master
-    from terminal80 import master as pixel_master
 
     for family, build, ascent, descent in [
         (TERMINAL, terminal_master, 900, 300),
