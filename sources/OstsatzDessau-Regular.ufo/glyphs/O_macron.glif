@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Omacron" format="2">
+  <advance width="614"/>
+  <unicode hex="014C"/>
+  <outline>
+    <contour>
+      <point x="287" y="-7" type="qcurve" smooth="yes"/>
+      <point x="327" y="-7" type="line" smooth="yes"/>
+      <point x="576" y="-7"/>
+      <point x="576" y="242" type="qcurve" smooth="yes"/>
+      <point x="576" y="468" type="line" smooth="yes"/>
+      <point x="576" y="717"/>
+      <point x="327" y="717" type="qcurve" smooth="yes"/>
+      <point x="287" y="717" type="line" smooth="yes"/>
+      <point x="38" y="717"/>
+      <point x="38" y="468" type="qcurve" smooth="yes"/>
+      <point x="38" y="242" type="line" smooth="yes"/>
+      <point x="38" y="-7"/>
+    </contour>
+    <contour>
+      <point x="286" y="136" type="line" smooth="yes"/>
+      <point x="201" y="136"/>
+      <point x="201" y="221" type="qcurve" smooth="yes"/>
+      <point x="201" y="489" type="line" smooth="yes"/>
+      <point x="201" y="574"/>
+      <point x="286" y="574" type="qcurve" smooth="yes"/>
+      <point x="328" y="574" type="line" smooth="yes"/>
+      <point x="413" y="574"/>
+      <point x="413" y="489" type="qcurve" smooth="yes"/>
+      <point x="413" y="221" type="line" smooth="yes"/>
+      <point x="413" y="136"/>
+      <point x="328" y="136" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="153" y="789" type="line"/>
+      <point x="461" y="789" type="line"/>
+      <point x="461" y="893" type="line"/>
+      <point x="153" y="893" type="line"/>
+    </contour>
+  </outline>
+</glyph>

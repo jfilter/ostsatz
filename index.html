@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – Fünfzehn freie Schriftfamilien ausprobieren</title>
+  <title>Ostsatz – Achtzehn freie Schriftfamilien ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -96,6 +96,21 @@
       src: url("fonts/OstsatzFoyer-Regular.woff2") format("woff2");
       font-display: swap;
     }
+    @font-face {
+      font-family: "Ostsatz Zielfilm";
+      src: url("fonts/OstsatzZielfilm-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Zuglauf";
+      src: url("fonts/OstsatzZuglauf-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Dessau";
+      src: url("fonts/OstsatzDessau-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
       --paper: #f7f6f0;
@@ -160,6 +175,9 @@
     .gravur { --accent: var(--olive); --face: "Ostsatz Gravur", sans-serif }
     .stellwerk { --accent: var(--pine); --face: "Ostsatz Stellwerk", monospace }
     .foyer { --accent: var(--plum); --face: "Ostsatz Foyer", sans-serif }
+    .zielfilm { --accent: var(--cobalt); --face: "Ostsatz Zielfilm", sans-serif }
+    .zuglauf { --accent: var(--terra); --face: "Ostsatz Zuglauf", sans-serif }
+    .dessau { --accent: var(--steel); --face: "Ostsatz Dessau", sans-serif }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -385,9 +403,53 @@
     .narrow, .gravur:has(#width [value=Eng]:checked) :is(#sample,.sentence,.pair,.alphabet,.reading) { font-family: "Ostsatz Gravur Eng", sans-serif }
     .wide, .gravur:has(#width [value=Breit]:checked) :is(#sample,.sentence,.pair,.alphabet,.reading) { font-family: "Ostsatz Gravur Breit", sans-serif }
     .plates { font-family: "Ostsatz Gravur", sans-serif }
+    .rollsign {
+      display: grid;
+      grid-template-columns: 19% 1fr;
+      background: #15252f;
+      color: #fff3cc;
+      text-align: center;
+      align-items: center;
+      font-size: min(13cqi, 5rem);
+      line-height: 1.3;
+      border: .09em solid #15252f;
+    }
+    #route-number { background: #fff3cc; color: #15252f }
+    .roll-controls { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: .65rem }
+    .zuglauf .reading { font-size: clamp(1.35rem, 1.95vw, 2rem) }
+    .route-board {
+      background: #f7eed4;
+      color: #171d21;
+      border-block: .11em solid #ab3119;
+      font-size: min(9.5cqi, 4rem);
+      text-align: center;
+      padding: .36em 0;
+      line-height: 1.24;
+      margin-bottom: .55em;
+    }
+    .route-board span { display: block; font-size: .73em; color: #ab3119 }
+    .engine-plate, .engine-digits { text-align: center; line-height: 1.35 }
+    .engine-plate {
+      color: #f3f1e4;
+      background: #1b2024;
+      font-size: min(17cqi, 6.5rem);
+      letter-spacing: .03em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 .3em;
+    }
+    .engine-plate::before, .engine-plate::after {
+      content: "";
+      width: .075em;
+      height: .075em;
+      border-radius: 50%;
+      background: #aaa99d;
+    }
+    .engine-digits { font-size: min(11cqi, 4rem); letter-spacing: .12em; margin: .25em 0 .55em }
     @media (min-width: 62rem) {
-      .families { grid-template-columns: repeat(5, minmax(0, 1fr)); --name-size: min(2.74vw, 2.85rem) }
-      .families label { padding: .5rem .85vw }
+      .families { grid-template-columns: repeat(6, minmax(0, 1fr)); --name-size: min(2.15vw, 2.22rem) }
+      .families label { padding: .5rem min(.85vw, .875rem) }
     }
     :is(.stahlbau, .mehrspur, .leuchtpunkt) .lowercase { display: none }
     .alphabet { border-top: 1px solid; padding-top: 1.25rem }
@@ -424,7 +486,6 @@
     @media (max-width: 32rem) {
       .families { grid-template-columns: repeat(2, minmax(0, 1fr)); --name-size: 6vw }
       .families label { padding: .4rem .5rem }
-      .families label:last-child { grid-column: 1 / -1 }
       .families .leuchtpunkt { font-size: 4.95vw }
       .families .stellwerk { font-size: 3.85vw }
       .stellwerk .pair { font-size: 11vw }
@@ -446,7 +507,7 @@
       </svg>
       Ostsatz
     </h1>
-    <p>Fünfzehn freie Entwürfe, inspiriert von der Typografie der DDR</p>
+    <p>Achtzehn freie Entwürfe, inspiriert von der Typografie der DDR</p>
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
@@ -556,6 +617,27 @@
         </span>
         Foyer
       </label>
+      <label class="zielfilm">
+        <span class="family-label ui">
+          16 / Tram
+          <input type="radio" name="family" id="zielfilm" value="Zielfilm" aria-describedby="zielfilm-note">
+        </span>
+        Zielfilm
+      </label>
+      <label class="zuglauf">
+        <span class="family-label ui">
+          17 / Zug
+          <input type="radio" name="family" id="zuglauf" value="Zuglauf" aria-describedby="zuglauf-note">
+        </span>
+        Zuglauf
+      </label>
+      <label class="dessau">
+        <span class="family-label ui">
+          18 / Lok
+          <input type="radio" name="family" id="dessau" value="Dessau" aria-describedby="dessau-note">
+        </span>
+        Dessau
+      </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
     <div class="toolbar ui">
@@ -598,6 +680,9 @@
       </div>
       <p id="stellwerk-note" hidden>Beim Gleisbildtisch des WSSB Berlin maß ein Feld 40 × 40 mm. Stellwerk setzt Buchstaben, Ziffern und Gleise in quadratische Felder. Für Gleispläne passt die Zeilenhöhe 1.</p>
       <p id="foyer-note" hidden>Foyer nimmt die leuchtenden Wegweiser im Berliner Palast der Republik zum Ausgangspunkt. Die Buchstaben, Ziffern und Pfeile sind neu gezeichnet.</p>
+      <p id="zielfilm-note" hidden>Vorbild für Zielfilm ist die schmale Zielanzeige über dem Fahrerplatz einer Leipziger Straßenbahn. Die hohen Kleinbuchstaben lassen Platz für die Punkte über dem ö.</p>
+      <p id="zuglauf-note" hidden>Die schwarzen Ortsnamen auf dem Zuglaufschild des Städteexpress „Rennsteig“ von 1976 gaben die Idee für Zuglauf. Die Buchstaben stehen eng, ihre Enden sind leicht gerundet.</p>
+      <p id="dessau-note" hidden>Vorbild für Dessau waren die breiten Aluminiumziffern der ersten Elektroloks der Baureihe E 11. Die Ziffern und das gesamte Alphabet sind neu gezeichnet.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
@@ -856,6 +941,59 @@ Z        +0,750    +0,750</div>
           <p>Kurz vor sieben erlischt das Licht in den Vitrinen. Über den Köpfen bleiben nur noch die hellen Ziffern stehen. Aus dem Saal kommt der erste Ton.</p>
         </div>
       </article>
+      <article id="zielfilm-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">öß</p>
+          <figcaption class="ui">In „Lößnig“ stehen zwei sehr verschiedene Zeichen nebeneinander. Über dem runden ö sitzen zwei Punkte. Das ß reicht in einem Zug bis fast auf ihre Höhe.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Straßenbahn</h2>
+          <h3>Am Roßplatz</h3>
+          <div class="rollsign" aria-live="polite" aria-atomic="true">
+            <span id="route-number">16</span>
+            <span id="destination">Lößnig</span>
+          </div>
+          <div class="roll-controls ui">
+            <button type="button" data-step="-1">← Voriges Ziel</button>
+            <button type="button" data-step="1">Nächstes Ziel →</button>
+          </div>
+          <p>An der Haltestelle steht ein Junge mit einem karierten Heft. Er sammelt Wagennummern. Die 1144 fehlt ihm noch, obwohl er seit einer Woche jeden Nachmittag hier wartet.</p>
+          <p>Eine Bahn biegt um die Ecke. Oben auf dem Dach steht die 16, im schmalen Fenster darunter leuchtet Lößnig. Erst als der Wagen hält, kann er die vier kleinen Ziffern unter der Frontscheibe lesen.</p>
+          <p>Er schlägt das Heft auf, macht einen Haken und steigt ein. Heute fährt er bis zur Endstelle mit.</p>
+        </div>
+      </article>
+      <article id="zuglauf-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">eg</p>
+          <figcaption class="ui">Vergleiche das kleine e in Halle mit dem g in Meiningen. Der kleine Querstrich steigt leicht an. Die untere Kurve des g knickt nach links ab.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Städteexpress</h2>
+          <h3>Rennsteig</h3>
+          <div class="route-board">
+            <span>Ex 157</span>
+            Berlin – Halle – Erfurt<br>Suhl – Meiningen
+          </div>
+          <p>In Berlin hat jemand das Schild von außen in die Halterung geschoben. Vom Fensterplatz aus kann ich nur die Rückseite sehen. Bei jeder Weiche klappert das Blech.</p>
+          <p>Hinter Halle schiebt sich ein schmaler Streifen Sonne unter dem Vorhang durch. Auf dem Tisch liegt die Karte, an den Knicken schon ganz weiß. Ich fahre mit dem Finger bis Erfurt.</p>
+          <p>In Suhl wird der Platz gegenüber frei. Noch eine Stadt bleibt auf dem Schild. Als wir in Meiningen ankommen, steige ich aus und lese die ganze Zeile zum ersten Mal.</p>
+        </div>
+      </article>
+      <article id="dessau-reading" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">01</p>
+          <figcaption class="ui">Die Null hat gerade Seiten und einen schmalen Innenraum. Die Eins trägt eine kräftige, schräge Fahne und kommt ohne Fuß aus. Beide Ziffern brauchen gleich viel Platz.</figcaption>
+        </figure>
+        <div class="reading">
+          <h2 class="heading ui">Lokschilder</h2>
+          <h3>Im Schuppen</h3>
+          <div class="engine-plate">E 11 002</div>
+          <div class="engine-digits">0123456789</div>
+          <p>Die beiden Schilder liegen auf der Werkbank. Auf dem einen steht E 11 001, auf dem anderen E 11 002. Im schrägen Licht der Fenster glänzen nur die Kanten der Ziffern.</p>
+          <p>Ein Lehrling legt den Zollstock an. Vierzehn Zentimeter misst die Eins. Die Null daneben ist drei Millimeter niedriger. Er misst noch einmal nach.</p>
+          <p>Von der anderen Seite der Halle ist der kleine Unterschied verschwunden. Was man noch sieht, ist die kurze Mitte des E und das dunkle Fenster in jeder Null.</p>
+        </div>
+      </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
         <div id="wegweiser-files">
@@ -992,6 +1130,30 @@ Z        +0,750    +0,750</div>
             </span>
           </p>
         </div>
+        <div id="zielfilm-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzZielfilm-Regular.ttf" aria-label="TTF Zielfilm Regular" download>TTF</a>
+              <a href="fonts/OstsatzZielfilm-Regular.woff2" aria-label="WOFF2 Zielfilm Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="zuglauf-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzZuglauf-Regular.ttf" aria-label="TTF Zuglauf Regular" download>TTF</a>
+              <a href="fonts/OstsatzZuglauf-Regular.woff2" aria-label="WOFF2 Zuglauf Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="dessau-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzDessau-Regular.ttf" aria-label="TTF Dessau Regular" download>TTF</a>
+              <a href="fonts/OstsatzDessau-Regular.woff2" aria-label="WOFF2 Dessau Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
       </section>
     </div>
     <section class="alphabet">
@@ -1093,6 +1255,19 @@ Z        +0,750    +0,750</div>
         if (view === 'custom') sample.focus();
       });
     }
+    const destinations = [
+      ['16', 'Lößnig'], ['16', 'Wiederitzsch'], ['E', 'Messe'], ['E', 'Betriebshof']
+    ];
+    let destinationIndex = 0;
+    function showDestination(index) {
+      destinationIndex = (index + destinations.length) % destinations.length;
+      const [number, name] = destinations[destinationIndex];
+      document.querySelector('#route-number').textContent = number;
+      document.querySelector('#destination').textContent = name;
+    }
+    for (const button of document.querySelectorAll('[data-step]')) {
+      button.addEventListener('click', () => showDestination(destinationIndex + Number(button.dataset.step)));
+    }
     document.querySelector('.families').addEventListener('change', selectFamily);
     widthChoice.addEventListener('change', selectFamily);
     size.addEventListener('input', () => {
@@ -1107,6 +1282,7 @@ Z        +0,750    +0,750</div>
     });
     window.addEventListener('resize', update);
     document.querySelector('#reset').addEventListener('click', () => {
+      showDestination(0);
       weight.value = weight.defaultValue;
       widthChoice.value = 'Regular';
       sample.value = sample.defaultValue;

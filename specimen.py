@@ -23,6 +23,7 @@ from build import (
     STEM,
     STYLES,
     TECHNICAL_FAMILIES,
+    TRANSPORT_FAMILIES,
     TYPENRAD_STEM,
 )
 
@@ -30,7 +31,7 @@ PATHS = {style: OUT / f"{STEM}-{style}.ttf" for style in STYLES}
 PATHS["Bildfunk"] = OUT / f"{SCREEN_STEM}-Regular.ttf"
 PATHS["Typenrad"] = OUT / f"{TYPENRAD_STEM}-Regular.ttf"
 PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
-for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES):
+for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *TRANSPORT_FAMILIES):
     PATHS[name] = OUT / f"Ostsatz{name}-Regular.ttf"
 for style in ("Eng", "Breit"):
     PATHS[f"Gravur{style}"] = OUT / f"OstsatzGravur-{style}.ttf"
@@ -43,12 +44,15 @@ PANEL, PHOSPHOR = "#102420", "#97F6B1"
 MACHINE, ICE = "#0A4773", "#CAE8FF"
 DISPLAY, LAMP = "#1B0E10", "#FF6347"
 ENAMEL, TILE, LIGHT = "#204C44", "#DED9BC", "#FFD750"
+TRAM, IVORY = "#15252F", "#FFF3CC"
+STRIPE, BOARD = "#AB3119", "#F7EED4"
+ENGINE, SILVER, OXIDE = "#1B2024", "#F3F1E4", "#81291C"
 TITLES = (
     FAMILY,
     FAMILY,
     SCREEN,
     "Ostsatz Typenrad / Raster 80",
-    *(f"Ostsatz {name}" for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES)),
+    *(f"Ostsatz {name}" for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *TRANSPORT_FAMILIES)),
 )
 BLUE = HexColor("#073DB9")
 PAPER, INK, RED = map(HexColor, ("#F7F6F0", "#151914", "#C4330F"))
@@ -668,11 +672,94 @@ def foyer_page(pdf):
     )
 
 
+def zielfilm_page(pdf):
+    page(pdf, 16)
+    night, cream = HexColor(TRAM), HexColor(IVORY)
+    rule(pdf, 672, 0, W, night, 596)
+    line(pdf, LEFT, 114, "Leipzig   /   Roßplatz", 20, "Zielfilm", cream)
+    line(pdf, RIGHT, 114, "Wagen 1144", 20, "Zielfilm", cream, end=True)
+    rule(pdf, 130, color=cream)
+    fit(pdf, 285, "Zielfilm", "Zielfilm", cream, x=LEFT + 18, width=WIDTH - 36)
+    # Line number and destination occupy separate windows in the blind.
+    rule(pdf, 456, 0, W, cream, 148)
+    rule(pdf, 445, LEFT + 123, WIDTH - 123, night, 126)
+    line(pdf, LEFT, 418, "16", 103, "Zielfilm", night)
+    label_width = shape("Lößnig", "Zielfilm", 103)[0]
+    line(pdf, (W + 123 - label_width) / 2, 410, "Lößnig", 103, "Zielfilm", cream)
+    for i, (number, name) in enumerate(
+        (("16", "Wiederitzsch"), ("E", "Messe"), ("E", "Betriebshof"))
+    ):
+        top = 519 + i * 64
+        line(pdf, LEFT, top, number, 45, "Zielfilm", HexColor(GOLD))
+        line(pdf, RIGHT, top, name, 45, "Zielfilm", cream, end=True)
+        if i < 2:
+            rule(pdf, top + 16, color=cream)
+    colophon(
+        pdf,
+        "Zielfilm   /   Straßenbahn",
+        "Über der Frontscheibe teilen sich wenige Buchstaben den Platz mit einer großen Nummer.",
+        "Die Anregung gab eine Aufnahme der Leipziger Linie 16 am Roßplatz vom 24. Juni 1985.",
+    )
+
+
+def zuglauf_page(pdf):
+    page(pdf, 17)
+    vermilion, board = HexColor(STRIPE), HexColor(BOARD)
+    rule(pdf, 672, 0, W, board, 596)
+    line(pdf, LEFT, 114, "Städteexpress", 25, "Zuglauf", vermilion)
+    line(pdf, RIGHT, 114, "Ex 157", 25, "Zuglauf", vermilion, end=True)
+    rule(pdf, 133, color=vermilion, thickness=3)
+    fit(pdf, 264, "Rennsteig", "Zuglauf", vermilion)
+    rule(pdf, 329, 0, W, vermilion, 9)
+    fit(pdf, 406, "Berlin - Halle - Erfurt", "Zuglauf")
+    fit(pdf, 489, "Suhl - Meiningen", "Zuglauf", x=LEFT + 51, width=WIDTH - 102)
+    rule(pdf, 534, 0, W, vermilion, 9)
+    stops = ("Berlin", "Halle", "Erfurt", "Suhl", "Meiningen")
+    rule(pdf, 593, LEFT + 44, WIDTH - 88, INK, 3)
+    for i, stop in enumerate(stops):
+        x = LEFT + 44 + i * (WIDTH - 88) / 4
+        pdf.setFillColor(INK)
+        pdf.circle(x, H - 591.5, 8, fill=1, stroke=0)
+        pdf.setFillColor(vermilion if i in (0, 4) else board)
+        pdf.circle(x, H - 591.5, 4.2, fill=1, stroke=0)
+        label_width = shape(stop, "Zuglauf", 21)[0]
+        line(pdf, x - label_width / 2, 635, stop, 21, "Zuglauf")
+    colophon(
+        pdf,
+        "Zuglauf   /   Ortsnamen am Reisezug",
+        "Die enge Schrift lässt auch längere Ortsnamen auf einer Tafel zusammenrücken.",
+        "Vorbild waren die schwarzen Streckenangaben des Zuglaufschilds „Rennsteig“ von 1976.",
+    )
+
+
+def dessau_page(pdf):
+    page(pdf, 18)
+    black, metal, paint = HexColor(ENGINE), HexColor(SILVER), HexColor(OXIDE)
+    rule(pdf, 672, 0, W, paint, 596)
+    fit(pdf, 226, "Dessau", "Dessau", PAPER)
+    rule(pdf, 432, color=black, thickness=174)
+    for x in (LEFT + 15, W / 2, RIGHT - 15):
+        for top in (271, 419):
+            pdf.setFillColor(metal)
+            pdf.circle(x, H - top, 3, stroke=0, fill=1)
+    fit(pdf, 392, "E 11 002", "Dessau", metal, x=LEFT + 31, width=WIDTH - 62)
+    fit(pdf, 526, "0123456789", "Dessau", PAPER)
+    rule(pdf, 555, color=PAPER, thickness=1.5)
+    line(pdf, LEFT, 600, "Baureihe", 32, "Dessau", PAPER)
+    line(pdf, RIGHT, 600, "E 11", 32, "Dessau", PAPER, end=True)
+    line(pdf, LEFT, 648, "Strichstärke am Schild", 25, "Dessau", PAPER)
+    line(pdf, RIGHT, 648, "28 mm", 25, "Dessau", PAPER, end=True)
+    colophon(
+        pdf,
+        "Dessau   /   Lokschilder",
+        "Die Eins hat eine steile Fahne, die Null einen engen Innenraum mit geraden Seiten.",
+        "Anregung für das Alphabet waren die breiten Dessauer Ziffern der E 11 001 und 002.",
+    )
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
     width, height = 720, 360
-    image = Image.new("RGB", (3 * width, 5 * height))
-    pen = ImageDraw.Draw(image)
     cream, black = "#F7F6F0", "#151914"
     cells = (
         (
@@ -732,7 +819,12 @@ def cover():
         ("Geräteschild", "Gravur", "Gravur", "Gebläse 03   220 V", ENAMEL, cream),
         ("Gleisbild", "Stellwerk", "Stellwerk", "West ──⊕── Ost", TILE, black),
         ("Leuchtschrift", "Foyer", "Foyer", "Großer Saal   →   5", black, LIGHT),
+        ("Straßenbahn", "Zielfilm", "Zielfilm", "16   Lößnig", TRAM, IVORY),
+        ("Städteexpress", "Zuglauf", "Zuglauf", "Berlin - Halle - Erfurt", BOARD, STRIPE),
+        ("Lokschilder", "Dessau", "Dessau", "E 11 002", OXIDE, SILVER),
     )
+    image = Image.new("RGB", (3 * width, (len(cells) + 2) // 3 * height))
+    pen = ImageDraw.Draw(image)
     for i, (category, style, title, sample, background, color) in enumerate(cells):
         x, y = i % 3 * width, i // 3 * height
         pen.rectangle((x, y, x + width - 1, y + height - 1), fill=background)
@@ -767,7 +859,15 @@ def main():
     pdf.setCreator("civico GmbH")
     pdf.setSubject(
         ", ".join(
-            ("Wegweiser", "Bildfunk", "Typenrad", "Raster 80", *PRINT_FAMILIES, *TECHNICAL_FAMILIES)
+            (
+                "Wegweiser",
+                "Bildfunk",
+                "Typenrad",
+                "Raster 80",
+                *PRINT_FAMILIES,
+                *TECHNICAL_FAMILIES,
+                *TRANSPORT_FAMILIES,
+            )
         )
     )
     pdf.setTitle("Ostsatz / Schriftprobe 0.1")
@@ -786,6 +886,9 @@ def main():
     gravur_page(pdf)
     stellwerk_page(pdf)
     foyer_page(pdf)
+    zielfilm_page(pdf)
+    zuglauf_page(pdf)
+    dessau_page(pdf)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())

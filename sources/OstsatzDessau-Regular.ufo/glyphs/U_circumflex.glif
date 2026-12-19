@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ucircumflex" format="2">
+  <advance width="604"/>
+  <unicode hex="00DB"/>
+  <outline>
+    <contour>
+      <point x="46" y="710" type="line"/>
+      <point x="46" y="220" type="line" smooth="yes"/>
+      <point x="46" y="-7"/>
+      <point x="269" y="-7" type="qcurve" smooth="yes"/>
+      <point x="335" y="-7" type="line" smooth="yes"/>
+      <point x="558" y="-7"/>
+      <point x="558" y="220" type="qcurve" smooth="yes"/>
+      <point x="558" y="710" type="line"/>
+      <point x="395" y="710" type="line"/>
+      <point x="395" y="214" type="line" smooth="yes"/>
+      <point x="395" y="135"/>
+      <point x="325" y="135" type="qcurve" smooth="yes"/>
+      <point x="279" y="135" type="line" smooth="yes"/>
+      <point x="209" y="135"/>
+      <point x="209" y="214" type="qcurve" smooth="yes"/>
+      <point x="209" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="120" y="776" type="line"/>
+      <point x="243" y="776" type="line"/>
+      <point x="302" y="839" type="line"/>
+      <point x="361" y="776" type="line"/>
+      <point x="484" y="776" type="line"/>
+      <point x="371" y="926" type="line"/>
+      <point x="233" y="926" type="line"/>
+    </contour>
+  </outline>
+</glyph>

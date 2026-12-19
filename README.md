@@ -1,9 +1,9 @@
 # Ostsatz
 
-Ostsatz is a collection of fifteen original open-source typefaces inspired by
-East German printing, television, computers, industrial displays and signage.
+Ostsatz is a collection of eighteen original open-source typefaces inspired by
+East German printing, television, computers, industrial displays, signage and rail transport.
 
-[![The fifteen Ostsatz families, from Wegweiser to Foyer](Ostsatz.png)](Ostsatz.pdf)
+[![The eighteen Ostsatz families, from Wegweiser to Dessau](Ostsatz.png)](Ostsatz.pdf)
 
 [Try the fonts](https://jfilter.github.io/ostsatz/) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
@@ -44,9 +44,13 @@ be installed alongside the static weights.
 | [Ostsatz Gravur](https://jfilter.github.io/ostsatz/?schrift=gravur) | Breit 400 | [TTF](fonts/OstsatzGravur-Breit.ttf) | [WOFF2](fonts/OstsatzGravur-Breit.woff2) |
 | [Ostsatz Stellwerk](https://jfilter.github.io/ostsatz/?schrift=stellwerk) | Regular 400 | [TTF](fonts/OstsatzStellwerk-Regular.ttf) | [WOFF2](fonts/OstsatzStellwerk-Regular.woff2) |
 | [Ostsatz Foyer](https://jfilter.github.io/ostsatz/?schrift=foyer) | Regular 400 | [TTF](fonts/OstsatzFoyer-Regular.ttf) | [WOFF2](fonts/OstsatzFoyer-Regular.woff2) |
+| [Ostsatz Zielfilm](https://jfilter.github.io/ostsatz/?schrift=zielfilm) | Regular 400 | [TTF](fonts/OstsatzZielfilm-Regular.ttf) | [WOFF2](fonts/OstsatzZielfilm-Regular.woff2) |
+| [Ostsatz Zuglauf](https://jfilter.github.io/ostsatz/?schrift=zuglauf) | Regular 400 | [TTF](fonts/OstsatzZuglauf-Regular.ttf) | [WOFF2](fonts/OstsatzZuglauf-Regular.woff2) |
+| [Ostsatz Dessau](https://jfilter.github.io/ostsatz/?schrift=dessau) | Regular 400 | [TTF](fonts/OstsatzDessau-Regular.ttf) | [WOFF2](fonts/OstsatzDessau-Regular.woff2) |
 
 Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register, Lesesaal,
-Gravur and Foyer each cover the same 287 characters. Stahlbau and Mehrspur render lowercase
+Gravur, Foyer, Zielfilm, Zuglauf and Dessau each cover the same 287 characters.
+Stahlbau and Mehrspur render lowercase
 letters as capitals. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
 arrows and basic box-drawing and block characters.
@@ -163,6 +167,29 @@ The four new fixed-width designs include the full Typenrad character set.
 | Leuchtpunkt | 185 | 0.60 em | 1 |
 | Stellwerk | 196 | 1 em | 1 |
 
+### Trams and trains
+
+**Zielfilm** sets large route numbers beside compact place names. The
+[1985 photograph of tram 1144 at Leipzig’s Roßplatz](https://www.bahnbilder.de/bild/deutschland~strassenbahn~leipzig/1321567/leipzig-1144--475-rossplatz-24061985.html)
+shows separate windows for the line and destination. The
+[Leipzig tram museum](https://www.strassenbahnmuseum.de/verkaufswagen.html) lists original
+route signs and destination blinds from service in Leipzig. Try switching destinations in the
+[interactive specimen](https://jfilter.github.io/ostsatz/?schrift=zielfilm#zielfilm-reading).
+
+**Zuglauf** draws on the black place names on the
+[1976 route board of the Rennsteig express](https://www.gerdboehmer-berlinereisenbahnarchiv.de/Statistiken/IMG-DR-Ex-157.html).
+Look at the short crossbar of *e* and the turn at the bottom of *g*.
+The red cursive train name on the original board is a separate piece of lettering.
+
+**Dessau** takes the short centre arm of *E*, the footless *1* and the
+straight sides of *0* from the plates of the first E 11 electric locomotives.
+[Uwe Beyreuther’s illustrated study, PDF pages 6–7](https://www.lokschilder.info/Literatur/Ausarbeitung_Schilder_E11%2BE42_Uwe-Beyreuther.pdf#page=6)
+documents the broad aluminium figures known as *Dessauer Ziffern*.
+The design extends those details into a full upper- and lowercase alphabet.
+
+All three are original interpretations. The photographs show specific
+vehicles and signs. They do not establish a single typeface for the network.
+
 ## Edit and build
 
 The editable sources are the two Wegweiser masters in the
@@ -181,8 +208,11 @@ The editable sources are the two Wegweiser masters in the
 [Gravur Eng](sources/OstsatzGravur-Eng.ufo),
 [Gravur Regular](sources/OstsatzGravur-Regular.ufo),
 [Gravur Breit](sources/OstsatzGravur-Breit.ufo),
-[Stellwerk](sources/OstsatzStellwerk-Regular.ufo) and
-[Foyer](sources/OstsatzFoyer-Regular.ufo).
+[Stellwerk](sources/OstsatzStellwerk-Regular.ufo),
+[Foyer](sources/OstsatzFoyer-Regular.ufo),
+[Zielfilm](sources/OstsatzZielfilm-Regular.ufo),
+[Zuglauf](sources/OstsatzZuglauf-Regular.ufo) and
+[Dessau](sources/OstsatzDessau-Regular.ufo).
 Keep corresponding points in the same order across the Wegweiser masters.
 The build uses no scans or third-party fonts.
 
@@ -199,7 +229,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The default build compiles the UFOs into `fonts/`. The specimen script
 uses those binaries to render the PDF and the image above.
 
-**Regenerating sources overwrites all eighteen UFO masters and the designspace.**
+**Regenerating sources overwrites all twenty-one UFO masters and the designspace.**
 Save any manual edits first. To change the drawings programmatically,
 edit the relevant files and run `.venv/bin/python build.py --generate`
 in place of the default build.
@@ -215,8 +245,9 @@ in place of the default build.
 | [messwarte.py](messwarte.py) and [leuchtpunkt.py](leuchtpunkt.py) | Process graphics and dot matrix signs |
 | [vorschub.py](vorschub.py) and [stellwerk.py](stellwerk.py) | Machine readouts, square cells and track graphics |
 | [gravur.py](gravur.py) and [foyer.py](foyer.py) | Engraving widths, sign lettering and arrows |
+| [zielfilm.py](zielfilm.py), [zuglauf.py](zuglauf.py) and [dessau.py](dessau.py) | Tram displays, route boards and locomotive lettering |
 | [build.py](build.py) | Font metadata, kerning for the text families and exports |
-| [specimen.py](specimen.py) | Fifteen-page PDF and cover image |
+| [specimen.py](specimen.py) | Eighteen-page PDF and cover image |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 
 ## License
