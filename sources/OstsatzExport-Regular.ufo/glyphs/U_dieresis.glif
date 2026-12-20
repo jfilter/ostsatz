@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Udieresis" format="2">
+  <advance width="604"/>
+  <unicode hex="00DC"/>
+  <outline>
+    <contour>
+      <point x="46" y="710" type="line"/>
+      <point x="46" y="220" type="line" smooth="yes"/>
+      <point x="46" y="-7"/>
+      <point x="269" y="-7" type="qcurve" smooth="yes"/>
+      <point x="335" y="-7" type="line" smooth="yes"/>
+      <point x="558" y="-7"/>
+      <point x="558" y="220" type="qcurve" smooth="yes"/>
+      <point x="558" y="710" type="line"/>
+      <point x="395" y="710" type="line"/>
+      <point x="395" y="214" type="line" smooth="yes"/>
+      <point x="395" y="135"/>
+      <point x="325" y="135" type="qcurve" smooth="yes"/>
+      <point x="279" y="135" type="line" smooth="yes"/>
+      <point x="209" y="135"/>
+      <point x="209" y="214" type="qcurve" smooth="yes"/>
+      <point x="209" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="144" y="776" type="line"/>
+      <point x="277" y="776" type="line"/>
+      <point x="277" y="909" type="line"/>
+      <point x="144" y="909" type="line"/>
+    </contour>
+    <contour>
+      <point x="327" y="776" type="line"/>
+      <point x="460" y="776" type="line"/>
+      <point x="460" y="909" type="line"/>
+      <point x="327" y="909" type="line"/>
+    </contour>
+  </outline>
+</glyph>

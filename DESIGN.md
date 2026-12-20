@@ -191,3 +191,34 @@ uncertain. The museum gives 1973, while the
 [motor racing archive](https://www.motorrennsportarchiv.de/archiv/rennstrecken/schleizer-dreieck/)
 lists the 50th race in 1983. The [Leipzig City History Museum](https://www.stadtmuseum.leipzig.de/document/objekt/Z0043533)
 also records the packaging credit for Cocos.
+
+## Writing, transport, street life and print
+
+These eleven families are original drawings. Each source documents a
+particular object, sign or alphabet. Where the source shows just a few
+characters, the remaining shapes are new interpretations.
+
+| Family | Reference | Design |
+| --- | --- | --- |
+| [Fibel](https://jfilter.github.io/ostsatz/?schrift=fibel#preview) | [School script, Elisabeth Kaestner and Renate Tost](https://slub.qucosa.de/en/api/qucosa%3A1447/attachment/ATT-0/#page=1) | Matching entry and exit strokes rise together after selected round letters. Contextual alternates keep the advance widths constant. |
+| [Buchkunst](https://jfilter.github.io/ostsatz/?schrift=buchkunst#preview) | [Leipziger Antiqua and Leipziger Kursiv, Albert Kapr](https://klingspor-museum.de/KlingsporKuenstler/Schriftdesigner/Kapr/AlbertKapr.pdf#page=1) | Two separate text cuts share proportions. The italic has a single-storey a and g and a descending f. |
+| [Export](https://jfilter.github.io/ostsatz/?schrift=export#preview) | [Robotron shipping crate, c. 1980s](https://onlinesammlung.museumsstiftung.de/detail/collection/a3c41c1f-5a80-46d2-bd1f-695cdbbfa9f2) | Breaks in the outlines hold each enclosed area in place when the letters are cut out. |
+| [Gegenstrom](https://jfilter.github.io/ostsatz/?schrift=gegenstrom#preview) | [Two punk posters, 1987 and 1989](https://www.havemann-gesellschaft.de/aktuelles/aus-dem-archiv/too-much-future-punk-aus-der-ddr-im-archiv-der-robert-havemann-gesellschaft/) | The uneven breaks, narrow forms and tilted numerals echo the lettering on the spring festival poster. |
+| [Messzahl](https://jfilter.github.io/ostsatz/?schrift=messzahl#preview) | [AE80 readout](https://www.robotrontechnik.de/html/computer/inquamess.htm#ae80) | The ten digits use seven segments. Extra strokes extend the system to upper- and lowercase letters. |
+| [Trickfilm](https://jfilter.github.io/ostsatz/?schrift=trickfilm#preview) | [Stelzenbeins Suche nach dem Onkel, 1985](https://www.ddr-museum.de/de/objects/1024901) | The letters bounce along a straight baseline. Thomas Schallnau illustrated the book. The catalogue does not credit the cover lettering separately. |
+| [Leuchtreklame](https://jfilter.github.io/ostsatz/?schrift=leuchtreklame#preview) | [POST sign, Berlin Nordbahnhof](https://onlinesammlung.museumsstiftung.de/detail/collection/2086d03b-aebe-4cdc-ad71-b795280fc388) | The bends and open ends of the tubes suggested an alphabet for illuminated signs. |
+| [Wertzeichen](https://jfilter.github.io/ostsatz/?schrift=wertzeichen#preview) | [Fifty-mark note](https://www.ddr-museum.de/de/objects/1007535) | Lines inside the figures recall the engraved detail of the denomination. Lowercase letters are drawn as small capitals. |
+| [Lichtspiel](https://jfilter.github.io/ostsatz/?schrift=lichtspiel#preview) | [Berlin – Ecke Schönhauser …, opening sequence, p. 5](https://www.goethe.de/resources/files/pdf130/vergleich-zwischen-berlin-ecke-schonhauser-und-die-halbstarken.pdf#page=5) | The tall title Berlin suggested a narrow alphabet. A fine slit of light separates each stroke from its shadow. |
+| [Kaufhalle](https://jfilter.github.io/ostsatz/?schrift=kaufhalle#preview) | [Pastry price board](https://www.ddr-museum.de/de/objects/1014667) | The price columns inspired slanted, handwritten-looking figures with equal advances. The museum describes the board as printed. |
+| [Lausitz](https://jfilter.github.io/ostsatz/?schrift=lausitz#preview) | [Bilingual town sign, East German road code, 1977](https://commons.wikimedia.org/wiki/File%3ABild_314_V_1_-_Ortstafel_%28Vorderseite%29%2C_zweisprachig%2C_StVO_DDR_1977.svg) | The reconstruction by Mediatus shows the two place names. An original Cyrillic alphabet shares the Latin proportions. |
+
+The example of the road sign is a later rendering of sign 314 V 1.
+The [Russian textbook for grade 8](https://www.ddr-museum.de/de/objects/1024393)
+from 1986 was a second reference for Lausitz. The Cyrillic letters are
+an extension of the design. The original town sign is in German and Sorbian.
+
+Fibel uses the OpenType feature `calt` for contextual joins. Without
+contextual alternates the lowercase uses a shared lower joining line.
+Buchkunst pairs upright and italic as one family. Wertzeichen uses small
+capitals for lowercase input. Messzahl uses tabular figures and proportional
+letters. Its alphabet expands on the numeric display.

@@ -1,12 +1,13 @@
 # Ostsatz
 
-Ostsatz is a collection of thirty-nine original open-source typefaces inspired
+Ostsatz is a collection of fifty original open-source typefaces inspired
 by East German printing, television, computers, industrial displays, signage,
-rail transport, record sleeves, fashion, sports, travel and packaging.
+rail transport, books, handwriting, film, music, fashion, sports, travel
+and packaging.
 
-[![The thirty-nine Ostsatz families, from Wegweiser to Kiste](Ostsatz.png)](Ostsatz.pdf)
+[![The fifty Ostsatz families, from Wegweiser to Lausitz](Ostsatz.png)](Ostsatz.pdf)
 
-[Try the fonts](https://jfilter.github.io/ostsatz/) · [Explore 18 new families](https://jfilter.github.io/ostsatz/?gruppe=neu) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
+[Try the fonts](https://jfilter.github.io/ostsatz/) · [Explore 11 new families](https://jfilter.github.io/ostsatz/?gruppe=neu) · [View the specimen (PDF)](Ostsatz.pdf) · [Download the project (ZIP)](https://github.com/jfilter/ostsatz/archive/refs/heads/main.zip)
 
 To try the fonts, unpack the ZIP and open [index.html](index.html) locally.
 Choose a style or search for a name, place or reference such as
@@ -15,7 +16,15 @@ in three related typefaces. Choose a suggestion to keep editing the same
 line. **Direktlink** opens a shareable preview of the selected family.
 The text you type stays in the browser.
 
-[Design notes and historical references](DESIGN.md) document all 39 families.
+Try the joins in [Fibel](https://jfilter.github.io/ostsatz/?schrift=fibel#preview)
+with *Wolken* and *Sonne*. In [Buchkunst](https://jfilter.github.io/ostsatz/?schrift=buchkunst#preview),
+switch **Schnitt** between **Aufrecht** and
+[**Kursiv**](https://jfilter.github.io/ostsatz/?schrift=buchkunst&schnitt=kursiv#preview).
+The direct link and TTF download follow the selected cut.
+[Lausitz](https://jfilter.github.io/ostsatz/?schrift=lausitz#preview) includes
+both Sorbian alphabets, Polish and Cyrillic. Try *Chóśebuz, Łódź, Київ*.
+
+[Design notes and historical references](DESIGN.md) document all 50 families.
 
 [Compare Typenrad and Raster 80](https://jfilter.github.io/ostsatz/?schrift=typenrad)
 with code, shell output or your own text. The offline preview loads the
@@ -77,10 +86,23 @@ be installed alongside the static weights.
 | [Ostsatz Reigen](https://jfilter.github.io/ostsatz/?schrift=reigen) | Regular 400 | [TTF](fonts/OstsatzReigen-Regular.ttf) | [WOFF2](fonts/OstsatzReigen-Regular.woff2) |
 | [Ostsatz Konfekt](https://jfilter.github.io/ostsatz/?schrift=konfekt) | Regular 400 | [TTF](fonts/OstsatzKonfekt-Regular.ttf) | [WOFF2](fonts/OstsatzKonfekt-Regular.woff2) |
 | [Ostsatz Kiste](https://jfilter.github.io/ostsatz/?schrift=kiste) | Regular 400 | [TTF](fonts/OstsatzKiste-Regular.ttf) | [WOFF2](fonts/OstsatzKiste-Regular.woff2) |
+| [Ostsatz Fibel](https://jfilter.github.io/ostsatz/?schrift=fibel) | Regular 400 | [TTF](fonts/OstsatzFibel-Regular.ttf) | [WOFF2](fonts/OstsatzFibel-Regular.woff2) |
+| [Ostsatz Buchkunst](https://jfilter.github.io/ostsatz/?schrift=buchkunst) | Regular 400 | [TTF](fonts/OstsatzBuchkunst-Regular.ttf) | [WOFF2](fonts/OstsatzBuchkunst-Regular.woff2) |
+| [Ostsatz Buchkunst](https://jfilter.github.io/ostsatz/?schrift=buchkunst&schnitt=kursiv) | Italic 400 | [TTF](fonts/OstsatzBuchkunst-Italic.ttf) | [WOFF2](fonts/OstsatzBuchkunst-Italic.woff2) |
+| [Ostsatz Export](https://jfilter.github.io/ostsatz/?schrift=export) | Regular 400 | [TTF](fonts/OstsatzExport-Regular.ttf) | [WOFF2](fonts/OstsatzExport-Regular.woff2) |
+| [Ostsatz Gegenstrom](https://jfilter.github.io/ostsatz/?schrift=gegenstrom) | Regular 400 | [TTF](fonts/OstsatzGegenstrom-Regular.ttf) | [WOFF2](fonts/OstsatzGegenstrom-Regular.woff2) |
+| [Ostsatz Messzahl](https://jfilter.github.io/ostsatz/?schrift=messzahl) | Regular 400 | [TTF](fonts/OstsatzMesszahl-Regular.ttf) | [WOFF2](fonts/OstsatzMesszahl-Regular.woff2) |
+| [Ostsatz Trickfilm](https://jfilter.github.io/ostsatz/?schrift=trickfilm) | Regular 400 | [TTF](fonts/OstsatzTrickfilm-Regular.ttf) | [WOFF2](fonts/OstsatzTrickfilm-Regular.woff2) |
+| [Ostsatz Leuchtreklame](https://jfilter.github.io/ostsatz/?schrift=leuchtreklame) | Regular 400 | [TTF](fonts/OstsatzLeuchtreklame-Regular.ttf) | [WOFF2](fonts/OstsatzLeuchtreklame-Regular.woff2) |
+| [Ostsatz Wertzeichen](https://jfilter.github.io/ostsatz/?schrift=wertzeichen) | Regular 400 | [TTF](fonts/OstsatzWertzeichen-Regular.ttf) | [WOFF2](fonts/OstsatzWertzeichen-Regular.woff2) |
+| [Ostsatz Lichtspiel](https://jfilter.github.io/ostsatz/?schrift=lichtspiel) | Regular 400 | [TTF](fonts/OstsatzLichtspiel-Regular.ttf) | [WOFF2](fonts/OstsatzLichtspiel-Regular.woff2) |
+| [Ostsatz Kaufhalle](https://jfilter.github.io/ostsatz/?schrift=kaufhalle) | Regular 400 | [TTF](fonts/OstsatzKaufhalle-Regular.ttf) | [WOFF2](fonts/OstsatzKaufhalle-Regular.woff2) |
+| [Ostsatz Lausitz](https://jfilter.github.io/ostsatz/?schrift=lausitz) | Regular 400 | [TTF](fonts/OstsatzLausitz-Regular.ttf) | [WOFF2](fonts/OstsatzLausitz-Regular.woff2) |
 
 Wegweiser, Bildfunk, Kraftwerk, Stahlbau, Mehrspur, Register, Lesesaal,
 Gravur, Foyer, Zielfilm, Zuglauf, Dessau, Masche, Schlaghose and Blitzlicht
-share a set of 287 characters with the 18 families from Welle to Kiste.
+share 287 characters with the families from Welle to Lausitz. Lausitz
+extends this set to 373 characters. Wertzeichen uses small capitals.
 Stahlbau and Mehrspur render lowercase
 letters as capitals. Typenrad and Raster 80
 share 159 characters, including printable ASCII, German umlauts, ß, ẞ,
@@ -109,7 +131,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 The default build compiles the UFOs into `fonts/`. The specimen script
 uses those binaries to render the PDF and the image above.
 
-**Regenerating sources overwrites all forty-two UFO masters and the designspace.**
+**Regenerating sources overwrites all fifty-four UFO masters and the designspace.**
 Save any manual edits first. To change the drawings programmatically,
 edit the relevant files and run `.venv/bin/python build.py --generate`
 in place of the default build.
@@ -130,8 +152,11 @@ in place of the default build.
 | [plattentanz.py](plattentanz.py) | Welle, Tanzabend, Solist, Luftsprung, Fanfare and Reigen |
 | [reiseziele.py](reiseziele.py) | Antrieb, Zwinger, Duett, Saison, Seebad and Flugplan |
 | [schaustuecke.py](schaustuecke.py) | Klause, Glanz, Elfmeter, Rennbahn, Konfekt and Kiste |
+| [buchseite.py](buchseite.py) | Fibel connections and both Buchkunst cuts |
+| [alltag.py](alltag.py) | Export, Gegenstrom, Messzahl, Trickfilm and Kaufhalle |
+| [fernweh.py](fernweh.py) | Leuchtreklame, Wertzeichen, Lichtspiel and Lausitz |
 | [build.py](build.py) | Font metadata, kerning for the text families and exports |
-| [specimen.py](specimen.py) | 39-page PDF and cover image |
+| [specimen.py](specimen.py) | 50-page PDF and cover image |
 | [test_fonts.py](test_fonts.py) | Character coverage, shaping, spacing, raster fidelity and variable font checks |
 
 ## License

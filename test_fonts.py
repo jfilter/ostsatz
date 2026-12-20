@@ -62,14 +62,35 @@ DISPLAY = {
     "Reigen": (515, 610, 5),
     "Konfekt": (530, 650, 5),
     "Kiste": (520, 604, 4),
+    "Fibel": (436, 520, 5),
+    "Buchkunst": (470, 520, 5),
+    "Export": (520, 588, 4),
+    "Gegenstrom": (515, 560, 4),
+    "Messzahl": (510, 546, 4),
+    "Trickfilm": (535, 640, 5),
+    "Leuchtreklame": (495, 636, 6),
+    "Wertzeichen": (505, 650, 5),
+    "Lichtspiel": (550, 412, 2),
+    "Kaufhalle": (515, 610, 5),
+    "Lausitz": (525, 538, 4),
 }
 WIDTHS = {"Eng": 3, "Regular": 5, "Breit": 7}
 
 
-def shaped(font, text, kerning=True):
+def shaping_font(font):
     binary = BytesIO()
-    font.save(binary)
-    face = hb.Font(hb.Face(binary.getvalue()))
+    # HarfBuzz expects uncompressed sfnt tables, including for web font tests.
+    flavor = font.flavor
+    try:
+        font.flavor = None
+        font.save(binary)
+    finally:
+        font.flavor = flavor
+    return hb.Font(hb.Face(binary.getvalue()))
+
+
+def shaped(font, text, kerning=True):
+    face = font if isinstance(font, hb.Font) else shaping_font(font)
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
@@ -292,15 +313,34 @@ class PrintFamilies(unittest.TestCase):
                 )
             if family in DISPLAY:
                 pairs += ("Rh", "Ko", "JU", "tt", "ÜG", "wo", "50", "ßl", "Fr", "Sc", "CC", "Fa")
+            face = shaping_font(font)
+            if family == "Fibel":
+                lower = "abcdefghijklmnopqrstuvwxyzäöüß"
+                pairs += tuple(a + b for a in lower for b in lower)
             for pair in pairs:
                 with self.subTest(family=family, pair=pair):
                     left, right = pathops.Path(), pathops.Path()
-                    for c, path in zip(pair, (left, right)):
-                        glyphs[font.getBestCmap()[ord(c)]].draw(path.getPen())
+                    run = shaped(face, pair)
+                    self.assertEqual(len(run), 2)
+                    for (gid, _), path in zip(run, (left, right)):
+                        glyphs[font.getGlyphName(gid)].draw(path.getPen())
                     # Leave at least 25 units between the crossbar and the tilde.
                     margin = 25 if pair in ("Tã", "Tõ") else 0
-                    shifted = right.transform(translateX=shaped(font, pair)[0][1] - margin)
-                    self.assertEqual(pathops.op(left, shifted, pathops.PathOp.INTERSECTION).area, 0)
+                    shifted = right.transform(translateX=run[0][1] - margin)
+                    overlap = pathops.op(left, shifted, pathops.PathOp.INTERSECTION)
+                    if family == "Fibel" and (
+                        pair in ("Rh", "Ko") or all(c.islower() for c in pair)
+                    ):
+                        # A single round join at one of the two handwriting levels.
+                        height = (
+                            310 if pair[0] in "bovwö" and pair[1] in "efhijklmnrtuxyzü" else 145
+                        )
+                        x1, y1, x2, y2 = overlap.bounds
+                        self.assertAlmostEqual((y1 + y2) / 2, height, delta=2)
+                        self.assertTrue(40 < x2 - x1 < 50 and 40 < y2 - y1 < 50)
+                        self.assertTrue(1400 < overlap.area < 1600)
+                    else:
+                        self.assertEqual(overlap.area, 0)
 
 
 class TechnicalFamilies(unittest.TestCase):
@@ -319,13 +359,15 @@ class TechnicalFamilies(unittest.TestCase):
         for family in (*TECHNICAL, *DISPLAY):
             mono = family in self.instruments
             reference = self.font("Typenrad" if mono else "Wegweiser").getBestCmap()
-            for style in WIDTHS if family == "Gravur" else ("Regular",):
+            styles = {"Gravur": WIDTHS, "Buchkunst": ("Regular", "Italic")}
+            for style in styles.get(family, ("Regular",)):
                 with self.subTest(family=family, style=style):
                     font = self.font(family, style)
                     web = self.font(family, style, "woff2")
                     cm = font.getBestCmap()
                     self.assertTrue(reference.keys() <= cm.keys())
-                    self.assertEqual(len(cm), self.instruments[family][0] if mono else 287)
+                    count = self.instruments[family][0] if mono else 287
+                    self.assertEqual(len(cm), 373 if family == "Lausitz" else count)
                     self.assertEqual(cm, web.getBestCmap())
                     self.assertEqual(font["hmtx"].metrics, web["hmtx"].metrics)
                     for f in (font, web):
@@ -376,7 +418,68 @@ class TechnicalFamilies(unittest.TestCase):
                 mask = ImageFont.truetype(OUT / f"Ostsatz{family}-Regular.ttf", 80)
                 self.assertEqual(len({bytes(mask.getmask(c)) for c in "0123456789"}), 10)
                 samples.add(bytes(mask.getmask(word)))
-        self.assertEqual(len(samples), 24)
+        self.assertEqual(len(samples), 35)
+
+    def test_buchkunst_text_pair(self):
+        for ext in ("ttf", "woff2"):
+            roman = self.font("Buchkunst", ext=ext)
+            italic = self.font("Buchkunst", "Italic", ext)
+            self.assertEqual(italic["name"].getBestFamilyName(), "Ostsatz Buchkunst")
+            self.assertEqual(italic["name"].getBestSubFamilyName(), "Italic")
+            self.assertEqual(italic["OS/2"].fsSelection & 65, 1)
+            self.assertEqual(roman["OS/2"].fsSelection & 65, 64)
+            self.assertEqual(italic["head"].macStyle & 2, 2)
+            self.assertEqual(italic["post"].italicAngle, -11)
+            for char in "ag":
+                self.assertNotEqual(
+                    italic["glyf"][char].coordinates, roman["glyf"][char].coordinates
+                )
+            self.assertLess(italic["glyf"]["f"].yMin, 0)
+            self.assertEqual({adv for _, adv in shaped(italic, "0123456789")}, {520})
+
+    def test_school_connections(self):
+        for ext in ("ttf", "woff2"):
+            face = self.font("Fibel", ext=ext)
+            base = [shaped(face, c)[0] for c in "ol"]
+            high = shaped(face, "ol")
+            self.assertEqual([width for _, width in high], [width for _, width in base])
+            self.assertTrue(all(h[0] != b[0] for h, b in zip(high, base)))
+            self.assertEqual(shaped(face, "al"), [shaped(face, c)[0] for c in "al"])
+            self.assertEqual(shaped(face, "öl"), shaped(face, "o\u0308l"))
+
+    def test_lausitz_languages(self):
+        text = "Budyšin Chóśebuz Łódź Żary Praha Москва Київ Мінск София"
+        letters = "ĆČĚŁŃÓŘŠŚŹŽŔĹĄĘŻŚĆЁІЇЄҐЎ" + "".join(chr(i) for i in range(0x410, 0x430))
+        for ext in ("ttf", "woff2"):
+            face = self.font("Lausitz", ext=ext)
+            self.assertTrue(all(gid and adv > 0 for gid, adv in shaped(face, text)))
+            self.assertFalse(set(map(ord, letters + letters.lower())) - face.getBestCmap().keys())
+            self.assertEqual(shaped(face, "Chóśebuz"), shaped(face, "Cho\u0301s\u0301ebuz"))
+            self.assertEqual(shaped(face, "Ёї"), shaped(face, "Е\u0308і\u0308"))
+        self.assertEqual(shaped(self.font("Export"), "Д")[0][0], 0)
+
+    def test_instrument_digits_and_stencil(self):
+        for ext in ("ttf", "woff2"):
+            face = self.font("Messzahl", ext=ext)
+            segments = [face["glyf"][face.getBestCmap()[ord(c)]].numberOfContours for c in digits]
+            self.assertEqual(segments, [6, 2, 5, 5, 4, 5, 6, 3, 7, 6])
+            self.assertGreater(
+                self.font("Wertzeichen", ext=ext)["glyf"]["zero"].numberOfContours, 20
+            )
+            # Every closed contour of the cut stencil must be solid ink.
+            for name in ("Export", "Buchkunst"):
+                face = self.font(name, ext=ext)
+                glyphs = face.getGlyphSet()
+                holes = set()
+                for code, key in face.getBestCmap().items():
+                    path = pathops.Path()
+                    glyphs[key].draw(path.getPen())
+                    if any(not c.clockwise for c in path.contours):
+                        holes.add(chr(code))
+                if name == "Export":
+                    self.assertEqual(holes, set())
+                else:
+                    self.assertTrue(set("AOB8") <= holes)
 
     def test_lettering_details(self):
         for name, angle in (("Luftsprung", -14), ("Flugplan", -14), ("Reigen", -23)):
@@ -564,7 +667,7 @@ class Catalogue(unittest.TestCase):
         }
         self.assertCountEqual([option["value"] for option in options], names)
         self.assertEqual({o["data-style"] for o in options}, groups - {"all", "new"})
-        self.assertEqual(sum("data-new" in o for o in options), 18)
+        self.assertEqual(sum("data-new" in o for o in options), 11)
         slugs = {name.lower().replace(" ", "") for name in names}
         for option in options:
             key = option["id"]
@@ -600,12 +703,12 @@ class Specimen(unittest.TestCase):
                 specimen.main()
             self.assertTrue((Path(tmp) / "Ostsatz.pdf").read_bytes().startswith(b"%PDF-"))
             with Image.open(Path(tmp) / "Ostsatz.png") as cover:
-                self.assertEqual(cover.size, (2160, 4680))
-        self.assertEqual(set(pages), set(range(1, 40)))
+                self.assertEqual(cover.size, (2160, 6120))
+        self.assertEqual(set(pages), set(range(1, 51)))
         for number, family in enumerate((*PRINT_FAMILIES, *TECHNICAL, *DISPLAY), 5):
             lines = pages[number]
             self.assertIn(("Bold", f"Ostsatz {family}"), lines)
-            self.assertIn(("Medium", f"{number:02} / 39"), lines)
+            self.assertIn(("Medium", f"{number:02} / 50"), lines)
             self.assertEqual(
                 {style for style, _ in lines} & {*PRINT_FAMILIES, *TECHNICAL, *DISPLAY}, {family}
             )
@@ -636,8 +739,21 @@ class Specimen(unittest.TestCase):
             (37, "Reigen", "Zuckerguss"),
             (38, "Konfekt", "Bonbons"),
             (39, "Kiste", "BRAUSE"),
+            (40, "Fibel", "Sonne und Wind"),
+            (41, "Buchkunst", "Erstes Kapitel"),
+            (42, "Export", "ROBOTRON"),
+            (43, "Gegenstrom", "Krach im Hof"),
+            (44, "Messzahl", "+012.805"),
+            (45, "Trickfilm", "Kunterbunt"),
+            (46, "Leuchtreklame", "Nachtpost"),
+            (47, "Wertzeichen", "Fünfzig"),
+            (48, "Lichtspiel", "BERLIN"),
+            (49, "Kaufhalle", "Pflaumenkuchen"),
+            (50, "Lausitz", "Budyšin"),
         ):
             self.assertIn((family, phrase), pages[number])
+        self.assertIn(("BuchkunstItalic", "Im Lesegarten"), pages[41])
+        self.assertIn(("Lausitz", "Читаем вместе"), pages[50])
         with self.assertRaisesRegex(ValueError, "missing glyphs"):
             specimen.shape("A\u0378", "Register", 12)
         with self.assertRaisesRegex(ValueError, "Outside the text area"):

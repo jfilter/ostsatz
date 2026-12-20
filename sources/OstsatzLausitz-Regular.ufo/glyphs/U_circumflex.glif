@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ucircumflex" format="2">
+  <advance width="651"/>
+  <unicode hex="00DB"/>
+  <outline>
+    <contour>
+      <point x="63" y="710" type="line"/>
+      <point x="63" y="245" type="line" smooth="yes"/>
+      <point x="63" y="-10"/>
+      <point x="326" y="-10" type="qcurve" smooth="yes"/>
+      <point x="588" y="-10"/>
+      <point x="588" y="245" type="qcurve" smooth="yes"/>
+      <point x="588" y="710" type="line"/>
+      <point x="483" y="710" type="line"/>
+      <point x="483" y="251" type="line" smooth="yes"/>
+      <point x="483" y="82"/>
+      <point x="326" y="82" type="qcurve" smooth="yes"/>
+      <point x="168" y="82"/>
+      <point x="168" y="251" type="qcurve" smooth="yes"/>
+      <point x="168" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="163" y="783" type="line"/>
+      <point x="262" y="783" type="line"/>
+      <point x="326" y="849" type="line"/>
+      <point x="390" y="783" type="line"/>
+      <point x="489" y="783" type="line"/>
+      <point x="372" y="921" type="line"/>
+      <point x="280" y="921" type="line"/>
+    </contour>
+  </outline>
+</glyph>

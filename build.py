@@ -11,6 +11,9 @@ from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from ufo2ft import compileTTF, compileVariableTTF
 from ufoLib2 import Font
 
+import alltag
+import buchseite
+import fernweh
 import plattentanz
 import reiseziele
 import schaustuecke
@@ -83,6 +86,17 @@ DISPLAY_FAMILIES = {
     "Reigen": (plattentanz.reigen, 515, 5),
     "Konfekt": (schaustuecke.konfekt, 530, 5),
     "Kiste": (schaustuecke.kiste, 520, 4),
+    "Fibel": (buchseite.fibel, 436, 5),
+    "Buchkunst": (buchseite.buchkunst, 470, 5),
+    "Export": (alltag.export, 520, 4),
+    "Gegenstrom": (alltag.gegenstrom, 515, 4),
+    "Messzahl": (alltag.messzahl, 510, 4),
+    "Trickfilm": (alltag.trickfilm, 535, 5),
+    "Leuchtreklame": (fernweh.leuchtreklame, 495, 6),
+    "Wertzeichen": (fernweh.wertzeichen, 505, 5),
+    "Lichtspiel": (fernweh.lichtspiel, 550, 2),
+    "Kaufhalle": (alltag.kaufhalle, 515, 5),
+    "Lausitz": (fernweh.lausitz, 525, 4),
 }
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()
@@ -292,13 +306,20 @@ def generate_technical():
             font.save(SOURCES / f"Ostsatz{family}-{style}.ufo", overwrite=True)
 
 
+def display_styles(family):
+    if family == "Buchkunst":
+        return ("Regular", "Italic")
+    return ("Regular",)
+
+
 def generate_display():
     for family, (build, x_height, width) in DISPLAY_FAMILIES.items():
-        font = build()
-        set_info(font, f"Ostsatz {family}", "Regular", 400)
-        font.info.xHeight = x_height
-        font.info.openTypeOS2WidthClass = width
-        font.save(SOURCES / f"Ostsatz{family}-Regular.ufo", overwrite=True)
+        for style in display_styles(family):
+            font = buchseite.buchkunst_italic() if style == "Italic" else build()
+            set_info(font, f"Ostsatz {family}", style, 400)
+            font.info.xHeight = x_height
+            font.info.openTypeOS2WidthClass = width
+            font.save(SOURCES / f"Ostsatz{family}-{style}.ufo", overwrite=True)
 
 
 def save(font, stem, style):
@@ -356,7 +377,7 @@ def compile_fonts():
 def compile_static():
     faces = [(stem, "Regular") for stem in (SCREEN_STEM, TYPENRAD_STEM, PIXEL_STEM)]
     for family in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *DISPLAY_FAMILIES):
-        for style in SIGNAGE.get(family, ("Regular",)):
+        for style in SIGNAGE.get(family, display_styles(family)):
             faces.append((f"Ostsatz{family}", style))
     for stem, style in faces:
         font = Font.open(SOURCES / f"{stem}-{style}.ufo")

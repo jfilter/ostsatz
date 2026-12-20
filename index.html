@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ostsatz – 39 freie Schriftfamilien ausprobieren</title>
+  <title>Ostsatz – 50 freie Schriftfamilien ausprobieren</title>
   <style>
     @font-face {
       font-family: "Ostsatz Wegweiser";
@@ -216,6 +216,67 @@
       src: url("fonts/OstsatzKiste-Regular.woff2") format("woff2");
       font-display: swap;
     }
+    @font-face {
+      font-family: "Ostsatz Buchkunst";
+      src: url("fonts/OstsatzBuchkunst-Italic.woff2") format("woff2");
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Fibel";
+      src: url("fonts/OstsatzFibel-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Buchkunst";
+      src: url("fonts/OstsatzBuchkunst-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Export";
+      src: url("fonts/OstsatzExport-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Gegenstrom";
+      src: url("fonts/OstsatzGegenstrom-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Messzahl";
+      src: url("fonts/OstsatzMesszahl-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Trickfilm";
+      src: url("fonts/OstsatzTrickfilm-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Leuchtreklame";
+      src: url("fonts/OstsatzLeuchtreklame-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Wertzeichen";
+      src: url("fonts/OstsatzWertzeichen-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Lichtspiel";
+      src: url("fonts/OstsatzLichtspiel-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Kaufhalle";
+      src: url("fonts/OstsatzKaufhalle-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Ostsatz Lausitz";
+      src: url("fonts/OstsatzLausitz-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
       --paper: #f7f6f0;
@@ -306,6 +367,17 @@
     .reigen { --accent: var(--pine); --face: "Ostsatz Reigen", sans-serif }
     .konfekt { --accent: var(--ochre); --face: "Ostsatz Konfekt", sans-serif }
     .kiste { --accent: var(--ochre); --face: "Ostsatz Kiste", sans-serif }
+    .fibel { --accent: var(--cobalt); --face: "Ostsatz Fibel", sans-serif }
+    .buchkunst { --accent: var(--rust); --face: "Ostsatz Buchkunst", serif }
+    .export { --accent: var(--ochre); --face: "Ostsatz Export", sans-serif }
+    .gegenstrom { --accent: var(--terra); --face: "Ostsatz Gegenstrom", sans-serif }
+    .messzahl { --accent: var(--pine); --face: "Ostsatz Messzahl", sans-serif }
+    .trickfilm { --accent: var(--violet); --face: "Ostsatz Trickfilm", sans-serif }
+    .leuchtreklame { --accent: var(--plum); --face: "Ostsatz Leuchtreklame", sans-serif }
+    .wertzeichen { --accent: var(--berry); --face: "Ostsatz Wertzeichen", serif }
+    .lichtspiel { --accent: var(--steel); --face: "Ostsatz Lichtspiel", sans-serif }
+    .kaufhalle { --accent: var(--cobalt); --face: "Ostsatz Kaufhalle", sans-serif }
+    .lausitz { --accent: var(--pine); --face: "Ostsatz Lausitz", sans-serif }
     h1, h2, p { margin: 0 }
     :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
     a { color: inherit; text-underline-offset: .23em }
@@ -790,6 +862,34 @@
       #search { font-size: 1rem }
     }
 
+    .families .leuchtreklame { font-size: calc(var(--name-size) * .63) }
+    .families .wertzeichen, .families .gegenstrom { font-size: calc(var(--name-size) * .8) }
+    .families .buchkunst, .families .trickfilm, .families .kaufhalle { font-size: calc(var(--name-size) * .87) }
+    .buchkunst:has(#book-style [value="Italic"]:checked) :is(#sample,.sentence,.reading,.pair,.alphabet) {
+      font-style: italic;
+    }
+    #book-style { font: inherit; margin: 0 0 .4rem .4rem }
+    .fibel .reading { font-size: clamp(1.55rem, 2.2vw, 2.15rem) }
+    .buchkunst .reading { font-size: clamp(1.35rem, 1.8vw, 1.85rem) }
+    .exercise {
+      background-image: repeating-linear-gradient(transparent 0 calc(.66em - 1px), #bdd3df calc(.66em - 1px) .66em);
+      background-position: 0 .36em;
+      border-left: 2px solid #d34b60;
+    }
+    .book { border-block: 1px solid currentColor }
+    .book div { font-style: italic }
+    .stencil { border-block: 1.4cqi solid #6c492c }
+    .poster-type > div { transform: rotate(-4deg); margin: .25em auto }
+    .led { border: 1.8cqi solid #4d5b5b; border-radius: 1cqi }
+    .story { border-radius: 32% 1cqi }
+    .neon div { text-shadow: 0 0 .12em #fb3391, 0 0 .36em #d843d4 }
+    .bill { outline: 1cqi double var(--letter); outline-offset: -2cqi }
+    .cinema { border-block: 2cqi dotted var(--letter) }
+    .shop { border-inline: .7cqi solid }
+    .sign { border: 1cqi solid var(--letter); border-radius: 3cqi }
+    .scripts { font-size: 1.2em; line-height: 1.4 }
+    #script-hint { margin-top: .5rem }
+
   </style>
 </head>
 <body>
@@ -800,7 +900,7 @@
       </svg>
       Ostsatz
     </h1>
-    <p>39 freie Entwürfe, inspiriert von der Typografie der DDR</p>
+    <p>50 freie Entwürfe, inspiriert von der Typografie der DDR</p>
     <a href="Ostsatz.pdf">Schriftprobe (PDF)</a>
   </header>
   <main>
@@ -813,8 +913,8 @@
         <button type="button" data-group="Mono &amp; Pixel">Mono &amp; Pixel</button>
         <button type="button" data-group="Linien">Linien</button>
         <button type="button" data-group="Kursiv">Kursiv</button>
-        <button type="button" data-group="new">Neu · 18</button>
-        <button type="button" data-group="all">Alle · 39</button>
+        <button type="button" data-group="new">Neu · 11</button>
+        <button type="button" data-group="all">Alle · 50</button>
       </div>
       <div class="query">
         <input type="search" id="search" aria-label="Name oder Vorlage suchen" placeholder="Name oder Vorlage suchen" autocomplete="off">
@@ -875,14 +975,14 @@
       <label class="register">
         <span class="family-label ui">
           08 / Liste
-          <input type="radio" name="family" data-style="Schmal" data-similar="zielfilm zuglauf wegweiser" id="register" value="Register" aria-describedby="register-note">
+          <input type="radio" name="family" data-style="Schmal" data-similar="zielfilm zuglauf lausitz" id="register" value="Register" aria-describedby="register-note">
         </span>
         Register
       </label>
       <label class="lesesaal">
         <span class="family-label ui">
           09 / Text
-          <input type="radio" name="family" data-style="Grotesk" data-similar="wegweiser duett register" id="lesesaal" value="Lesesaal" aria-describedby="lesesaal-note">
+          <input type="radio" name="family" data-style="Grotesk" data-similar="wegweiser duett buchkunst" id="lesesaal" value="Lesesaal" aria-describedby="lesesaal-note">
         </span>
         Lesesaal
       </label>
@@ -896,14 +996,14 @@
       <label class="vorschub">
         <span class="family-label ui">
           11 / CNC
-          <input type="radio" name="family" data-style="Mono &amp; Pixel" data-similar="messwarte gravur stellwerk" id="vorschub" value="Vorschub" aria-describedby="vorschub-note">
+          <input type="radio" name="family" data-style="Mono &amp; Pixel" data-similar="messwarte gravur messzahl" id="vorschub" value="Vorschub" aria-describedby="vorschub-note">
         </span>
         Vorschub
       </label>
       <label class="leuchtpunkt">
         <span class="family-label ui">
           12 / LED
-          <input type="radio" name="family" data-style="Mono &amp; Pixel" data-similar="raster80 elfmeter bildfunk" id="leuchtpunkt" value="Leuchtpunkt" data-unit="10" aria-describedby="leuchtpunkt-note">
+          <input type="radio" name="family" data-style="Mono &amp; Pixel" data-similar="raster80 elfmeter messzahl" id="leuchtpunkt" value="Leuchtpunkt" data-unit="10" aria-describedby="leuchtpunkt-note">
         </span>
         Leuchtpunkt
       </label>
@@ -945,7 +1045,7 @@
       <label class="dessau">
         <span class="family-label ui">
           18 / Lok
-          <input type="radio" name="family" data-style="Grotesk" data-similar="stahlbau kiste gravur" id="dessau" value="Dessau" aria-describedby="dessau-note">
+          <input type="radio" name="family" data-style="Grotesk" data-similar="stahlbau kiste export" id="dessau" value="Dessau" aria-describedby="dessau-note">
         </span>
         Dessau
       </label>
@@ -973,128 +1073,205 @@
       <label class="welle">
         <span class="family-label ui">
           22 / Musik
-          <input type="radio" name="family" data-style="Plakat" data-similar="schlaghose reigen tanzabend" data-tags="Schallplatte Musik" id="welle" value="Welle" data-new aria-describedby="welle-note">
+          <input type="radio" name="family" data-style="Plakat" data-similar="schlaghose reigen tanzabend" data-tags="Schallplatte Musik" id="welle" value="Welle" aria-describedby="welle-note">
         </span>
         Welle
       </label>
       <label class="antrieb">
         <span class="family-label ui">
           23 / Band
-          <input type="radio" name="family" data-style="Grotesk" data-similar="foyer konfekt zwinger" data-tags="Plattenhülle Bandname" id="antrieb" value="Antrieb" data-new aria-describedby="antrieb-note">
+          <input type="radio" name="family" data-style="Grotesk" data-similar="foyer konfekt zwinger" data-tags="Plattenhülle Bandname" id="antrieb" value="Antrieb" aria-describedby="antrieb-note">
         </span>
         Antrieb
       </label>
       <label class="solist">
         <span class="family-label ui">
           24 / Jazz
-          <input type="radio" name="family" data-style="Serifen" data-similar="fanfare masche typenrad" data-tags="Jazz AMIGA" id="solist" value="Solist" data-new aria-describedby="solist-note">
+          <input type="radio" name="family" data-style="Serifen" data-similar="fanfare masche typenrad" data-tags="Jazz AMIGA" id="solist" value="Solist" aria-describedby="solist-note">
         </span>
         Solist
       </label>
       <label class="tanzabend">
         <span class="family-label ui">
           25 / Disco
-          <input type="radio" name="family" data-style="Linien" data-similar="konfekt schlaghose welle" id="tanzabend" value="Tanzabend" data-new aria-describedby="tanzabend-note">
+          <input type="radio" name="family" data-style="Linien" data-similar="konfekt schlaghose welle" id="tanzabend" value="Tanzabend" aria-describedby="tanzabend-note">
         </span>
         Tanzabend
       </label>
       <label class="klause">
         <span class="family-label ui">
           26 / Hotel
-          <input type="radio" name="family" data-style="Plakat" data-similar="glanz stahlbau kiste" data-tags="Fraktur gebrochene Schrift Hotel" id="klause" value="Klause" data-new aria-describedby="klause-note">
+          <input type="radio" name="family" data-style="Plakat" data-similar="glanz stahlbau kiste" data-tags="Fraktur gebrochene Schrift Hotel" id="klause" value="Klause" aria-describedby="klause-note">
         </span>
         Klause
       </label>
       <label class="zwinger">
         <span class="family-label ui">
           27 / Café
-          <input type="radio" name="family" data-style="Linien" data-similar="gravur antrieb stellwerk" data-tags="am Zwinger Dresden Café" id="zwinger" value="Zwinger" data-new aria-describedby="zwinger-note">
+          <input type="radio" name="family" data-style="Linien" data-similar="gravur antrieb stellwerk" data-tags="am Zwinger Dresden Café" id="zwinger" value="Zwinger" aria-describedby="zwinger-note">
         </span>
         Zwinger
       </label>
       <label class="glanz">
         <span class="family-label ui">
           28 / Kosmetik
-          <input type="radio" name="family" data-style="Linien" data-similar="klause kiste rennbahn" data-tags="Kosmetik Buch Art déco" id="glanz" value="Glanz" data-new aria-describedby="glanz-note">
+          <input type="radio" name="family" data-style="Linien" data-similar="klause kiste wertzeichen" data-tags="Kosmetik Buch Art déco" id="glanz" value="Glanz" aria-describedby="glanz-note">
         </span>
         Glanz
       </label>
       <label class="duett">
         <span class="family-label ui">
           29 / Duft
-          <input type="radio" name="family" data-style="Schmal" data-similar="saison masche lesesaal" data-tags="Kosmetik Parfum" id="duett" value="Duett" data-new aria-describedby="duett-note">
+          <input type="radio" name="family" data-style="Schmal" data-similar="saison masche lesesaal" data-tags="Kosmetik Parfum" id="duett" value="Duett" aria-describedby="duett-note">
         </span>
         Duett
       </label>
       <label class="fanfare">
         <span class="family-label ui">
           30 / Pflege
-          <input type="radio" name="family" data-style="Serifen" data-similar="solist schlaghose masche" id="fanfare" value="Fanfare" data-new aria-describedby="fanfare-note">
+          <input type="radio" name="family" data-style="Serifen" data-similar="solist schlaghose trickfilm" id="fanfare" value="Fanfare" aria-describedby="fanfare-note">
         </span>
         Fanfare
       </label>
       <label class="luftsprung">
         <span class="family-label ui">
           31 / Radsport
-          <input type="radio" name="family" data-style="Kursiv" data-similar="reigen blitzlicht welle" data-tags="Pinsel Handschrift Radsport" data-overhang="0.13" id="luftsprung" value="Luftsprung" data-new aria-describedby="luftsprung-note">
+          <input type="radio" name="family" data-style="Kursiv" data-similar="reigen blitzlicht fibel" data-tags="Pinsel Handschrift Radsport" data-overhang="0.13" id="luftsprung" value="Luftsprung" aria-describedby="luftsprung-note">
         </span>
         Luftsprung
       </label>
       <label class="elfmeter">
         <span class="family-label ui">
           32 / Fußball
-          <input type="radio" name="family" data-style="Plakat" data-similar="kiste kraftwerk leuchtpunkt" data-tags="Fussball Zeitung Sport" id="elfmeter" value="Elfmeter" data-new aria-describedby="elfmeter-note">
+          <input type="radio" name="family" data-style="Plakat" data-similar="kiste kraftwerk gegenstrom" data-tags="Fussball Zeitung Sport" id="elfmeter" value="Elfmeter" aria-describedby="elfmeter-note">
         </span>
         Elfmeter
       </label>
       <label class="rennbahn">
         <span class="family-label ui">
           33 / Rennen
-          <input type="radio" name="family" data-style="Linien" data-similar="mehrspur konfekt stahlbau" data-tags="Motorsport Rennen" id="rennbahn" value="Rennbahn" data-new aria-describedby="rennbahn-note">
+          <input type="radio" name="family" data-style="Linien" data-similar="mehrspur konfekt stahlbau" data-tags="Motorsport Rennen" id="rennbahn" value="Rennbahn" aria-describedby="rennbahn-note">
         </span>
         Rennbahn
       </label>
       <label class="saison">
         <span class="family-label ui">
           34 / Katalog
-          <input type="radio" name="family" data-style="Serifen" data-similar="masche duett register" id="saison" value="Saison" data-new aria-describedby="saison-note">
+          <input type="radio" name="family" data-style="Serifen" data-similar="masche duett lichtspiel" id="saison" value="Saison" aria-describedby="saison-note">
         </span>
         Saison
       </label>
       <label class="seebad">
         <span class="family-label ui">
           35 / Küste
-          <input type="radio" name="family" data-style="Schmal" data-similar="zielfilm zuglauf gravur" data-tags="Ostsee Wanderkarte Ruegen" id="seebad" value="Seebad" data-new aria-describedby="seebad-note">
+          <input type="radio" name="family" data-style="Schmal" data-similar="zielfilm zuglauf gravur" data-tags="Ostsee Wanderkarte Ruegen" id="seebad" value="Seebad" aria-describedby="seebad-note">
         </span>
         Seebad
       </label>
       <label class="flugplan">
         <span class="family-label ui">
           36 / Flug
-          <input type="radio" name="family" data-style="Kursiv" data-similar="blitzlicht kraftwerk stahlbau" data-tags="Reisen Luftfahrt Flugzeug" data-overhang="0.13" id="flugplan" value="Flugplan" data-new aria-describedby="flugplan-note">
+          <input type="radio" name="family" data-style="Kursiv" data-similar="blitzlicht kraftwerk stahlbau" data-tags="Reisen Luftfahrt Flugzeug" data-overhang="0.13" id="flugplan" value="Flugplan" aria-describedby="flugplan-note">
         </span>
         Flugplan
       </label>
       <label class="reigen">
         <span class="family-label ui">
           37 / Süßtafel
-          <input type="radio" name="family" data-style="Kursiv" data-similar="luftsprung schlaghose welle" data-tags="Schokolade Erdnüsse" data-overhang="0.25" id="reigen" value="Reigen" data-new aria-describedby="reigen-note">
+          <input type="radio" name="family" data-style="Kursiv" data-similar="luftsprung schlaghose kaufhalle" data-tags="Schokolade Erdnüsse" data-overhang="0.25" id="reigen" value="Reigen" aria-describedby="reigen-note">
         </span>
         Reigen
       </label>
       <label class="konfekt">
         <span class="family-label ui">
           38 / Kakao
-          <input type="radio" name="family" data-style="Linien" data-similar="tanzabend mehrspur antrieb" id="konfekt" value="Konfekt" data-new aria-describedby="konfekt-note">
+          <input type="radio" name="family" data-style="Linien" data-similar="tanzabend mehrspur leuchtreklame" id="konfekt" value="Konfekt" aria-describedby="konfekt-note">
         </span>
         Konfekt
       </label>
       <label class="kiste">
         <span class="family-label ui">
           39 / Cola
-          <input type="radio" name="family" data-style="Plakat" data-similar="elfmeter stahlbau glanz" id="kiste" value="Kiste" data-new aria-describedby="kiste-note">
+          <input type="radio" name="family" data-style="Plakat" data-similar="elfmeter stahlbau glanz" id="kiste" value="Kiste" aria-describedby="kiste-note">
         </span>
         Kiste
+      </label>
+      <label class="fibel">
+        <span class="family-label ui">
+          40 / Schule
+          <input type="radio" name="family" data-style="Kursiv" data-similar="luftsprung kaufhalle reigen" data-tags="Schulausgangsschrift Schreibschrift Handschrift Tost Kaestner" data-overhang="0.2" id="fibel" value="Fibel" data-new aria-describedby="fibel-note">
+        </span>
+        Fibel
+      </label>
+      <label class="buchkunst">
+        <span class="family-label ui">
+          41 / Roman
+          <input type="radio" name="family" data-style="Serifen" data-similar="lesesaal duett solist" data-tags="Antiqua Buch Lesen Text Lesetext Buchdruck Italic" data-overhang="0.2" id="buchkunst" value="Buchkunst" data-new aria-describedby="buchkunst-note">
+        </span>
+        Buchkunst
+      </label>
+      <label class="export">
+        <span class="family-label ui">
+          42 / Versand
+          <input type="radio" name="family" data-style="Plakat" data-similar="stahlbau dessau kiste" data-tags="Stencil Industrie Kiste Warenversand" id="export" value="Export" data-new aria-describedby="export-note">
+        </span>
+        Export
+      </label>
+      <label class="gegenstrom">
+        <span class="family-label ui">
+          43 / Punk
+          <input type="radio" name="family" data-style="Plakat" data-similar="elfmeter trickfilm klause" data-tags="Konzert Frühlingsfest Punk Underground Rock" id="gegenstrom" value="Gegenstrom" data-new aria-describedby="gegenstrom-note">
+        </span>
+        Gegenstrom
+      </label>
+      <label class="messzahl">
+        <span class="family-label ui">
+          44 / Segmente
+          <input type="radio" name="family" data-style="Mono &amp; Pixel" data-similar="vorschub leuchtpunkt raster80" data-tags="7 Segment Siebensegment Zähler Digitaluhr Display Zeiss" id="messzahl" value="Messzahl" data-new aria-describedby="messzahl-note">
+        </span>
+        Messzahl
+      </label>
+      <label class="trickfilm">
+        <span class="family-label ui">
+          45 / Kinder
+          <input type="radio" name="family" data-style="Plakat" data-similar="welle fanfare schlaghose" data-tags="Kinder Schallnau Zeichentrick Animation Stelzenbein" id="trickfilm" value="Trickfilm" data-new aria-describedby="trickfilm-note">
+        </span>
+        Trickfilm
+      </label>
+      <label class="leuchtreklame">
+        <span class="family-label ui">
+          46 / Neon
+          <input type="radio" name="family" data-style="Linien" data-similar="konfekt zwinger gravur" data-tags="Leuchtwerbung Neon Röhre" id="leuchtreklame" value="Leuchtreklame" data-new aria-describedby="leuchtreklame-note">
+        </span>
+        Leuchtreklame
+      </label>
+      <label class="wertzeichen">
+        <span class="family-label ui">
+          47 / Banknote
+          <input type="radio" name="family" data-style="Serifen" data-similar="glanz solist saison" data-tags="Geldschein Geld Banknote DDR Mark Gravur" id="wertzeichen" value="Wertzeichen" data-new aria-describedby="wertzeichen-note">
+        </span>
+        Wertzeichen
+      </label>
+      <label class="lichtspiel">
+        <span class="family-label ui">
+          48 / Kino
+          <input type="radio" name="family" data-style="Schmal" data-similar="saison duett zielfilm" data-tags="Film Kino DEFA Licht Schatten" id="lichtspiel" value="Lichtspiel" data-new aria-describedby="lichtspiel-note">
+        </span>
+        Lichtspiel
+      </label>
+      <label class="kaufhalle">
+        <span class="family-label ui">
+          49 / Preise
+          <input type="radio" name="family" data-style="Kursiv" data-similar="luftsprung reigen fibel" data-tags="Preisschild Handschrift Gebäck Bäckerei Verkauf" data-overhang="0.2" id="kaufhalle" value="Kaufhalle" data-new aria-describedby="kaufhalle-note">
+        </span>
+        Kaufhalle
+      </label>
+      <label class="lausitz">
+        <span class="family-label ui">
+          50 / Sprachen
+          <input type="radio" name="family" data-style="Grotesk" data-similar="register wegweiser zielfilm" data-tags="Sprachen Polnisch Ukrainisch Russisch Sorbisch Łódź Budyšin Bautzen Cottbus Chóśebuz Kyrillisch Москва Минск Мінск Київ София Читаем вместе" id="lausitz" value="Lausitz" data-new aria-describedby="lausitz-note">
+        </span>
+        Lausitz
       </label>
     </div>
     <p class="ui" id="warning" role="alert" hidden>Eine Schriftdatei konnte nicht geladen werden. Die Vorschau zeigt dafür eine Ersatzschrift.</p>
@@ -1167,6 +1344,24 @@
       <p id="reigen-note" hidden>Anregung war der weiße Schriftzug auf einer Rotstern-Schlager-Süßtafel von 1976. Bei Reigen folgen die schweren Rundungen einer starken Neigung nach rechts.</p>
       <p id="konfekt-note" hidden>Die runden Buchstaben auf dem Rotstern-Papier „Cocos in Schokolade“ brachten uns auf die Idee für Konfekt. Die Verpackung trägt den Vermerk „Design Forchner“.</p>
       <p id="kiste-note" hidden>Hinter dem Namen Club-Cola auf einem Etikett aus Zernsdorf stehen zwei kantige C. Ihre dunklen Seitenflächen gaben die Idee für die versetzten Kanten von Kiste.</p>
+      <p id="fibel-note" hidden>1968 kam die neue Schulausgangsschrift in die DDR-Schulen. Elisabeth Kaestner und Renate Tost zeigen, wie sie entstand. Fibel greift die Schleifen und den Wechsel zwischen hohen und tiefen Anschlüssen auf.</p>
+      <div id="buchkunst-note" hidden>
+        <label for="book-style">Schnitt</label>
+        <select id="book-style">
+          <option value="Regular">Aufrecht</option>
+          <option value="Italic">Kursiv</option>
+        </select>
+        <p>Bei der Leipziger Antiqua von Albert Kapr stehen runde Bögen neben kleinen Brechungen. Buchkunst übersetzt diese Spannung in zwei Schnitte für lange Texte. Wechsle zwischen Aufrecht und Kursiv.</p>
+      </div>
+      <p id="export-note" hidden>Eine Transportkiste für Robotron-Geräte trägt seitlich eine Schablonenaufschrift. Das Original aus dem Bestand der Museumsstiftung Post und Telekommunikation ist ungefähr auf die 1980er Jahre datiert.</p>
+      <p id="gegenstrom-note" hidden>Ein Konzert auf der Spree 1987 und das Frühlingsfest der Punks in Berlin-Lichtenberg 1989 sind im Archiv der DDR-Opposition dokumentiert. Zwei Plakate gaben den Anstoß für Gegenstrom.</p>
+      <p id="messzahl-note" hidden>Die Anzeigeeinheit AE80 für Längen und Winkel ist auf einer Aufnahme bei Robotrontechnik zu sehen. Ihre Ziffern gaben den Takt vor. Für ganze Wörter hat Messzahl zusätzliche Striche bekommen.</p>
+      <p id="trickfilm-note" hidden>„Stelzenbeins Suche nach dem Onkel“ erschien 1985 in dritter Auflage im Kinderbuchverlag Berlin. Die Illustrationen stammen von Thomas Schallnau. Der bewegte Titel war der Ausgangspunkt für Trickfilm.</p>
+      <p id="leuchtreklame-note" hidden>Am Berliner Nordbahnhof stand am Postamt N 4 eine Leuchtschrift aus vier Buchstaben. Die Museumsstiftung Post und Telekommunikation bewahrt das Wort POST. Seine Rundungen waren der Anfang für Leuchtreklame.</p>
+      <p id="wertzeichen-note" hidden>Die große 50 auf dem Fünfzig-Mark-Schein der DDR trägt feine Linien in den breiten Strichen. Wertzeichen greift das Wechselspiel von Ziffer und Zeichnung auf. Kleinbuchstaben erscheinen als Kapitälchen.</p>
+      <p id="lichtspiel-note" hidden>Im Vorspann des DEFA-Films „Berlin – Ecke Schönhauser …“ erscheint zuerst das Wort Berlin über der Straße. Lichtspiel greift seine hohen Buchstaben auf und spielt mit dem Wechsel von Licht und Schatten.</p>
+      <p id="kaufhalle-note" hidden>Auf einer Preistafel für Konditorwaren aus der Sammlung des DDR Museums wirken die gedruckten Beträge wie von Hand geschrieben. Die schräge Ziffernreihe rechts gab den Anstoß für Kaufhalle.</p>
+      <p id="lausitz-note" hidden>Eine zweisprachige Ortstafel der DDR-Verkehrsordnung von 1977 gab die Richtung vor. Die lateinischen und kyrillischen Buchstaben sind für Lausitz gemeinsam gezeichnet. Zum Vergleich diente auch ein Russischlehrbuch von 1986.</p>
     </div>
     <section class="comparison" hidden>
       <div class="toolbar">
@@ -1832,6 +2027,195 @@ Z        +0,750    +0,750</div>
           <p>Das Etikett zeigt nach vorn, als sie endlich stehen bleibt.</p>
         </div>
       </article>
+      <article id="fibel-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">oe</p>
+          <figcaption class="ui">Nach dem o kann das e oben anschließen. Nach dem n beginnt derselbe Buchstabe tiefer. Probier oben „Poesie“ und „Sonne“ aus.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Schreibheft</h2>
+          <h3>Die erste Zeile</h3>
+          <div class="stamp exercise" style="--ground:#fff9ec; --letter:#183d95; --letter-size:11cqi">
+            <div>Sonne und Wind</div>
+            <span>Montag<span class="right">Heft 1</span></span>
+          </div>
+          <p>Auf dem Tisch liegt ein Heft mit einem blauen Rand. In der ersten Zeile steht mein Name. Für das große S habe ich drei Anläufe gebraucht.</p>
+          <p>Die Feder kratzt. Am Ende des Wortes bleibt ein kleiner Punkt.</p>
+          <p>Ich drehe das Blatt um. Die nächste Seite ist noch ganz weiß.</p>
+        </div>
+      </article>
+      <article id="buchkunst-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">ag</p>
+          <figcaption class="ui">Beim Wechsel zur Kursiven ändern a und g ihren Aufbau. An beiden lässt sich der Unterschied zwischen den zwei Schnitten auch in kleinen Graden erkennen.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Buchseite</h2>
+          <h3>Der zweite Schlüssel</h3>
+          <div class="stamp book" style="--ground:#ede3c9; --letter:#492420; --letter-size:13cqi">
+            <div>Im Lesegarten</div>
+            <span>Erstes Kapitel<span class="right">Seite 17</span></span>
+          </div>
+          <p>Die Bibliothek hatte einen zweiten Ausgang. Er führte in einen Garten, der so schmal war, dass die Äste beider Apfelbäume über der Bank ineinandergriffen.</p>
+          <p>Dort las ich jeden Sommer denselben Satz. Mit jedem Jahr verstand ich ihn anders.</p>
+          <p>Als die Bibliothekarin abschloss, ließ sie mir den Schlüssel auf der Fensterbank liegen.</p>
+        </div>
+      </article>
+      <article id="export-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">B8</p>
+          <figcaption class="ui">Beim Ausschneiden brauchen die beiden Innenflächen von B und 8 Halt. Schmale Stege verbinden sie mit der übrigen Schablone.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Transportkiste</h2>
+          <h3>Fracht nach Prag</h3>
+          <div class="stamp stencil" style="--ground:#dbac6e; --letter:#231d13; --letter-size:16cqi">
+            <div>ROBOTRON</div>
+            <span>KISTE 04<span class="right">BERLIN</span></span>
+          </div>
+          <p>Das Gerät passt gerade zwischen die beiden Leisten. An jeder Ecke steckt ein Stück Filz. Der Deckel hat schon mehrere Reisen hinter sich.</p>
+          <p>Wir legen die Schablone an die lange Seite und tupfen die Farbe mit einem kurzen Pinsel auf.</p>
+          <p>Erst die Nummer, dann der Zielort.</p>
+        </div>
+      </article>
+      <article id="gegenstrom-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">89</p>
+          <figcaption class="ui">Auf dem Plakat kippen die Ziffern aus der Reihe. Auch die Buchstaben wechseln die Richtung. Im Doppel sieht man, an welchen Stellen sich der Schnitt wiederholt.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Konzertplakat</h2>
+          <h3>Nur ein Verstärker</h3>
+          <div class="stamp poster-type" style="--ground:#201a19; --letter:#ffdb99; --letter-size:18cqi">
+            <div>Krach im Hof</div>
+            <span>Einlass 19 Uhr<span class="right">20. Mai</span></span>
+          </div>
+          <p>Die Band kommt mit der letzten Bahn. Ein Kabel fehlt, aus dem Nebenraum bringt jemand ein zweites Mikrofon.</p>
+          <p>Auf dem Zettel an der Tür stehen drei Namen. Der vierte ist mit einem dicken Stift quer darübergeschrieben.</p>
+          <p>Als das Licht ausgeht, singt die erste Reihe schon.</p>
+        </div>
+      </article>
+      <article id="messzahl-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">28</p>
+          <figcaption class="ui">Sieben Segmente reichen für die zehn Ziffern. Aus der 8 wird eine 2, sobald die Striche links oben und rechts unten verschwinden.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Messgerät</h2>
+          <h3>Der letzte Millimeter</h3>
+          <div class="stamp led" style="--ground:#121f1b; --letter:#c4ff6c; --letter-size:19cqi">
+            <div>+012.805</div>
+            <span>X 03<span class="right">mm</span></span>
+          </div>
+          <p>Der Schlitten fährt an den Anschlag. Wir stellen die Anzeige auf 0,000 und legen das erste Werkstück ein.</p>
+          <p>Die letzte Stelle springt zwischen 4 und 5. Nach einer Minute steht sie still.</p>
+          <p>Probe 01   +12,805 mm   Probe 02   +12,804 mm   Probe 03   +12,805 mm</p>
+        </div>
+      </article>
+      <article id="trickfilm-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">ei</p>
+          <figcaption class="ui">Der Titel auf dem Buchdeckel wölbt sich über die Zeichnung. Trickfilm verteilt die Bewegung auf die einzelnen Buchstaben, damit auch eine gerade Zeile hüpft.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Kinderbuch</h2>
+          <h3>Ein Knopf geht auf Reisen</h3>
+          <div class="stamp story" style="--ground:#ffce46; --letter:#642055; --letter-size:13cqi">
+            <div>Kunterbunt</div>
+            <span>Band 3<span class="right">ab 6</span></span>
+          </div>
+          <p>Am Dienstag sprang ein roter Knopf aus einer Jacke. Erst rollte er unter die Bank, dann dem Bus hinterher und schließlich bis zum Fluss.</p>
+          <p>Ein Spatz hielt ihn für eine Kirsche. Eine Maus wollte ihn als Teller haben.</p>
+          <p>Der Knopf aber stieg in ein Boot. Er hatte das Meer noch nie gesehen.</p>
+        </div>
+      </article>
+      <article id="leuchtreklame-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">PS</p>
+          <figcaption class="ui">Bei einem gebogenen Rohr liegen Anfang und Ende oft dicht beieinander. Die feinen Lücken und die runden Enden bleiben auch in kleiner Schrift sichtbar.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Leuchtschrift</h2>
+          <h3>Das letzte Licht</h3>
+          <div class="stamp neon" style="--ground:#231837; --letter:#ffbbda; --letter-size:15cqi">
+            <div>Nachtpost</div>
+            <span>Schalter 2<span class="right">bis 22 Uhr</span></span>
+          </div>
+          <p>Es ist schon dunkel, als der Brief fertig wird. Am Bahnhof brennt noch die Leuchtschrift der Post.</p>
+          <p>Das O spiegelt sich im Fenster der Straßenbahn. Einen Augenblick lang fährt es mit.</p>
+          <p>Am Schalter bekomme ich die letzte Marke aus dem Bogen.</p>
+        </div>
+      </article>
+      <article id="wertzeichen-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">50</p>
+          <figcaption class="ui">Aus der Ferne erkennt man zuerst die Form der Zahl. Erst aus der Nähe treten die feinen Linien im Inneren der beiden Ziffern hervor.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Wertdruck</h2>
+          <h3>In der Manteltasche</h3>
+          <div class="stamp bill" style="--ground:#fbded9; --letter:#70183e; --letter-size:18cqi">
+            <div>Fünfzig</div>
+            <span>Nr. 0724<span class="right">Serie B</span></span>
+          </div>
+          <p>Beim Ausbürsten des Mantels fällt ein gefalteter Schein auf den Teppich. An der Kante ist die Farbe fast verschwunden.</p>
+          <p>Ich halte ihn gegen das Fenster und fahre mit dem Finger die große Zahl entlang.</p>
+          <p>In der anderen Tasche steckt noch die Fahrkarte.</p>
+        </div>
+      </article>
+      <article id="lichtspiel-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">BE</p>
+          <figcaption class="ui">Neben dem Stamm liegt ein dunkler Schatten. Ein schmaler Lichtstreifen trennt ihn vom Buchstaben. Beim B lässt er sich an beiden Bögen verfolgen.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Filmvorspann</h2>
+          <h3>Vor der ersten Szene</h3>
+          <div class="stamp cinema" style="--ground:#171819; --letter:#fffbe6; --letter-size:23cqi">
+            <div>BERLIN</div>
+            <span>Rolle 1<span class="right">35 mm</span></span>
+          </div>
+          <p>Die erste Bahn rollt über die Brücke. Unter den Gleisen wartet ein Junge mit dem Fahrrad und blickt zu den Fenstern hinauf.</p>
+          <p>Ein Name erscheint über den Dächern. Kurz darauf schiebt er sich an den Rand des Bildes.</p>
+          <p>Dann beginnt die Musik.</p>
+        </div>
+      </article>
+      <article id="kaufhalle-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">75</p>
+          <figcaption class="ui">Die Preise stehen dicht übereinander. Bei gleicher Breite halten die Ziffern die Spalte zusammen, selbst wenn die Striche kräftig nach rechts ziehen.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Preistafel</h2>
+          <h3>Kurz vor Ladenschluss</h3>
+          <div class="stamp shop" style="--ground:#fff5dc; --letter:#0b437b; --letter-size:10cqi">
+            <div>Pflaumenkuchen</div>
+            <span>1 Stück<span class="right">0,75 M</span></span>
+          </div>
+          <p>Auf der Platte liegen noch drei Stücke Kuchen. Die Verkäuferin nimmt das kleine Schild heraus und wischt mit einem feuchten Tuch über die Zahl.</p>
+          <p>Für den Heimweg wickelt sie alles in ein einziges Blatt Papier.</p>
+          <p>An der Ecke ist der Saft schon durchgezogen.</p>
+        </div>
+      </article>
+      <article id="lausitz-reading" class="feature" hidden>
+        <figure>
+          <p class="pair" aria-hidden="true">ČЇ</p>
+          <figcaption class="ui">Beim Č steht über dem C ein Häkchen. Beim ukrainischen Ї sitzen zwei Punkte über dem Stamm. Beide Zeichen brauchen oberhalb der Buchstaben Platz.</figcaption>
+        </figure>
+        <div class="reading edition">
+          <h2 class="heading ui">Ortstafel</h2>
+          <h3>Zwei Namen am Straßenrand</h3>
+          <div class="stamp sign" style="--ground:#ffca26; --letter:#131c1c; --letter-size:21cqi">
+            <div>Budyšin</div>
+            <span>Bautzen<span class="right">Lausitz</span></span>
+          </div>
+          <p>Auf der Straße nach Süden trägt das Schild zwei Namen. In der Karte stehen sie dicht untereinander. Wir lesen beide laut, bevor wir weiterfahren.</p>
+          <p>In Bautzen steht Budyšin für den obersorbischen Namen der Stadt. Cottbus heißt auf Niedersorbisch Chóśebuz.</p>
+          <p class="scripts"><span lang="hsb">Budyšin</span> · <span lang="dsb">Chóśebuz</span> · <span lang="pl">Łódź</span><br>
+            <span lang="ru">Читаем вместе</span> · <span lang="uk">Київ</span> · <span lang="be">Мінск</span> · <span lang="bg">София</span></p>
+          <p>Am nächsten Abzweig halten wir wieder an.</p>
+        </div>
+      </article>
       <section class="files" id="files">
         <h2 class="heading ui">Schriftschnitte laden</h2>
         <div id="wegweiser-files">
@@ -2160,10 +2544,105 @@ Z        +0,750    +0,750</div>
             </span>
           </p>
         </div>
+        <div id="fibel-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzFibel-Regular.ttf" aria-label="TTF Fibel Regular" download>TTF</a>
+              <a href="fonts/OstsatzFibel-Regular.woff2" aria-label="WOFF2 Fibel Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="buchkunst-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzBuchkunst-Regular.ttf" aria-label="TTF Buchkunst Regular" download>TTF</a>
+              <a href="fonts/OstsatzBuchkunst-Regular.woff2" aria-label="WOFF2 Buchkunst Regular" download>WOFF2</a>
+            </span>
+          </p>
+          <p class="file">Italic 400
+            <span class="ui">
+              <a href="fonts/OstsatzBuchkunst-Italic.ttf" aria-label="TTF Buchkunst Italic" download>TTF</a>
+              <a href="fonts/OstsatzBuchkunst-Italic.woff2" aria-label="WOFF2 Buchkunst Italic" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="export-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzExport-Regular.ttf" aria-label="TTF Export Regular" download>TTF</a>
+              <a href="fonts/OstsatzExport-Regular.woff2" aria-label="WOFF2 Export Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="gegenstrom-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzGegenstrom-Regular.ttf" aria-label="TTF Gegenstrom Regular" download>TTF</a>
+              <a href="fonts/OstsatzGegenstrom-Regular.woff2" aria-label="WOFF2 Gegenstrom Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="messzahl-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzMesszahl-Regular.ttf" aria-label="TTF Messzahl Regular" download>TTF</a>
+              <a href="fonts/OstsatzMesszahl-Regular.woff2" aria-label="WOFF2 Messzahl Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="trickfilm-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzTrickfilm-Regular.ttf" aria-label="TTF Trickfilm Regular" download>TTF</a>
+              <a href="fonts/OstsatzTrickfilm-Regular.woff2" aria-label="WOFF2 Trickfilm Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="leuchtreklame-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzLeuchtreklame-Regular.ttf" aria-label="TTF Leuchtreklame Regular" download>TTF</a>
+              <a href="fonts/OstsatzLeuchtreklame-Regular.woff2" aria-label="WOFF2 Leuchtreklame Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="wertzeichen-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzWertzeichen-Regular.ttf" aria-label="TTF Wertzeichen Regular" download>TTF</a>
+              <a href="fonts/OstsatzWertzeichen-Regular.woff2" aria-label="WOFF2 Wertzeichen Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="lichtspiel-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzLichtspiel-Regular.ttf" aria-label="TTF Lichtspiel Regular" download>TTF</a>
+              <a href="fonts/OstsatzLichtspiel-Regular.woff2" aria-label="WOFF2 Lichtspiel Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="kaufhalle-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzKaufhalle-Regular.ttf" aria-label="TTF Kaufhalle Regular" download>TTF</a>
+              <a href="fonts/OstsatzKaufhalle-Regular.woff2" aria-label="WOFF2 Kaufhalle Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
+        <div id="lausitz-files" hidden>
+          <p class="file">Regular 400
+            <span class="ui">
+              <a href="fonts/OstsatzLausitz-Regular.ttf" aria-label="TTF Lausitz Regular" download>TTF</a>
+              <a href="fonts/OstsatzLausitz-Regular.woff2" aria-label="WOFF2 Lausitz Regular" download>WOFF2</a>
+            </span>
+          </p>
+        </div>
       </section>
     </div>
     <section class="related" aria-labelledby="related-title">
       <h2 class="ui" id="related-title">Ähnliche Schriften mit deinem Text</h2>
+      <p class="ui" id="script-hint" hidden>Nur Lausitz enthält kyrillische Buchstaben und die Zeichen Ą, ą, Ę, ę und ʼ. Bei den anderen Familien übernimmt dafür die Systemschrift.</p>
       <div class="related-list"></div>
     </section>
     <section class="alphabet">
@@ -2171,6 +2650,10 @@ Z        +0,750    +0,750</div>
       <p>ABCDEFGHIJKLM<wbr>NOPQRSTUVWXYZÄÖÜẞ<br>
         <span class="lowercase">abcdefghijklm<wbr>nopqrstuvwxyzäöüß<br></span>
         0123456789 € &amp; % „…“ ? ! <span style="white-space:nowrap">← ↑ → ↓</span></p>
+      <p class="scripts" hidden>Ą ć Č Ę Ě Ł ń ó Ř ś Š ź Ž<br>
+        АБВГДЕЁЖЗИЙКЛМНО<wbr>ПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>
+        абвгдеёжзийклмно<wbr>прстуфхцчшщъыьэюя<br>
+        Ґґ Єє Іі Її Ўў №</p>
     </section>
   </main>
   <footer>
@@ -2181,6 +2664,7 @@ Z        +0,750    +0,750</div>
     const sample = document.querySelector('#sample');
     const size = document.querySelector('#size');
     const widthChoice = document.querySelector('#width');
+    const bookStyle = document.querySelector('#book-style');
     const weight = document.querySelector('#weight');
     const sentence = document.querySelector('.sentence');
     const pair = document.querySelector('#wegweiser-reading .pair');
@@ -2222,7 +2706,7 @@ Z        +0,750    +0,750</div>
 
     function normalize(text) {
       return text.toLowerCase().replaceAll('ß', 'ss').normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        .replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^\p{L}\d]+/gu, ' ').trim();
     }
 
     const catalogue = Array.from(families, input => {
@@ -2250,7 +2734,7 @@ Z        +0,750    +0,750</div>
         : terms.length ? count + (count === 1 ? ' Schrift gefunden' : ' Schriften gefunden') : '';
       clear.hidden = !search.value;
       grid.classList.toggle('compact', count === 7);
-      grid.style.setProperty('--columns', count === 7 ? 7 : count === 4 || count === 5 ? count : 6);
+      grid.style.setProperty('--columns', count === 7 ? 7 : count === 8 ? 4 : count === 9 ? 5 : count === 4 || count === 5 ? count : 6);
     }
 
     function showGroup(group) {
@@ -2261,6 +2745,7 @@ Z        +0,750    +0,750</div>
 
     function showWords() {
       const words = sample.value.trim() || sample.defaultValue;
+      document.querySelector('#script-hint').hidden = !/[\p{Script=Cyrillic}ĄąĘęʼ]/u.test(words.normalize('NFC'));
       for (const span of related.querySelectorAll('.words')) span.textContent = words;
     }
 
@@ -2333,7 +2818,7 @@ Z        +0,750    +0,750</div>
       const overhang = Number(family.dataset.overhang || 0);
       sample.style.paddingInline = overhang + 'em';
       if (fitting) {
-        context.font = currentWeight + ' 100px ' + getComputedStyle(sample).fontFamily;
+        context.font = getComputedStyle(sample).fontStyle + ' ' + currentWeight + ' 100px ' + getComputedStyle(sample).fontFamily;
         const width = context.measureText(sample.defaultValue).width + 2 * overhang * 100;
         const unit = Number(family.dataset.unit || 1);
         size.value = unit * Math.floor(sample.clientWidth * 96 / width / unit);
@@ -2357,16 +2842,19 @@ Z        +0,750    +0,750</div>
         document.body.classList.toggle(option.id, option.checked);
       }
       document.querySelector('#current').textContent = 'Ostsatz ' + family.value;
-      document.querySelector('#permalink').href = '?schrift=' + family.id + '#preview';
+      document.querySelector('#permalink').href = '?schrift=' + family.id
+        + (family.id === 'buchkunst' && bookStyle.value === 'Italic' ? '&schnitt=kursiv' : '') + '#preview';
       suggestions();
+      document.querySelector('.alphabet .scripts').hidden = family.id !== 'lausitz';
       const showComparison = family.id === 'typenrad' || family.id === 'raster80';
       comparison.hidden = !showComparison;
       if (showComparison) compare(view);
       const download = document.querySelector('#download');
-      const width = family.id === 'gravur' ? widthChoice.value : '';
-      const selector = width ? 'a[href$="-' + width + '.ttf"]' : 'a';
+      const style = family.id === 'gravur' ? widthChoice.value
+        : family.id === 'buchkunst' ? bookStyle.value : '';
+      const selector = style ? 'a[href$="-' + style + '.ttf"]' : 'a';
       download.href = document.querySelector('#' + family.id + '-files ' + selector).href;
-      download.setAttribute('aria-label', ('TTF laden für ' + family.value + ' ' + width).trim());
+      download.setAttribute('aria-label', ('TTF laden für ' + family.value + ' ' + style).trim());
       update();
     }
 
@@ -2395,6 +2883,7 @@ Z        +0,750    +0,750</div>
         preview.scrollIntoView();
       }
     });
+    bookStyle.addEventListener('change', selectFamily);
     widthChoice.addEventListener('change', selectFamily);
     size.addEventListener('input', () => {
       fitting = false;
@@ -2412,6 +2901,7 @@ Z        +0,750    +0,750</div>
       showDestination(0);
       document.querySelector('#shade-pink').checked = true;
       weight.value = weight.defaultValue;
+      bookStyle.value = 'Regular';
       widthChoice.value = 'Regular';
       sample.value = sample.defaultValue;
       fitting = true;
@@ -2424,6 +2914,7 @@ Z        +0,750    +0,750</div>
     for (const option of families) {
       if (option.id === requested) option.checked = true;
     }
+    if (requested === 'buchkunst' && params.get('schnitt') === 'kursiv') bookStyle.value = 'Italic';
     selectFamily();
     showGroup(latest && family.hasAttribute('data-new') ? 'new' : family.dataset.style);
     Promise.allSettled([...document.fonts].map(font => font.load())).then(async () => {

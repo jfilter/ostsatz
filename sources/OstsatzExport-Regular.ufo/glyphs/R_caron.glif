@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Rcaron" format="2">
+  <advance width="592"/>
+  <unicode hex="0158"/>
+  <outline>
+    <contour>
+      <point x="51" y="0" type="line"/>
+      <point x="210" y="0" type="line"/>
+      <point x="210" y="269" type="line"/>
+      <point x="282" y="269" type="line"/>
+      <point x="397" y="0" type="line"/>
+      <point x="576" y="0" type="line"/>
+      <point x="445" y="272" type="line"/>
+      <point x="546" y="371" type="line"/>
+      <point x="546" y="608" type="line"/>
+      <point x="433" y="710" type="line"/>
+      <point x="51" y="710" type="line"/>
+      <point x="51" y="525" type="line"/>
+      <point x="210" y="525" type="line"/>
+      <point x="210" y="573" type="line"/>
+      <point x="351" y="573" type="line"/>
+      <point x="390" y="539" type="line"/>
+      <point x="390" y="443" type="line"/>
+      <point x="351" y="405" type="line"/>
+      <point x="210" y="405" type="line"/>
+      <point x="210" y="453" type="line"/>
+      <point x="51" y="453" type="line"/>
+    </contour>
+    <contour>
+      <point x="114" y="926" type="line"/>
+      <point x="227" y="776" type="line"/>
+      <point x="365" y="776" type="line"/>
+      <point x="478" y="926" type="line"/>
+      <point x="355" y="926" type="line"/>
+      <point x="296" y="863" type="line"/>
+      <point x="237" y="926" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="brokenbar" format="2">
+  <advance width="249"/>
+  <unicode hex="00A6"/>
+  <outline>
+    <contour>
+      <point x="138" y="-76" type="qcurve" smooth="yes"/>
+      <point x="138" y="215" type="line" smooth="yes"/>
+      <point x="138" y="221"/>
+      <point x="130" y="229"/>
+      <point x="118" y="229"/>
+      <point x="110" y="221"/>
+      <point x="110" y="215" type="qcurve" smooth="yes"/>
+      <point x="110" y="-76" type="line" smooth="yes"/>
+      <point x="110" y="-82"/>
+      <point x="118" y="-90"/>
+      <point x="130" y="-90"/>
+      <point x="138" y="-82"/>
+    </contour>
+    <contour>
+      <point x="138" y="446" type="qcurve" smooth="yes"/>
+      <point x="138" y="737" type="line" smooth="yes"/>
+      <point x="138" y="743"/>
+      <point x="130" y="751"/>
+      <point x="118" y="751"/>
+      <point x="110" y="743"/>
+      <point x="110" y="737" type="qcurve" smooth="yes"/>
+      <point x="110" y="446" type="line" smooth="yes"/>
+      <point x="110" y="440"/>
+      <point x="118" y="432"/>
+      <point x="130" y="432"/>
+      <point x="138" y="440"/>
+    </contour>
+  </outline>
+</glyph>

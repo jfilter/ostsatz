@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Scircumflex" format="2">
+  <advance width="594"/>
+  <unicode hex="015C"/>
+  <outline>
+    <contour>
+      <point x="-4" y="151" type="line"/>
+      <point x="263" y="-253"/>
+      <point x="816" y="210"/>
+      <point x="399" y="437" type="curve" smooth="yes"/>
+      <point x="118" y="591"/>
+      <point x="469" y="806"/>
+      <point x="512" y="487" type="curve"/>
+      <point x="605" y="628" type="line"/>
+      <point x="391" y="889"/>
+      <point x="-184" y="539"/>
+      <point x="272" y="266" type="curve" smooth="yes"/>
+      <point x="544" y="103"/>
+      <point x="157" y="-77"/>
+      <point x="152" y="235" type="curve"/>
+    </contour>
+    <contour>
+      <point x="210" y="769" type="line"/>
+      <point x="307" y="769" type="line"/>
+      <point x="394" y="842" type="line"/>
+      <point x="455" y="769" type="line"/>
+      <point x="552" y="769" type="line"/>
+      <point x="464" y="921" type="line"/>
+      <point x="350" y="921" type="line"/>
+    </contour>
+  </outline>
+</glyph>

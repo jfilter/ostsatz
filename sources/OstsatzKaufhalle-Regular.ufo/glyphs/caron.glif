@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="caron" format="2">
+  <advance width="393"/>
+  <unicode hex="02C7"/>
+  <outline>
+    <contour>
+      <point x="100" y="743" type="line"/>
+      <point x="187" y="591" type="line"/>
+      <point x="301" y="591" type="line"/>
+      <point x="442" y="743" type="line"/>
+      <point x="345" y="743" type="line"/>
+      <point x="258" y="670" type="line"/>
+      <point x="197" y="743" type="line"/>
+    </contour>
+  </outline>
+</glyph>

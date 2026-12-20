@@ -1,0 +1,8 @@
+@LowExit = [o b v w ograve oacute ocircumflex otilde odieresis omacron];
+@HighExit = [o.high b.high v.high w.high ograve.high oacute.high ocircumflex.high otilde.high odieresis.high omacron.high];
+@LowEntry = [e l n m h k r u y x z dotlessi i uni0237 j t f lcaron egrave eacute ecircumflex edieresis igrave iacute icircumflex idieresis ntilde ugrave uacute ucircumflex udieresis yacute ydieresis emacron edotaccent ecaron itilde imacron lacute nacute ncaron racute rcaron utilde umacron uring ycircumflex zacute zdotaccent zcaron];
+@HighEntry = [e.high l.high n.high m.high h.high k.high r.high u.high y.high x.high z.high dotlessi.high i.high uni0237.high j.high t.high f.high lcaron.high egrave.high eacute.high ecircumflex.high edieresis.high igrave.high iacute.high icircumflex.high idieresis.high ntilde.high ugrave.high uacute.high ucircumflex.high udieresis.high yacute.high ydieresis.high emacron.high edotaccent.high ecaron.high itilde.high imacron.high lacute.high nacute.high ncaron.high racute.high rcaron.high utilde.high umacron.high uring.high ycircumflex.high zacute.high zdotaccent.high zcaron.high];
+feature calt {
+    lookup LiftExit { sub @LowExit' @LowEntry by @HighExit; } LiftExit;
+    lookup LiftEntry { sub @HighExit @LowEntry' by @HighEntry; } LiftEntry;
+} calt;

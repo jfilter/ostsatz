@@ -33,6 +33,7 @@ PATHS["Typenrad"] = OUT / f"{TYPENRAD_STEM}-Regular.ttf"
 PATHS["Raster80"] = OUT / f"{PIXEL_STEM}-Regular.ttf"
 for name in (*PRINT_FAMILIES, *TECHNICAL_FAMILIES, *DISPLAY_FAMILIES):
     PATHS[name] = OUT / f"Ostsatz{name}-Regular.ttf"
+PATHS["BuchkunstItalic"] = OUT / "OstsatzBuchkunst-Italic.ttf"
 for style in ("Eng", "Breit"):
     PATHS[f"Gravur{style}"] = OUT / f"OstsatzGravur-{style}.ttf"
 POPPY, GOLD = "#FF6040", "#FFC92B"
@@ -1153,6 +1154,265 @@ def edition_page(pdf, number, item):
     colophon(pdf, f"{name}   /   {kind}", detail, reference)
 
 
+STUDIES = (
+    (
+        "Fibel",
+        "Schreibheft",
+        "oe",
+        "Sonne und Wind",
+        "Montag",
+        "Heft 1",
+        "#fff9ec",
+        "#183d95",
+        "Kleine Buchstaben verbinden sich auf zwei Höhen. Vergleiche oe und ne.",
+        "Eine freie Studie zur Schulausgangsschrift der DDR von 1968.",
+    ),
+    (
+        "Buchkunst",
+        "Buchseite",
+        "ag",
+        "Im Lesegarten",
+        "Erstes Kapitel",
+        "Seite 17",
+        "#ede3c9",
+        "#492420",
+        "Das a und das g wechseln in der Kursiven ihre Form.",
+        "Anregung war Albert Kaprs Leipziger Antiqua für den VEB Typoart.",
+    ),
+    (
+        "Export",
+        "Transportkiste",
+        "B8",
+        "ROBOTRON",
+        "KISTE 04",
+        "BERLIN",
+        "#dbac6e",
+        "#231d13",
+        "Stege halten die Innenflächen der Zeichen beim Schneiden fest.",
+        "Nach einer Schablonenaufschrift auf einer Transportkiste für Robotron-Geräte.",
+    ),
+    (
+        "Gegenstrom",
+        "Konzertplakat",
+        "89",
+        "Krach im Hof",
+        "Einlass 19 Uhr",
+        "20. Mai",
+        "#201a19",
+        "#ffdb99",
+        "Kippende Ziffern und unregelmäßige Ränder geben den Takt vor.",
+        "Zwei Konzertplakate von 1987 und 1989 gaben die Anregung.",
+    ),
+    (
+        "Messzahl",
+        "Messgerät",
+        "28",
+        "+012.805",
+        "X 03",
+        "mm",
+        "#121f1b",
+        "#c4ff6c",
+        "Die 8 nutzt alle sieben Segmente der Ziffern. Für Buchstaben kommen Linien dazu.",
+        "Anregung war die Anzeigeeinheit AE80 für Längen und Winkel.",
+    ),
+    (
+        "Trickfilm",
+        "Kinderbuch",
+        "ei",
+        "Kunterbunt",
+        "Band 3",
+        "ab 6",
+        "#ffce46",
+        "#642055",
+        "Wechselnde Höhen bringen Bewegung in die Zeile.",
+        "Angeregt vom Titel des Kinderbuchs „Stelzenbeins Suche nach dem Onkel“.",
+    ),
+    (
+        "Leuchtreklame",
+        "Leuchtschrift",
+        "PS",
+        "Nachtpost",
+        "Schalter 2",
+        "bis 22 Uhr",
+        "#231837",
+        "#ffbbda",
+        "Die schmalen Öffnungen erinnern an die Enden gebogener Leuchtröhren.",
+        "Vorbild waren die vier Buchstaben am Postamt N 4 am Berliner Nordbahnhof.",
+    ),
+    (
+        "Wertzeichen",
+        "Wertdruck",
+        "50",
+        "Fünfzig",
+        "Nr. 0724",
+        "Serie B",
+        "#fbded9",
+        "#70183e",
+        "Feine Binnenlinien geben den Ziffern eine zweite Kontur.",
+        "Die 50 auf einem Fünfzig-Mark-Schein der DDR gab die Anregung.",
+    ),
+    (
+        "Lichtspiel",
+        "Filmvorspann",
+        "BE",
+        "BERLIN",
+        "Rolle 1",
+        "35 mm",
+        "#171819",
+        "#fffbe6",
+        "Eine feine Lichtkante trennt die schmalen Lettern von ihrem Schatten.",
+        "Ausgangspunkt war der Vorspann des DEFA-Films „Berlin – Ecke Schönhauser …“.",
+    ),
+    (
+        "Kaufhalle",
+        "Preistafel",
+        "75",
+        "Pflaumenkuchen",
+        "1 Stück",
+        "0,75 M",
+        "#fff5dc",
+        "#0b437b",
+        "Die Ziffern neigen sich nach rechts und stehen bündig untereinander.",
+        "Vorbild war eine Preistafel für Konditorwaren aus der Sammlung des DDR Museums.",
+    ),
+    (
+        "Lausitz",
+        "Ortstafel",
+        "ČЇ",
+        "Budyšin",
+        "Bautzen",
+        "Lausitz",
+        "#ffca26",
+        "#131c1c",
+        "Zwei Alphabete mit gemeinsamen Proportionen. Oben stehen sorbische Ortsnamen.",
+        "Anregungen waren eine zweisprachige Ortstafel und ein Russischlehrbuch.",
+    ),
+)
+
+
+def study_page(pdf, number, item):
+    name, kind, pair, sample, label, value, background, ink, detail, reference = item
+    page(pdf, number)
+    bg, fg = HexColor(background), HexColor(ink)
+    rule(pdf, 672, 0, W, bg, 596)
+
+    def center(text, y, limit, width=WIDTH - 20, x=W / 2, color=fg, face=name):
+        size = min(limit, width / shape(text, face, 1)[0])
+        advance = shape(text, face, size)[0]
+        line(pdf, x - advance / 2, y + size * 0.31, text, size, face, color)
+
+    def panel(top, height, color=fg, pad=0):
+        rule(pdf, top + height, pad, W - 2 * pad, color, height)
+
+    if name == "Fibel":
+        for y, text in zip(
+            (180, 310, 440, 570),
+            (name, sample, "Wolken über dem See", "oe   ne   ol   al"),
+            strict=True,
+        ):
+            for offset in (-48, -12, 24, 46):
+                rule(pdf, y + offset, color=HexColor("#82ACCC"))
+            center(text, y, 78, WIDTH - 48)
+        rule(pdf, 672, LEFT, 1, HexColor("#C45860"), 596)
+    elif name == "Buchkunst":
+        center(name, 160, 91)
+        center(label, 242, 22)
+        rule(pdf, 277, color=fg)
+        center(sample, 337, 60, face="BuchkunstItalic")
+        for y, text in enumerate(
+            (
+                "Im Garten hinter der Bibliothek",
+                "lagen die ersten Äpfel im Gras.",
+                "Ich legte das Buch zur Seite",
+                "und ließ die Seite offen.",
+            )
+        ):
+            center(text, 412 + y * 36, 26)
+        rule(pdf, 576, color=fg)
+        center("ag   ff   123", 618, 32, 220, W * 0.28)
+        center("ag   ff   123", 618, 32, 220, W * 0.72, face="BuchkunstItalic")
+    elif name == "Export":
+        for y in (95, 615):
+            panel(y, 36)
+        center(name.upper(), 212, 93)
+        center(sample, 361, 98)
+        rule(pdf, 453, color=fg, thickness=3)
+        center(label, 520, 45, 215, W * 0.26)
+        center(value, 520, 45, 215, W * 0.74)
+    elif name == "Gegenstrom":
+        center(name, 159, 95)
+        panel(244, 235)
+        center(sample, 356, 112, color=bg)
+        center(value, 536, 72)
+        center(label, 622, 38)
+    elif name == "Messzahl":
+        center(name, 160, 78)
+        panel(246, 224, pad=18)
+        panel(250, 216, bg, 22)
+        center(sample, 351, 112)
+        center("0123456789", 537, 58)
+        center("X 03    Y 14    +8 mm", 615, 31)
+    elif name == "Trickfilm":
+        for x, y, radius in ((77, 148, 34), (162, 120, 14), (W - 112, 570, 45), (W - 197, 616, 16)):
+            pdf.setFillColor(fg)
+            pdf.circle(x, H - y, radius, fill=1, stroke=0)
+        center(name, 269, 99)
+        center(sample, 417, 102)
+        center(label, 568, 32, 200, 155)
+    elif name == "Leuchtreklame":
+        for offset in (0, 5):
+            pdf.setStrokeColor(fg)
+            pdf.roundRect(
+                24 + offset,
+                H - 630 + offset,
+                W - 48 - 2 * offset,
+                510 - 2 * offset,
+                34,
+                stroke=1,
+                fill=0,
+            )
+        center(name, 206, 74)
+        center(sample, 364, 108)
+        center(label, 501, 43)
+        center(value, 566, 33)
+    elif name == "Wertzeichen":
+        for y in (98, 628):
+            for i in range(7):
+                rule(pdf, y + i * 3, color=fg)
+        center(name, 198, 62)
+        center(pair, 355, 238)
+        center(sample, 518, 60)
+        center(label, 590, 26, 220, W * 0.27)
+        center(value, 590, 26, 220, W * 0.73)
+    elif name == "Lichtspiel":
+        for x in (11, W - 34):
+            for y in range(92, 660, 38):
+                rule(pdf, y + 13, x, 23, fg, 17)
+        center(name, 217, 129)
+        center(sample, 422, 210)
+        center(label, 601, 47, 190, W * 0.27)
+        center(value, 601, 47, 190, W * 0.73)
+    elif name == "Kaufhalle":
+        center(name, 168, 91)
+        for i, (product, price) in enumerate(
+            ((sample, "0,75"), ("Apfelkuchen", "0,65"), ("Hörnchen", "0,30"), ("Mohnzopf", "1,20"))
+        ):
+            rule(pdf, 253 + i * 90, color=fg)
+            center(product, 291 + i * 90, 41, 306, 200)
+            center(price, 291 + i * 90, 41, 126, 477)
+        rule(pdf, 613, color=fg)
+    elif name == "Lausitz":
+        pdf.setStrokeColor(fg)
+        pdf.setLineWidth(7)
+        pdf.roundRect(24, H - 648, W - 48, 548, 30, stroke=1, fill=0)
+        center(sample, 199, 97)
+        center("Chóśebuz", 320, 91)
+        rule(pdf, 400, color=fg, thickness=2)
+        center("Читаем вместе", 479, 58, WIDTH - 55)
+        center("Łódź    Київ    Мінск    София", 569, 35, WIDTH - 55)
+    colophon(pdf, f"{name}   /   {kind}", detail, reference)
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
     width, height = 720, 360
@@ -1223,7 +1483,7 @@ def cover():
         ("Kosmetik", "Blitzlicht", "Blitzlicht", "FARBE   Studio 85", ROSE, LILAC),
         *(
             (kind, name, name, sample, bg, fg)
-            for name, kind, _, sample, _, _, bg, fg, _, _ in EDITIONS
+            for name, kind, _, sample, _, _, bg, fg, _, _ in (*EDITIONS, *STUDIES)
         ),
     )
     image = Image.new("RGB", (3 * width, (len(cells) + 2) // 3 * height))
@@ -1247,6 +1507,17 @@ def cover():
             if font.getlength(text) > width - 76:
                 raise ValueError(f"Cover line too wide: {text}")
             pen.text((x + 42, y + baseline), text, font=font, anchor="ls", fill=color)
+    if len(cells) % 3 != 2:
+        raise ValueError("The cover needs one free cell for the edition details")
+    x, y = 2 * width, image.height - height
+    pen.rectangle((x, y, image.width, image.height), fill=black)
+    for text, face, baseline, size in (
+        ("OSTSATZ", "Bold", 59, 24),
+        (f"{len(cells)} Familien", "Bold", 208, 100),
+        ("SIL Open Font License 1.1", "Medium", 309, 38),
+    ):
+        font = ImageFont.truetype(PATHS[face], size)
+        pen.text((x + 42, y + baseline), text, font=font, anchor="ls", fill=cream)
     image.save(ROOT / "Ostsatz.png")
 
 
@@ -1297,6 +1568,8 @@ def main():
     blitzlicht_page(pdf)
     for number, item in enumerate(EDITIONS, start=22):
         edition_page(pdf, number, item)
+    for number, item in enumerate(STUDIES, start=40):
+        study_page(pdf, number, item)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())

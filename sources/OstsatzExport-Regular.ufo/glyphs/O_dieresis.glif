@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Odieresis" format="2">
+  <advance width="605"/>
+  <unicode hex="00D6"/>
+  <outline>
+    <contour>
+      <point x="41" y="112" type="line"/>
+      <point x="169" y="0" type="line"/>
+      <point x="270" y="0" type="line"/>
+      <point x="270" y="139" type="line"/>
+      <point x="245" y="139" type="line"/>
+      <point x="203" y="176" type="line"/>
+      <point x="203" y="534" type="line"/>
+      <point x="245" y="571" type="line"/>
+      <point x="270" y="571" type="line"/>
+      <point x="270" y="710" type="line"/>
+      <point x="169" y="710" type="line"/>
+      <point x="41" y="599" type="line"/>
+    </contour>
+    <contour>
+      <point x="336" y="571" type="line"/>
+      <point x="360" y="571" type="line"/>
+      <point x="402" y="534" type="line"/>
+      <point x="402" y="176" type="line"/>
+      <point x="360" y="139" type="line"/>
+      <point x="336" y="139" type="line"/>
+      <point x="336" y="0" type="line"/>
+      <point x="436" y="0" type="line"/>
+      <point x="564" y="112" type="line"/>
+      <point x="564" y="599" type="line"/>
+      <point x="436" y="710" type="line"/>
+      <point x="336" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="145" y="776" type="line"/>
+      <point x="278" y="776" type="line"/>
+      <point x="278" y="909" type="line"/>
+      <point x="145" y="909" type="line"/>
+    </contour>
+    <contour>
+      <point x="328" y="776" type="line"/>
+      <point x="461" y="776" type="line"/>
+      <point x="461" y="909" type="line"/>
+      <point x="328" y="909" type="line"/>
+    </contour>
+  </outline>
+</glyph>

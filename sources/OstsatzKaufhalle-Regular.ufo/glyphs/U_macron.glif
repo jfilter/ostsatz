@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Umacron" format="2">
+  <advance width="655"/>
+  <unicode hex="016A"/>
+  <outline>
+    <contour>
+      <point x="121" y="646" type="line"/>
+      <point x="-261" y="-341"/>
+      <point x="517" y="-88"/>
+      <point x="691" y="674" type="curve"/>
+      <point x="582" y="710" type="line"/>
+      <point x="442" y="-8"/>
+      <point x="-87" y="-230"/>
+      <point x="272" y="702" type="curve"/>
+    </contour>
+    <contour>
+      <point x="267" y="802" type="line"/>
+      <point x="570" y="802" type="line"/>
+      <point x="583" y="875" type="line"/>
+      <point x="280" y="875" type="line"/>
+    </contour>
+  </outline>
+</glyph>
