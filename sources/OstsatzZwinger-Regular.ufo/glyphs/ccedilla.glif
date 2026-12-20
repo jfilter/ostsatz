@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ccedilla" format="2">
+  <advance width="636"/>
+  <unicode hex="00E7"/>
+  <outline>
+    <contour>
+      <point x="542" y="408" type="line"/>
+      <point x="75" y="408" type="line"/>
+      <point x="75" y="0" type="line"/>
+      <point x="542" y="0" type="line"/>
+      <point x="542" y="50" type="line"/>
+      <point x="125" y="50" type="line"/>
+      <point x="125" y="358" type="line"/>
+      <point x="542" y="358" type="line"/>
+    </contour>
+    <contour>
+      <point x="0" y="0" type="line"/>
+      <point x="108" y="0" type="line"/>
+      <point x="108" y="50" type="line"/>
+      <point x="0" y="50" type="line"/>
+    </contour>
+    <contour>
+      <point x="528" y="0" type="line"/>
+      <point x="636" y="0" type="line"/>
+      <point x="636" y="50" type="line"/>
+      <point x="528" y="50" type="line"/>
+    </contour>
+    <contour>
+      <point x="295" y="14" type="line"/>
+      <point x="269" y="-82" type="line"/>
+      <point x="379" y="-86"/>
+      <point x="359" y="-150"/>
+      <point x="241" y="-150" type="curve"/>
+      <point x="262" y="-198" type="line"/>
+      <point x="285" y="-198" type="line"/>
+      <point x="440" y="-206"/>
+      <point x="461" y="-50"/>
+      <point x="342" y="-44" type="curve"/>
+      <point x="361" y="14" type="line"/>
+    </contour>
+  </outline>
+</glyph>

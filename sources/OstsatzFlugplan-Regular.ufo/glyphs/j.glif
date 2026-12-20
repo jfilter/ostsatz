@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="j" format="2">
+  <advance width="468"/>
+  <unicode hex="006A"/>
+  <outline>
+    <contour>
+      <point x="-110" y="-193" type="line"/>
+      <point x="132" y="-193" type="line" smooth="yes"/>
+      <point x="296" y="-193"/>
+      <point x="331" y="-54" type="qcurve" smooth="yes"/>
+      <point x="479" y="540" type="line"/>
+      <point x="178" y="540" type="line"/>
+      <point x="43" y="0" type="line" smooth="yes"/>
+      <point x="31" y="-48"/>
+      <point x="-11" y="-48" type="qcurve" smooth="yes"/>
+      <point x="-74" y="-48" type="line"/>
+    </contour>
+    <contour>
+      <point x="191" y="591" type="line"/>
+      <point x="492" y="591" type="line"/>
+      <point x="527" y="732" type="line"/>
+      <point x="226" y="732" type="line"/>
+    </contour>
+  </outline>
+</glyph>

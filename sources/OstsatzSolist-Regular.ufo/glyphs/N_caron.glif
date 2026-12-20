@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ncaron" format="2">
+  <advance width="757"/>
+  <unicode hex="0147"/>
+  <outline>
+    <contour>
+      <point x="23" y="0" type="line"/>
+      <point x="313" y="0" type="line"/>
+      <point x="313" y="102" type="line"/>
+      <point x="241" y="102" type="line"/>
+      <point x="241" y="378" type="line"/>
+      <point x="444" y="95" type="line"/>
+      <point x="444" y="0" type="line"/>
+      <point x="734" y="0" type="line"/>
+      <point x="734" y="102" type="line"/>
+      <point x="662" y="102" type="line"/>
+      <point x="662" y="608" type="line"/>
+      <point x="734" y="608" type="line"/>
+      <point x="734" y="710" type="line"/>
+      <point x="444" y="710" type="line"/>
+      <point x="444" y="608" type="line"/>
+      <point x="516" y="608" type="line"/>
+      <point x="516" y="318" type="line"/>
+      <point x="313" y="616" type="line"/>
+      <point x="313" y="710" type="line"/>
+      <point x="23" y="710" type="line"/>
+      <point x="23" y="608" type="line"/>
+      <point x="95" y="608" type="line"/>
+      <point x="95" y="102" type="line"/>
+      <point x="23" y="102" type="line"/>
+    </contour>
+    <contour>
+      <point x="220" y="921" type="line"/>
+      <point x="325" y="769" type="line"/>
+      <point x="431" y="769" type="line"/>
+      <point x="537" y="921" type="line"/>
+      <point x="447" y="921" type="line"/>
+      <point x="378" y="848" type="line"/>
+      <point x="310" y="921" type="line"/>
+    </contour>
+  </outline>
+</glyph>

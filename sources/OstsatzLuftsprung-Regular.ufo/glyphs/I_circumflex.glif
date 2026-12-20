@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Icircumflex" format="2">
+  <advance width="220"/>
+  <unicode hex="00CE"/>
+  <outline>
+    <contour>
+      <point x="132" y="680" type="line"/>
+      <point x="-48" y="221"/>
+      <point x="6" y="-8" type="qcurve"/>
+      <point x="125" y="27" type="line"/>
+      <point x="84" y="295"/>
+      <point x="258" y="710" type="qcurve"/>
+    </contour>
+    <contour>
+      <point x="167" y="768" type="qcurve" smooth="yes"/>
+      <point x="246" y="849" type="line"/>
+      <point x="283" y="768" type="line"/>
+      <point x="286" y="764"/>
+      <point x="292" y="761"/>
+      <point x="299" y="762"/>
+      <point x="307" y="767"/>
+      <point x="314" y="777"/>
+      <point x="319" y="789"/>
+      <point x="321" y="801"/>
+      <point x="321" y="812"/>
+      <point x="319" y="816" type="qcurve" smooth="yes"/>
+      <point x="273" y="913" type="line" smooth="yes"/>
+      <point x="270" y="920"/>
+      <point x="256" y="920"/>
+      <point x="250" y="913" type="qcurve"/>
+      <point x="155" y="816" type="line" smooth="yes"/>
+      <point x="151" y="812"/>
+      <point x="146" y="801"/>
+      <point x="142" y="789"/>
+      <point x="140" y="777"/>
+      <point x="143" y="767"/>
+      <point x="148" y="762"/>
+      <point x="155" y="761"/>
+      <point x="163" y="764"/>
+    </contour>
+  </outline>
+</glyph>

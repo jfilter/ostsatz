@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="five" format="2">
+  <advance width="525"/>
+  <unicode hex="0035"/>
+  <outline>
+    <contour>
+      <point x="198" y="689" type="line"/>
+      <point x="64" y="307" type="line"/>
+      <point x="144" y="287" type="line"/>
+      <point x="465" y="413"/>
+      <point x="352" y="34"/>
+      <point x="32" y="115" type="curve"/>
+      <point x="-19" y="13" type="line"/>
+      <point x="495" y="-150"/>
+      <point x="620" y="576"/>
+      <point x="194" y="397" type="curve"/>
+      <point x="263" y="584" type="line"/>
+      <point x="503" y="606" type="line"/>
+      <point x="566" y="719" type="line"/>
+    </contour>
+  </outline>
+</glyph>

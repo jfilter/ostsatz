@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="adieresis" format="2">
+  <advance width="459"/>
+  <unicode hex="00E4"/>
+  <outline>
+    <contour>
+      <point x="37" y="389" type="qcurve" smooth="yes"/>
+      <point x="37" y="366" type="line"/>
+      <point x="168" y="366" type="line"/>
+      <point x="168" y="389" type="line" smooth="yes"/>
+      <point x="168" y="426"/>
+      <point x="223" y="426" type="qcurve" smooth="yes"/>
+      <point x="281" y="426"/>
+      <point x="281" y="370" type="qcurve" smooth="yes"/>
+      <point x="281" y="340" type="line"/>
+      <point x="145" y="296" type="line" smooth="yes"/>
+      <point x="26" y="258"/>
+      <point x="26" y="142" type="qcurve" smooth="yes"/>
+      <point x="26" y="-8"/>
+      <point x="158" y="-8" type="qcurve" smooth="yes"/>
+      <point x="248" y="-8"/>
+      <point x="286" y="52" type="qcurve"/>
+      <point x="296" y="0" type="line"/>
+      <point x="412" y="0" type="line"/>
+      <point x="412" y="351" type="line" smooth="yes"/>
+      <point x="412" y="530"/>
+      <point x="222" y="530" type="qcurve" smooth="yes"/>
+      <point x="37" y="530"/>
+    </contour>
+    <contour>
+      <point x="281" y="244" type="line"/>
+      <point x="281" y="177" type="line" smooth="yes"/>
+      <point x="281" y="96"/>
+      <point x="200" y="96" type="qcurve" smooth="yes"/>
+      <point x="155" y="96"/>
+      <point x="155" y="150" type="qcurve" smooth="yes"/>
+      <point x="155" y="197"/>
+      <point x="200" y="214" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="155" y="594" type="line"/>
+      <point x="203" y="594" type="line"/>
+      <point x="203" y="761" type="line"/>
+      <point x="155" y="761" type="line"/>
+    </contour>
+    <contour>
+      <point x="257" y="594" type="line"/>
+      <point x="305" y="594" type="line"/>
+      <point x="305" y="761" type="line"/>
+      <point x="257" y="761" type="line"/>
+    </contour>
+  </outline>
+</glyph>

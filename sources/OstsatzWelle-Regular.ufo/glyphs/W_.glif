@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="W" format="2">
+  <advance width="1067"/>
+  <unicode hex="0057"/>
+  <outline>
+    <contour>
+      <point x="14" y="649" type="line"/>
+      <point x="58" y="118"/>
+      <point x="266" y="-13" type="qcurve"/>
+      <point x="432" y="76"/>
+      <point x="495" y="181" type="qcurve"/>
+      <point x="531" y="36"/>
+      <point x="675" y="-8" type="qcurve"/>
+      <point x="1029" y="230"/>
+      <point x="1053" y="723" type="qcurve"/>
+      <point x="762" y="667" type="line"/>
+      <point x="846" y="381"/>
+      <point x="749" y="185" type="qcurve"/>
+      <point x="624" y="307"/>
+      <point x="708" y="673" type="qcurve"/>
+      <point x="419" y="601" type="line"/>
+      <point x="465" y="296"/>
+      <point x="352" y="177" type="qcurve"/>
+      <point x="225" y="342"/>
+      <point x="348" y="723" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

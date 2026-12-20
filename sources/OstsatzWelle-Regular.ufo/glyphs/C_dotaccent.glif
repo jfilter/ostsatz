@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Cdotaccent" format="2">
+  <advance width="673"/>
+  <unicode hex="010A"/>
+  <outline>
+    <contour>
+      <point x="363" y="350" type="curve"/>
+      <point x="580" y="373"/>
+      <point x="651" y="689" type="qcurve"/>
+      <point x="200" y="793"/>
+      <point x="14" y="584"/>
+      <point x="14" y="311" type="curve" smooth="yes"/>
+      <point x="14" y="119"/>
+      <point x="102" y="-15"/>
+      <point x="300" y="-15" type="curve" smooth="yes"/>
+      <point x="529" y="-15"/>
+      <point x="643" y="125"/>
+      <point x="659" y="321" type="curve"/>
+      <point x="443" y="180"/>
+      <point x="344" y="238" type="qcurve" smooth="yes"/>
+      <point x="313" y="256"/>
+      <point x="294" y="295" type="qcurve"/>
+      <point x="185" y="492"/>
+      <point x="461" y="797"/>
+    </contour>
+    <contour>
+      <point x="254" y="842" type="curve" smooth="yes"/>
+      <point x="254" y="800"/>
+      <point x="290" y="770"/>
+      <point x="341" y="770" type="curve" smooth="yes"/>
+      <point x="392" y="770"/>
+      <point x="428" y="800"/>
+      <point x="428" y="842" type="curve" smooth="yes"/>
+      <point x="428" y="884"/>
+      <point x="392" y="914"/>
+      <point x="341" y="914" type="curve" smooth="yes"/>
+      <point x="290" y="914"/>
+      <point x="254" y="884"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ograve" format="2">
+  <advance width="582"/>
+  <unicode hex="00D2"/>
+  <outline>
+    <contour>
+      <point x="34" y="355" type="curve" smooth="yes"/>
+      <point x="34" y="145"/>
+      <point x="143" y="-11"/>
+      <point x="291" y="-11" type="curve" smooth="yes"/>
+      <point x="439" y="-11"/>
+      <point x="548" y="145"/>
+      <point x="548" y="355" type="curve" smooth="yes"/>
+      <point x="548" y="565"/>
+      <point x="439" y="721"/>
+      <point x="291" y="721" type="curve" smooth="yes"/>
+      <point x="143" y="721"/>
+      <point x="34" y="565"/>
+    </contour>
+    <contour>
+      <point x="133" y="355" type="curve" smooth="yes"/>
+      <point x="133" y="544"/>
+      <point x="203" y="695"/>
+      <point x="291" y="695" type="curve" smooth="yes"/>
+      <point x="379" y="695"/>
+      <point x="449" y="544"/>
+      <point x="449" y="355" type="curve" smooth="yes"/>
+      <point x="449" y="166"/>
+      <point x="379" y="15"/>
+      <point x="291" y="15" type="curve" smooth="yes"/>
+      <point x="203" y="15"/>
+      <point x="133" y="166"/>
+    </contour>
+    <contour>
+      <point x="323" y="769" type="line"/>
+      <point x="371" y="819" type="line"/>
+      <point x="261" y="926" type="line"/>
+      <point x="213" y="876" type="line"/>
+    </contour>
+  </outline>
+</glyph>

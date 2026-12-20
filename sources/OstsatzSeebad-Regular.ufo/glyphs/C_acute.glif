@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Cacute" format="2">
+  <advance width="523"/>
+  <unicode hex="0106"/>
+  <outline>
+    <contour>
+      <point x="491" y="269" type="line"/>
+      <point x="347" y="269" type="line"/>
+      <point x="347" y="201" type="line" smooth="yes"/>
+      <point x="347" y="116"/>
+      <point x="179" y="116"/>
+      <point x="179" y="201" type="qcurve" smooth="yes"/>
+      <point x="179" y="509" type="line" smooth="yes"/>
+      <point x="179" y="594"/>
+      <point x="347" y="594"/>
+      <point x="347" y="509" type="qcurve" smooth="yes"/>
+      <point x="347" y="457" type="line"/>
+      <point x="491" y="457" type="line"/>
+      <point x="491" y="509" type="line" smooth="yes"/>
+      <point x="491" y="718"/>
+      <point x="35" y="718"/>
+      <point x="35" y="509" type="qcurve" smooth="yes"/>
+      <point x="35" y="201" type="line" smooth="yes"/>
+      <point x="35" y="-8"/>
+      <point x="491" y="-8"/>
+      <point x="491" y="201" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="144" y="775" type="line"/>
+      <point x="270" y="775" type="line"/>
+      <point x="402" y="932" type="line"/>
+      <point x="234" y="932" type="line"/>
+    </contour>
+  </outline>
+</glyph>

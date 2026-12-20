@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="idieresis" format="2">
+  <advance width="387"/>
+  <unicode hex="00EF"/>
+  <outline>
+    <contour>
+      <point x="-39" y="0" type="line"/>
+      <point x="262" y="0" type="line"/>
+      <point x="397" y="540" type="line"/>
+      <point x="96" y="540" type="line"/>
+    </contour>
+    <contour>
+      <point x="100" y="618" type="line"/>
+      <point x="248" y="618" type="line"/>
+      <point x="281" y="751" type="line"/>
+      <point x="133" y="751" type="line"/>
+    </contour>
+    <contour>
+      <point x="283" y="618" type="line"/>
+      <point x="431" y="618" type="line"/>
+      <point x="464" y="751" type="line"/>
+      <point x="316" y="751" type="line"/>
+    </contour>
+  </outline>
+</glyph>

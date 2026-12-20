@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="germandbls" format="2">
+  <advance width="463"/>
+  <unicode hex="00DF"/>
+  <outline>
+    <contour>
+      <point x="120" y="697" type="curve"/>
+      <point x="-64" y="-9" type="line"/>
+      <point x="52" y="16" type="line"/>
+      <point x="191" y="630" type="line"/>
+      <point x="372" y="755"/>
+      <point x="439" y="560"/>
+      <point x="144" y="336" type="curve"/>
+      <point x="155" y="263" type="line"/>
+      <point x="230" y="332"/>
+      <point x="477" y="190"/>
+      <point x="108" y="62" type="curve"/>
+      <point x="121" y="-13" type="line"/>
+      <point x="479" y="48"/>
+      <point x="496" y="355"/>
+      <point x="260" y="353" type="curve"/>
+      <point x="618" y="647"/>
+      <point x="412" y="869"/>
+    </contour>
+  </outline>
+</glyph>

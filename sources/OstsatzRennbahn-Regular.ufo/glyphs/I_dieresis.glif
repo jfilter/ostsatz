@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Idieresis" format="2">
+  <advance width="367"/>
+  <unicode hex="00CF"/>
+  <outline>
+    <contour>
+      <point x="31" y="562" type="line"/>
+      <point x="110" y="562" type="line"/>
+      <point x="110" y="148" type="line"/>
+      <point x="31" y="148" type="line"/>
+      <point x="31" y="0" type="line"/>
+      <point x="336" y="0" type="line"/>
+      <point x="336" y="148" type="line"/>
+      <point x="256" y="148" type="line"/>
+      <point x="256" y="562" type="line"/>
+      <point x="336" y="562" type="line"/>
+      <point x="336" y="710" type="line"/>
+      <point x="31" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="104" y="622" type="line"/>
+      <point x="104" y="651" type="line"/>
+      <point x="263" y="651" type="line"/>
+      <point x="263" y="622" type="line"/>
+      <point x="198" y="622" type="line"/>
+      <point x="198" y="89" type="line"/>
+      <point x="263" y="89" type="line"/>
+      <point x="263" y="60" type="line"/>
+      <point x="104" y="60" type="line"/>
+      <point x="104" y="89" type="line"/>
+      <point x="169" y="89" type="line"/>
+      <point x="169" y="622" type="line"/>
+    </contour>
+    <contour>
+      <point x="38" y="806" type="line"/>
+      <point x="64" y="771" type="line"/>
+      <point x="128" y="771" type="line"/>
+      <point x="154" y="806" type="line"/>
+      <point x="154" y="880" type="line"/>
+      <point x="128" y="915" type="line"/>
+      <point x="64" y="915" type="line"/>
+      <point x="38" y="880" type="line"/>
+    </contour>
+    <contour>
+      <point x="213" y="806" type="line"/>
+      <point x="239" y="771" type="line"/>
+      <point x="303" y="771" type="line"/>
+      <point x="329" y="806" type="line"/>
+      <point x="329" y="880" type="line"/>
+      <point x="303" y="915" type="line"/>
+      <point x="239" y="915" type="line"/>
+      <point x="213" y="880" type="line"/>
+    </contour>
+  </outline>
+</glyph>

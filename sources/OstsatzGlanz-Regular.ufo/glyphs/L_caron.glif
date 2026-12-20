@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lcaron" format="2">
+  <advance width="560"/>
+  <unicode hex="013D"/>
+  <outline>
+    <contour>
+      <point x="37" y="62" type="line"/>
+      <point x="103" y="0" type="line"/>
+      <point x="523" y="0" type="line"/>
+      <point x="523" y="126" type="line"/>
+      <point x="170" y="126" type="line"/>
+      <point x="170" y="710" type="line"/>
+      <point x="37" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="58" y="71" type="line"/>
+      <point x="58" y="689" type="line"/>
+      <point x="149" y="689" type="line"/>
+      <point x="149" y="659" type="line"/>
+      <point x="84" y="659" type="line"/>
+      <point x="84" y="47" type="line"/>
+    </contour>
+    <contour>
+      <point x="342" y="680" type="line"/>
+      <point x="270" y="700" type="line"/>
+      <point x="222" y="544" type="line"/>
+      <point x="294" y="524" type="line"/>
+    </contour>
+    <contour>
+      <point x="175" y="105" type="line"/>
+      <point x="502" y="105" type="line"/>
+      <point x="502" y="75" type="line"/>
+      <point x="196" y="75" type="line" smooth="yes"/>
+      <point x="187" y="75"/>
+      <point x="175" y="87"/>
+      <point x="175" y="96" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="315" y="665" type="line"/>
+      <point x="280" y="549" type="line"/>
+      <point x="249" y="558" type="line"/>
+      <point x="284" y="674" type="line"/>
+    </contour>
+  </outline>
+</glyph>

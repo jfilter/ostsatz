@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ccaron" format="2">
+  <advance width="410"/>
+  <unicode hex="010D"/>
+  <outline>
+    <contour>
+      <point x="24" y="98" type="line"/>
+      <point x="233" y="-6" type="line"/>
+      <point x="386" y="95" type="line"/>
+      <point x="368" y="119" type="line"/>
+      <point x="302" y="69" type="line"/>
+      <point x="148" y="133" type="line"/>
+      <point x="148" y="438" type="line"/>
+      <point x="292" y="340" type="line"/>
+      <point x="373" y="441" type="line"/>
+      <point x="224" y="506" type="line"/>
+      <point x="24" y="389" type="line"/>
+    </contour>
+    <contour>
+      <point x="36" y="747" type="line"/>
+      <point x="148" y="595" type="line"/>
+      <point x="261" y="595" type="line"/>
+      <point x="374" y="747" type="line"/>
+      <point x="278" y="747" type="line"/>
+      <point x="205" y="674" type="line"/>
+      <point x="132" y="747" type="line"/>
+    </contour>
+  </outline>
+</glyph>

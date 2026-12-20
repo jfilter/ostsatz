@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Itilde" format="2">
+  <advance width="344"/>
+  <unicode hex="0128"/>
+  <outline>
+    <contour>
+      <point x="178" y="631" type="qcurve" smooth="yes"/>
+      <point x="-66" y="224"/>
+      <point x="-31" y="15" type="qcurve"/>
+      <point x="-31" y="8"/>
+      <point x="-21" y="-2"/>
+      <point x="-7" y="-9"/>
+      <point x="10" y="-10"/>
+      <point x="20" y="-7" type="qcurve"/>
+      <point x="148" y="23" type="line"/>
+      <point x="159" y="25"/>
+      <point x="181" y="37"/>
+      <point x="197" y="52"/>
+      <point x="207" y="70"/>
+      <point x="207" y="79" type="qcurve"/>
+      <point x="208" y="82"/>
+      <point x="208" y="84" type="qcurve"/>
+      <point x="193" y="301"/>
+      <point x="408" y="642" type="qcurve" smooth="yes"/>
+      <point x="414" y="651"/>
+      <point x="417" y="668"/>
+      <point x="412" y="683"/>
+      <point x="398" y="693"/>
+      <point x="389" y="695" type="qcurve"/>
+      <point x="379" y="696"/>
+      <point x="368" y="694" type="qcurve" smooth="yes"/>
+      <point x="233" y="668" type="line" smooth="yes"/>
+      <point x="216" y="665"/>
+      <point x="186" y="645"/>
+    </contour>
+    <contour>
+      <point x="213" y="793" type="curve"/>
+      <point x="274" y="793" type="line"/>
+      <point x="291" y="822"/>
+      <point x="307" y="836"/>
+      <point x="326" y="836" type="curve" smooth="yes"/>
+      <point x="358" y="836"/>
+      <point x="398" y="784"/>
+      <point x="444" y="784" type="curve" smooth="yes"/>
+      <point x="501" y="784"/>
+      <point x="545" y="831"/>
+      <point x="577" y="896" type="curve"/>
+      <point x="515" y="896" type="line"/>
+      <point x="498" y="864"/>
+      <point x="484" y="848"/>
+      <point x="462" y="848" type="curve" smooth="yes"/>
+      <point x="433" y="848"/>
+      <point x="395" y="901"/>
+      <point x="345" y="901" type="curve" smooth="yes"/>
+      <point x="290" y="901"/>
+      <point x="248" y="867"/>
+    </contour>
+  </outline>
+</glyph>

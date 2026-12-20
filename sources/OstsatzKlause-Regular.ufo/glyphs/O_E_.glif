@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="OE" format="2">
+  <advance width="1010"/>
+  <unicode hex="0152"/>
+  <outline>
+    <contour>
+      <point x="24" y="145" type="line"/>
+      <point x="337" y="0" type="line"/>
+      <point x="515" y="121" type="line"/>
+      <point x="695" y="1" type="line"/>
+      <point x="843" y="1" type="line"/>
+      <point x="986" y="116" type="line"/>
+      <point x="966" y="149" type="line"/>
+      <point x="883" y="83" type="line"/>
+      <point x="660" y="158" type="line"/>
+      <point x="660" y="315" type="line"/>
+      <point x="798" y="315" type="line"/>
+      <point x="879" y="439" type="line"/>
+      <point x="660" y="392" type="line"/>
+      <point x="660" y="639" type="line"/>
+      <point x="880" y="563" type="line"/>
+      <point x="969" y="704" type="line"/>
+      <point x="698" y="704" type="line"/>
+      <point x="565" y="586" type="line"/>
+      <point x="565" y="590" type="line"/>
+      <point x="258" y="710" type="line"/>
+      <point x="24" y="528" type="line"/>
+    </contour>
+    <contour>
+      <point x="191" y="196" type="line"/>
+      <point x="191" y="637" type="line"/>
+      <point x="400" y="523" type="line"/>
+      <point x="400" y="71" type="line"/>
+    </contour>
+  </outline>
+</glyph>

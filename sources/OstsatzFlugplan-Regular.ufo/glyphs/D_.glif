@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="D" format="2">
+  <advance width="987"/>
+  <unicode hex="0044"/>
+  <outline>
+    <contour>
+      <point x="-33" y="0" type="line"/>
+      <point x="625" y="0" type="line" smooth="yes"/>
+      <point x="860" y="0"/>
+      <point x="907" y="189" type="qcurve" smooth="yes"/>
+      <point x="990" y="521" type="line" smooth="yes"/>
+      <point x="1037" y="710"/>
+      <point x="802" y="710" type="qcurve" smooth="yes"/>
+      <point x="144" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="354" y="163" type="line"/>
+      <point x="450" y="547" type="line"/>
+      <point x="555" y="547" type="line" smooth="yes"/>
+      <point x="651" y="547"/>
+      <point x="628" y="456" type="qcurve" smooth="yes"/>
+      <point x="578" y="254" type="line" smooth="yes"/>
+      <point x="555" y="163"/>
+      <point x="459" y="163" type="qcurve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

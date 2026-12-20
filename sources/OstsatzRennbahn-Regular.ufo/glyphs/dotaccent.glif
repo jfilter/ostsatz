@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotaccent" format="2">
+  <advance width="338"/>
+  <unicode hex="02D9"/>
+  <outline>
+    <contour>
+      <point x="97" y="618" type="line"/>
+      <point x="129" y="583" type="line"/>
+      <point x="209" y="583" type="line"/>
+      <point x="241" y="618" type="line"/>
+      <point x="241" y="692" type="line"/>
+      <point x="209" y="727" type="line"/>
+      <point x="129" y="727" type="line"/>
+      <point x="97" y="692" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="racute" format="2">
+  <advance width="400"/>
+  <unicode hex="0155"/>
+  <outline>
+    <contour>
+      <point x="24" y="425" type="line"/>
+      <point x="65" y="386" type="line"/>
+      <point x="65" y="56" type="line"/>
+      <point x="166" y="0" type="line"/>
+      <point x="266" y="58" type="line"/>
+      <point x="192" y="118" type="line"/>
+      <point x="192" y="408" type="line"/>
+      <point x="303" y="336" type="line"/>
+      <point x="376" y="441" type="line"/>
+      <point x="286" y="500" type="line"/>
+      <point x="189" y="413" type="line"/>
+      <point x="110" y="498" type="line"/>
+    </contour>
+    <contour>
+      <point x="82" y="594" type="line"/>
+      <point x="208" y="594" type="line"/>
+      <point x="340" y="751" type="line"/>
+      <point x="172" y="751" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -11,6 +11,9 @@ from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from ufo2ft import compileTTF, compileVariableTTF
 from ufoLib2 import Font
 
+import plattentanz
+import reiseziele
+import schaustuecke
 from blitzlicht import master as blitzlicht
 from dessau import master as dessau
 from draw import master
@@ -62,6 +65,24 @@ DISPLAY_FAMILIES = {
     "Masche": (masche, 510, 5),
     "Schlaghose": (schlaghose, 540, 5),
     "Blitzlicht": (blitzlicht, 566, 5),
+    "Welle": (plattentanz.welle, 555, 5),
+    "Antrieb": (reiseziele.antrieb, 550, 6),
+    "Solist": (plattentanz.solist, 496, 5),
+    "Tanzabend": (plattentanz.tanzabend, 568, 6),
+    "Klause": (schaustuecke.klause, 500, 4),
+    "Zwinger": (reiseziele.zwinger, 408, 8),
+    "Glanz": (schaustuecke.glanz, 510, 5),
+    "Duett": (reiseziele.duett, 490, 3),
+    "Fanfare": (plattentanz.fanfare, 520, 6),
+    "Luftsprung": (plattentanz.luftsprung, 485, 4),
+    "Elfmeter": (schaustuecke.elfmeter, 550, 6),
+    "Rennbahn": (schaustuecke.rennbahn, 520, 5),
+    "Saison": (reiseziele.saison, 475, 2),
+    "Seebad": (reiseziele.seebad, 522, 3),
+    "Flugplan": (reiseziele.flugplan, 540, 8),
+    "Reigen": (plattentanz.reigen, 515, 5),
+    "Konfekt": (schaustuecke.konfekt, 530, 5),
+    "Kiste": (schaustuecke.kiste, 520, 4),
 }
 STYLES = {"Regular": 400, "Medium": 500, "Bold": 700}
 ROOT = Path(__file__).parent.resolve()

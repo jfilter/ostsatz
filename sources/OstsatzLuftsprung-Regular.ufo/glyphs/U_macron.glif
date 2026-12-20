@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Umacron" format="2">
+  <advance width="597"/>
+  <unicode hex="016A"/>
+  <outline>
+    <contour>
+      <point x="137" y="660" type="line"/>
+      <point x="-309" y="-354"/>
+      <point x="438" y="-94"/>
+      <point x="671" y="689" type="curve"/>
+      <point x="573" y="726" type="line"/>
+      <point x="376" y="-12"/>
+      <point x="-137" y="-240"/>
+      <point x="283" y="718" type="curve"/>
+    </contour>
+    <contour>
+      <point x="317" y="807" type="qcurve" smooth="yes"/>
+      <point x="535" y="807" type="line" smooth="yes"/>
+      <point x="541" y="807"/>
+      <point x="553" y="812"/>
+      <point x="563" y="820"/>
+      <point x="570" y="832"/>
+      <point x="573" y="844"/>
+      <point x="572" y="856"/>
+      <point x="566" y="864"/>
+      <point x="556" y="869"/>
+      <point x="550" y="869" type="qcurve" smooth="yes"/>
+      <point x="332" y="869" type="line" smooth="yes"/>
+      <point x="327" y="869"/>
+      <point x="314" y="864"/>
+      <point x="305" y="856"/>
+      <point x="297" y="844"/>
+      <point x="294" y="832"/>
+      <point x="296" y="820"/>
+      <point x="301" y="812"/>
+      <point x="311" y="807"/>
+    </contour>
+  </outline>
+</glyph>

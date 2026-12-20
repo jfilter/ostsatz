@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ncaron" format="2">
+  <advance width="514"/>
+  <unicode hex="0148"/>
+  <outline>
+    <contour>
+      <point x="31" y="520" type="line"/>
+      <point x="31" y="0" type="line"/>
+      <point x="158" y="0" type="line"/>
+      <point x="158" y="323" type="line"/>
+      <point x="211" y="389" type="line"/>
+      <point x="305" y="389" type="line"/>
+      <point x="356" y="339" type="line"/>
+      <point x="356" y="0" type="line"/>
+      <point x="483" y="0" type="line"/>
+      <point x="483" y="394" type="line"/>
+      <point x="355" y="520" type="line"/>
+    </contour>
+    <contour>
+      <point x="80" y="454" type="line"/>
+      <point x="109" y="454" type="line"/>
+      <point x="109" y="388" type="line"/>
+      <point x="175" y="470" type="line"/>
+      <point x="336" y="470" type="line"/>
+      <point x="434" y="373" type="line"/>
+      <point x="434" y="65" type="line"/>
+      <point x="405" y="65" type="line"/>
+      <point x="405" y="360" type="line"/>
+      <point x="324" y="440" type="line"/>
+      <point x="189" y="440" type="line"/>
+      <point x="109" y="342" type="line"/>
+      <point x="109" y="65" type="line"/>
+      <point x="80" y="65" type="line"/>
+    </contour>
+    <contour>
+      <point x="88" y="752" type="line"/>
+      <point x="200" y="600" type="line"/>
+      <point x="313" y="600" type="line"/>
+      <point x="426" y="752" type="line"/>
+      <point x="330" y="752" type="line"/>
+      <point x="257" y="679" type="line"/>
+      <point x="184" y="752" type="line"/>
+    </contour>
+  </outline>
+</glyph>

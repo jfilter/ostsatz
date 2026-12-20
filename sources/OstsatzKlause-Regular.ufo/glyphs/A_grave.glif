@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Agrave" format="2">
+  <advance width="600"/>
+  <unicode hex="00C0"/>
+  <outline>
+    <contour>
+      <point x="24" y="613" type="line"/>
+      <point x="144" y="613" type="line"/>
+      <point x="144" y="389" type="line"/>
+      <point x="99" y="389" type="line"/>
+      <point x="34" y="320" type="line"/>
+      <point x="144" y="320" type="line"/>
+      <point x="144" y="0" type="line"/>
+      <point x="275" y="156" type="line"/>
+      <point x="275" y="319" type="line"/>
+      <point x="383" y="319" type="line"/>
+      <point x="383" y="162" type="line"/>
+      <point x="500" y="76" type="line"/>
+      <point x="576" y="145" type="line"/>
+      <point x="541" y="176" type="line"/>
+      <point x="541" y="632" type="line"/>
+      <point x="395" y="710" type="line"/>
+      <point x="193" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="275" y="389" type="line"/>
+      <point x="275" y="634" type="line"/>
+      <point x="383" y="583" type="line"/>
+      <point x="383" y="389" type="line"/>
+    </contour>
+    <contour>
+      <point x="178" y="105" type="line"/>
+      <point x="178" y="599" type="line"/>
+      <point x="195" y="629" type="line"/>
+      <point x="195" y="140" type="line"/>
+    </contour>
+    <contour>
+      <point x="179" y="930" type="line"/>
+      <point x="313" y="781" type="line"/>
+      <point x="406" y="781" type="line"/>
+      <point x="320" y="930" type="line"/>
+    </contour>
+  </outline>
+</glyph>

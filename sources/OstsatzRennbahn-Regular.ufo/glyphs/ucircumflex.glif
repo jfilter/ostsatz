@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ucircumflex" format="2">
+  <advance width="514"/>
+  <unicode hex="00FB"/>
+  <outline>
+    <contour>
+      <point x="483" y="0" type="line"/>
+      <point x="483" y="520" type="line"/>
+      <point x="356" y="520" type="line"/>
+      <point x="356" y="197" type="line"/>
+      <point x="303" y="131" type="line"/>
+      <point x="209" y="131" type="line"/>
+      <point x="158" y="181" type="line"/>
+      <point x="158" y="520" type="line"/>
+      <point x="31" y="520" type="line"/>
+      <point x="31" y="126" type="line"/>
+      <point x="159" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="434" y="66" type="line"/>
+      <point x="405" y="66" type="line"/>
+      <point x="405" y="132" type="line"/>
+      <point x="339" y="50" type="line"/>
+      <point x="178" y="50" type="line"/>
+      <point x="80" y="147" type="line"/>
+      <point x="80" y="455" type="line"/>
+      <point x="109" y="455" type="line"/>
+      <point x="109" y="160" type="line"/>
+      <point x="190" y="80" type="line"/>
+      <point x="325" y="80" type="line"/>
+      <point x="405" y="178" type="line"/>
+      <point x="405" y="455" type="line"/>
+      <point x="434" y="455" type="line"/>
+    </contour>
+    <contour>
+      <point x="88" y="600" type="line"/>
+      <point x="184" y="600" type="line"/>
+      <point x="257" y="673" type="line"/>
+      <point x="330" y="600" type="line"/>
+      <point x="426" y="600" type="line"/>
+      <point x="313" y="752" type="line"/>
+      <point x="200" y="752" type="line"/>
+    </contour>
+  </outline>
+</glyph>

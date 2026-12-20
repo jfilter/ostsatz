@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lacute" format="2">
+  <advance width="560"/>
+  <unicode hex="0139"/>
+  <outline>
+    <contour>
+      <point x="37" y="63" type="line"/>
+      <point x="103" y="0" type="line"/>
+      <point x="523" y="0" type="line"/>
+      <point x="523" y="126" type="line"/>
+      <point x="170" y="126" type="line"/>
+      <point x="170" y="710" type="line"/>
+      <point x="37" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="58" y="72" type="line"/>
+      <point x="58" y="689" type="line"/>
+      <point x="149" y="689" type="line"/>
+      <point x="149" y="659" type="line"/>
+      <point x="84" y="659" type="line"/>
+      <point x="84" y="47" type="line"/>
+    </contour>
+    <contour>
+      <point x="175" y="105" type="line"/>
+      <point x="502" y="105" type="line"/>
+      <point x="502" y="75" type="line"/>
+      <point x="196" y="75" type="line" smooth="yes"/>
+      <point x="187" y="75"/>
+      <point x="175" y="87"/>
+      <point x="175" y="96" type="qcurve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="33" y="778" type="line"/>
+      <point x="129" y="778" type="line"/>
+      <point x="229" y="935" type="line"/>
+      <point x="102" y="935" type="line"/>
+    </contour>
+  </outline>
+</glyph>

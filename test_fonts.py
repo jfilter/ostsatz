@@ -2,6 +2,7 @@
 
 import itertools
 import unittest
+from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 from string import ascii_letters, digits
@@ -43,6 +44,24 @@ DISPLAY = {
     "Masche": (510, 620, 5),
     "Schlaghose": (540, 612, 5),
     "Blitzlicht": (566, 630, 5),
+    "Welle": (555, 620, 5),
+    "Antrieb": (550, 680, 6),
+    "Solist": (496, 624, 5),
+    "Tanzabend": (568, 672, 6),
+    "Klause": (500, 554, 4),
+    "Zwinger": (408, 760, 8),
+    "Glanz": (510, 596, 5),
+    "Duett": (490, 460, 3),
+    "Fanfare": (520, 650, 6),
+    "Luftsprung": (485, 525, 4),
+    "Elfmeter": (550, 698, 6),
+    "Rennbahn": (520, 628, 5),
+    "Saison": (475, 342, 2),
+    "Seebad": (522, 485, 3),
+    "Flugplan": (540, 880, 8),
+    "Reigen": (515, 610, 5),
+    "Konfekt": (530, 650, 5),
+    "Kiste": (520, 604, 4),
 }
 WIDTHS = {"Eng": 3, "Regular": 5, "Breit": 7}
 
@@ -271,6 +290,8 @@ class PrintFamilies(unittest.TestCase):
                     "Tã",
                     "Tõ",
                 )
+            if family in DISPLAY:
+                pairs += ("Rh", "Ko", "JU", "tt", "ÜG", "wo", "50", "ßl", "Fr", "Sc", "CC", "Fa")
             for pair in pairs:
                 with self.subTest(family=family, pair=pair):
                     left, right = pathops.Path(), pathops.Path()
@@ -355,7 +376,33 @@ class TechnicalFamilies(unittest.TestCase):
                 mask = ImageFont.truetype(OUT / f"Ostsatz{family}-Regular.ttf", 80)
                 self.assertEqual(len({bytes(mask.getmask(c)) for c in "0123456789"}), 10)
                 samples.add(bytes(mask.getmask(word)))
-        self.assertEqual(len(samples), 6)
+        self.assertEqual(len(samples), 24)
+
+    def test_lettering_details(self):
+        for name, angle in (("Luftsprung", -14), ("Flugplan", -14), ("Reigen", -23)):
+            self.assertEqual(self.font(name)["post"].italicAngle, angle)
+        for name, char, contours in (
+            ("Rennbahn", "zero", 4),
+            ("Konfekt", "o", 4),
+            ("Glanz", "O", 4),
+            ("Tanzabend", "U", 2),
+        ):
+            with self.subTest(family=name):
+                self.assertEqual(self.font(name)["glyf"][char].numberOfContours, contours)
+        self.assertGreater(self.font("Elfmeter")["glyf"]["w"].numberOfContours, 30)
+        self.assertLess(self.font("Antrieb")["glyf"]["a"].yMin, -100)
+        self.assertLess(self.font("Seebad")["glyf"]["Udieresis"].yMax, 800)
+
+    def test_joining_letters(self):
+        face = self.font("Zwinger")
+        for char in "now":
+            glyph = face["glyf"][char]
+            self.assertEqual((glyph.xMin, glyph.xMax), (0, face["hmtx"][char][0]))
+        face = self.font("Duett")
+        glyph = face["glyf"]["t"]
+        advance = shaped(face, "tt")[0][1]
+        self.assertEqual(advance, glyph.xMax - glyph.xMin)
+        self.assertLess(advance, shaped(face, "tt", False)[0][1])
 
     def test_fashion_details(self):
         def mask(family, char):
@@ -489,6 +536,48 @@ class TechnicalFamilies(unittest.TestCase):
         self.assertLess(lengths[1], lengths[2])
 
 
+class Catalogue(unittest.TestCase):
+    def test_groups_and_suggestions(self):
+        ids, groups, options = set(), set(), []
+
+        class Preview(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                fields = dict(attrs)
+                if "id" in fields:
+                    ids.add(fields["id"])
+                if tag == "button" and "data-group" in fields:
+                    groups.add(fields["data-group"])
+                if tag == "input" and fields.get("name") == "family":
+                    options.append(fields)
+
+        parser = Preview()
+        parser.feed(Path(__file__).with_name("index.html").read_text(encoding="utf-8"))
+        parser.close()
+        names = {
+            "Wegweiser",
+            "Bildfunk",
+            "Typenrad",
+            "Raster 80",
+            *PRINT_FAMILIES,
+            *TECHNICAL,
+            *DISPLAY,
+        }
+        self.assertCountEqual([option["value"] for option in options], names)
+        self.assertEqual({o["data-style"] for o in options}, groups - {"all", "new"})
+        self.assertEqual(sum("data-new" in o for o in options), 18)
+        slugs = {name.lower().replace(" ", "") for name in names}
+        for option in options:
+            key = option["id"]
+            with self.subTest(family=key):
+                self.assertEqual(key, option["value"].lower().replace(" ", ""))
+                self.assertIn(key + "-reading", ids)
+                self.assertIn(key + "-files", ids)
+                related = option["data-similar"].split()
+                self.assertEqual(len(related), 3)
+                self.assertEqual(len(set(related)), 3)
+                self.assertLessEqual(set(related), slugs - {key})
+
+
 class Specimen(unittest.TestCase):
     def test_print_pages(self):
         pages = {}
@@ -511,12 +600,12 @@ class Specimen(unittest.TestCase):
                 specimen.main()
             self.assertTrue((Path(tmp) / "Ostsatz.pdf").read_bytes().startswith(b"%PDF-"))
             with Image.open(Path(tmp) / "Ostsatz.png") as cover:
-                self.assertEqual(cover.size, (2160, 2520))
-        self.assertEqual(set(pages), set(range(1, 22)))
+                self.assertEqual(cover.size, (2160, 4680))
+        self.assertEqual(set(pages), set(range(1, 40)))
         for number, family in enumerate((*PRINT_FAMILIES, *TECHNICAL, *DISPLAY), 5):
             lines = pages[number]
             self.assertIn(("Bold", f"Ostsatz {family}"), lines)
-            self.assertIn(("Medium", f"{number:02} / 21"), lines)
+            self.assertIn(("Medium", f"{number:02} / 39"), lines)
             self.assertEqual(
                 {style for style, _ in lines} & {*PRINT_FAMILIES, *TECHNICAL, *DISPLAY}, {family}
             )
@@ -529,6 +618,24 @@ class Specimen(unittest.TestCase):
             (19, "Masche", "masche"),
             (20, "Schlaghose", "Cord"),
             (21, "Blitzlicht", "BLITZLICHT"),
+            (22, "Welle", "Die Bässe rollen"),
+            (23, "Antrieb", "autokino"),
+            (24, "Solist", "Jazz am Fluss"),
+            (25, "Tanzabend", "TANZ IM MAI"),
+            (26, "Klause", "Abendbrot"),
+            (27, "Zwinger", "am kai"),
+            (28, "Glanz", "KINO"),
+            (29, "Duett", "violett"),
+            (30, "Fanfare", "Farbe"),
+            (31, "Luftsprung", "Gegenwind"),
+            (32, "Elfmeter", "Tor am Abend"),
+            (33, "Rennbahn", "START"),
+            (34, "Saison", "Winterreisen"),
+            (35, "Seebad", "KÜSTE"),
+            (36, "Flugplan", "ABFLUG"),
+            (37, "Reigen", "Zuckerguss"),
+            (38, "Konfekt", "Bonbons"),
+            (39, "Kiste", "BRAUSE"),
         ):
             self.assertIn((family, phrase), pages[number])
         with self.assertRaisesRegex(ValueError, "missing glyphs"):

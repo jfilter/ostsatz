@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Amacron" format="2">
+  <advance width="994"/>
+  <unicode hex="0100"/>
+  <outline>
+    <contour>
+      <point x="-64" y="0" type="line"/>
+      <point x="276" y="0" type="line"/>
+      <point x="347" y="132" type="line"/>
+      <point x="547" y="132" type="line"/>
+      <point x="554" y="0" type="line"/>
+      <point x="894" y="0" type="line"/>
+      <point x="794" y="710" type="line"/>
+      <point x="390" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="416" y="278" type="line"/>
+      <point x="549" y="538" type="line"/>
+      <point x="552" y="278" type="line"/>
+    </contour>
+    <contour>
+      <point x="456" y="783" type="line"/>
+      <point x="764" y="783" type="line"/>
+      <point x="790" y="887" type="line"/>
+      <point x="482" y="887" type="line"/>
+    </contour>
+  </outline>
+</glyph>

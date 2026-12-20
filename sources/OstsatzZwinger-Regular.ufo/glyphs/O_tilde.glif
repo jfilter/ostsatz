@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Otilde" format="2">
+  <advance width="878"/>
+  <unicode hex="00D5"/>
+  <outline>
+    <contour>
+      <point x="75" y="0" type="line"/>
+      <point x="803" y="0" type="line"/>
+      <point x="803" y="710" type="line"/>
+      <point x="75" y="710" type="line"/>
+    </contour>
+    <contour>
+      <point x="125" y="50" type="line"/>
+      <point x="125" y="660" type="line"/>
+      <point x="753" y="660" type="line"/>
+      <point x="753" y="50" type="line"/>
+    </contour>
+    <contour>
+      <point x="336" y="805" type="line"/>
+      <point x="342" y="821"/>
+      <point x="350" y="827" type="qcurve"/>
+      <point x="356" y="831"/>
+      <point x="363" y="831" type="qcurve"/>
+      <point x="372" y="832"/>
+      <point x="386" y="828" type="qcurve" smooth="yes"/>
+      <point x="396" y="825"/>
+      <point x="419" y="816" type="qcurve" smooth="yes"/>
+      <point x="445" y="806"/>
+      <point x="459" y="802" type="qcurve" smooth="yes"/>
+      <point x="484" y="794"/>
+      <point x="505" y="795" type="qcurve" smooth="yes"/>
+      <point x="561" y="798"/>
+      <point x="594" y="857" type="qcurve"/>
+      <point x="544" y="885" type="line"/>
+      <point x="534" y="867"/>
+      <point x="522" y="859" type="qcurve" smooth="yes"/>
+      <point x="514" y="854"/>
+      <point x="502" y="853" type="qcurve"/>
+      <point x="491" y="853"/>
+      <point x="475" y="857" type="qcurve"/>
+      <point x="463" y="861"/>
+      <point x="440" y="870" type="qcurve" smooth="yes"/>
+      <point x="415" y="880"/>
+      <point x="402" y="883" type="qcurve"/>
+      <point x="379" y="890"/>
+      <point x="360" y="889" type="qcurve" smooth="yes"/>
+      <point x="308" y="887"/>
+      <point x="282" y="829" type="qcurve"/>
+    </contour>
+  </outline>
+</glyph>

@@ -849,6 +849,310 @@ def blitzlicht_page(pdf):
     )
 
 
+EDITIONS = (
+    (
+        "Welle",
+        "Plattenhülle",
+        "Rh",
+        "Die Bässe rollen",
+        "Seite B",
+        "33 U/min",
+        "#2B1846",
+        "#FFE257",
+        "Weite Bögen und spitze Enden geben der Zeile ihren Rhythmus.",
+        "Anregung war Klaus Vonderwerths Hülle für die AMIGA-Platte „Rhythmus 72“.",
+    ),
+    (
+        "Antrieb",
+        "Bandname",
+        "ab",
+        "autokino",
+        "Reihe 03",
+        "22 Uhr",
+        "#FF9767",
+        "#302048",
+        "Das a öffnet den Kreis. Das b führt ihn mit einem geraden Strich nach oben.",
+        "Vorbild war der Bandname Automobil auf der Rückseite von „Disco Tip“ aus dem Jahr 1977.",
+    ),
+    (
+        "Solist",
+        "Jazzplatte",
+        "Ja",
+        "Jazz am Fluss",
+        "Quartett",
+        "Nr. 07",
+        "#231B17",
+        "#FFBF47",
+        "Breite Plattenserifen treffen am Fuß des J auf einen runden Abschluss.",
+        "Vorbild war das J auf einer Jazzplatte von Nat King Cole. Das Cover ist von Christoph Ehbets.",
+    ),
+    (
+        "Tanzabend",
+        "Getränkekarte",
+        "JU",
+        "TANZ IM MAI",
+        "Einlass",
+        "19 Uhr",
+        "#501957",
+        "#FFDE8D",
+        "Runde Umrisse verbinden Großbuchstaben und kleinere Kapitälchen.",
+        "Angeregt von einer Getränkekarte zum „Jugendtanz“ am Berliner Fernsehturm von 1974.",
+    ),
+    (
+        "Klause",
+        "Speisekarte",
+        "Kl",
+        "Abendbrot",
+        "Küche",
+        "bis 23 Uhr",
+        "#FFAC48",
+        "#24180E",
+        "Die gebrochenen Bögen bilden scharfe Ecken und kleine Rauten.",
+        "Anregung war die Speisekarte der Astoria Klause im Leipziger Interhotel von 1974.",
+    ),
+    (
+        "Zwinger",
+        "Tanzcafé",
+        "Zw",
+        "am kai",
+        "Tanz",
+        "ab acht",
+        "#173C48",
+        "#A1FFFF",
+        "Die niedrigen, breiten Buchstaben ergeben eine feine Linie über die ganze Zeile.",
+        "Vorbild war der Schriftzug „am Zwinger“ auf einer Dresdner Speisekarte.",
+    ),
+    (
+        "Glanz",
+        "Buchtitel",
+        "KO",
+        "KINO",
+        "Reihe",
+        "08",
+        "#77211D",
+        "#FFF1CB",
+        "Die schmale Lichtkante folgt der Rundung des O und den schrägen Armen des K.",
+        "Anregung war der Titel des Buchs „Kosmetik“ aus dem Verlag für die Frau.",
+    ),
+    (
+        "Duett",
+        "Flakon",
+        "tt",
+        "violett",
+        "Eau de parfum",
+        "15 ml",
+        "#F1DCDD",
+        "#431634",
+        "Schmale Stämme und feine Querstriche. Zwei kleine t bilden ein Paar.",
+        "Das Etikett auf der Florena-Dose „Quartett apart“ gab die Idee für den Entwurf.",
+    ),
+    (
+        "Fanfare",
+        "Faltschachtel",
+        "Fa",
+        "Farbe",
+        "Kupferrot",
+        "Nr. 6",
+        "#FFD1AF",
+        "#8A1044",
+        "Weich abgerundete Serifen geben dem F einen breiten Stand.",
+        "Drei Buchstaben auf der Florena-Schachtel „Fan“ gaben die Anregung für das Alphabet.",
+    ),
+    (
+        "Luftsprung",
+        "Radsport",
+        "An",
+        "Gegenwind",
+        "Etappe 4",
+        "85 km",
+        "#103831",
+        "#FFE99C",
+        "Ein schneller Strich nach rechts, ein kurzer Bogen zurück. Die Zeile neigt sich nach vorn.",
+        "Vorbild war „Anekdoten“ auf einem Friedensfahrt-Heft von Klaus Ullrich aus dem Jahr 1962.",
+    ),
+    (
+        "Elfmeter",
+        "Sportzeitung",
+        "wo",
+        "Tor am Abend",
+        "Heimspiel",
+        "3 zu 2",
+        "#F6EDCB",
+        "#14296C",
+        "Der dunkle Rand und die Punkte im Inneren ergeben zusammen einen zweiten Ton.",
+        "Angeregt vom Zeitungskopf der „fuwo“ vom 23. Mai 1989.",
+    ),
+    (
+        "Rennbahn",
+        "Motorsport",
+        "50",
+        "START",
+        "Runde 50",
+        "1:28,4",
+        "#7C151D",
+        "#FFE3A0",
+        "Eine helle Linie folgt den Ecken der Ziffern. Aus der 50 wurde ein ganzes Alphabet.",
+        "Vorbild war ein Kahla-Krug zum 50. Internationalen Schleizer Dreieck-Rennen.",
+    ),
+    (
+        "Saison",
+        "Reiseprospekt",
+        "R8",
+        "Winterreisen",
+        "Januar",
+        "1981",
+        "#A8013D",
+        "#FFF3D1",
+        "Die Ziffern sind ebenso schmal wie die hohen Buchstaben. Achte auf die beiden Bögen der 8.",
+        "Angeregt vom Saisonprospekt „Reisen ’80/’81“ des Reisebüros der DDR.",
+    ),
+    (
+        "Seebad",
+        "Wanderkarte",
+        "ÜG",
+        "KÜSTE",
+        "Wanderweg",
+        "12 km",
+        "#FDDED1",
+        "#96241B",
+        "Die Umlautstriche reichen in das Ü hinein. So bleibt der obere Rand der Zeile fast gerade.",
+        "Vorbild war der rote Titelstreifen auf einer Wanderkarte von Rügen.",
+    ),
+    (
+        "Flugplan",
+        "Sommerflugplan",
+        "FL",
+        "ABFLUG",
+        "Tor 6",
+        "07.40",
+        "#123568",
+        "#FFF2DA",
+        "Breite Buchstaben und flache Enden bilden eine geschlossene, nach rechts geneigte Zeile.",
+        "Der Schriftzug auf dem Interflug-Sommerflugplan von 1988 gab die Anregung.",
+    ),
+    (
+        "Reigen",
+        "Süßtafel",
+        "Sc",
+        "Zuckerguss",
+        "Mit Nüssen",
+        "100 g",
+        "#155039",
+        "#FFF6DA",
+        "Die runden Kleinbuchstaben folgen dem Schwung des großen S.",
+        "Anregung war die weiße Schrift auf der grünen Rotstern-Süßtafel „Schlager“ von 1976.",
+    ),
+    (
+        "Konfekt",
+        "Schokoladenpapier",
+        "Co",
+        "Bonbons",
+        "Orange",
+        "12 Stück",
+        "#442414",
+        "#FFD097",
+        "Runde Kappen schließen das C ab. Beim o trifft die Kontur wieder auf ihren Anfang.",
+        "Vorbild war das Papier von „Cocos in Schokolade“ mit dem Vermerk „Design Forchner“.",
+    ),
+    (
+        "Kiste",
+        "Flaschenetikett",
+        "CC",
+        "BRAUSE",
+        "Zitrone",
+        "0,5 l",
+        "#FFCC48",
+        "#30201D",
+        "Kantige Buchstaben und versetzte Kanten lassen die Zeichen räumlich erscheinen.",
+        "Die beiden großen C auf einem Club-Cola-Etikett aus Zernsdorf gaben die Idee für den Entwurf.",
+    ),
+)
+
+
+def edition_page(pdf, number, item):
+    """Use a different printed format for each set of three lettering studies."""
+    name, kind, pair, sample, label, value, background, ink, detail, reference = item
+    page(pdf, number)
+    bg, fg = HexColor(background), HexColor(ink)
+    rule(pdf, 672, 0, W, bg, 596)
+
+    def center(text, y, limit, width=WIDTH, x=W / 2, color=fg):
+        size = min(limit, width / shape(text, name, 1)[0])
+        advance = shape(text, name, size)[0]
+        line(pdf, x - advance / 2, y + size * 0.31, text, size, name, color)
+
+    def circle(x, y, radius, color=fg, *, solid=False):
+        pdf.setLineWidth(1.6)
+        pdf.setStrokeColor(color)
+        pdf.setFillColor(color)
+        pdf.circle(x, H - y, radius, stroke=1, fill=int(solid))
+
+    def band(y, height):
+        rule(pdf, y + height / 2, 0, W, fg, height)
+
+    if number <= 24:
+        # A record sleeve, with the lettering repeated on the centre label.
+        center(name, 146, 114, WIDTH - 20)
+        for radius in (118, 127, 136, 145):
+            circle(W / 2, 373, radius)
+        circle(W / 2, 373, 91, solid=True)
+        circle(W / 2, 373, 6, bg, solid=True)
+        center(pair, 335, 56, 121, color=bg)
+        center(value, 409, 23, 128, color=bg)
+        center(label, 374, 23, 104, 91)
+        center("STEREO", 374, 23, 104, W - 91)
+        center(sample, 596, 102, WIDTH - 12)
+    elif number <= 27:
+        for inset, thickness in ((18, 2), (25, 1)):
+            pdf.setLineWidth(thickness)
+            pdf.setStrokeColor(fg)
+            pdf.rect(inset, H - 672 + inset, W - inset * 2, 596 - 2 * inset)
+        center(name, 185, 106, WIDTH - 22)
+        rule(pdf, 263, color=fg, thickness=1.5)
+        center(sample, 333, 90, WIDTH - 20)
+        center(pair, 462, 125)
+        rule(pdf, 548, color=fg, thickness=1.5)
+        center(label, 591, 39, 223, W / 4)
+        center(value, 591, 39, 223, W * 0.75)
+    elif number <= 30:
+        center(label, 139, 34)
+        for radius in (51, 60):
+            circle(W / 2, 238, radius)
+        center(pair, 238, 56, 83)
+        center(name, 377, 119)
+        band(516, 123)
+        center(sample, 516, 93, WIDTH - 12, color=bg)
+        center(value, 625, 33)
+    elif number <= 33:
+        for i in range(3):
+            rule(pdf, 100 + i * 12, 0, W, fg, 5)
+        center(name, 203, 100, WIDTH - 22)
+        band(372, 179)
+        center(pair, 372, 150, 218, W / 4, bg)
+        center(value, 372, 70, 212, W * 0.75, bg)
+        rule(pdf, 445, W / 2, 1.5, bg, 145)
+        center(sample, 542, 98, WIDTH - 28)
+        center(label, 629, 32)
+    elif number <= 36:
+        center(name, 165, 122, WIDTH - 20)
+        rule(pdf, 252, 0, W, fg, 2)
+        center(sample, 349, 126, WIDTH - 30)
+        band(548, 172)
+        center(label, 510, 43, 251, 168, bg)
+        center(value, 585, 51, 251, 168, bg)
+        circle(431, 548, 70, bg)
+        center(pair, 548, 73, 110, 431, bg)
+    else:
+        center(name, 167, 107, WIDTH - 26)
+        band(362, 151)
+        center(sample, 362, 105, WIDTH - 26, color=bg)
+        for pos, text in enumerate((label, pair, value)):
+            x = W / 2 + (pos - 1) * 178
+            circle(x, 555, 77)
+            center(text, 555, 54 if pos == 1 else 29, 119, x)
+    colophon(pdf, f"{name}   /   {kind}", detail, reference)
+
+
 def cover():
     """Render the repository sample using only the actual font binaries."""
     width, height = 720, 360
@@ -917,6 +1221,10 @@ def cover():
         ("Modeheft", "Masche", "Masche", "Mäntel aus Wolle", BLUSH, RASPBERRY),
         ("Jeans", "Schlaghose", "Schlaghose", "Cord   Größe 48", DENIM, HIDE),
         ("Kosmetik", "Blitzlicht", "Blitzlicht", "FARBE   Studio 85", ROSE, LILAC),
+        *(
+            (kind, name, name, sample, bg, fg)
+            for name, kind, _, sample, _, _, bg, fg, _, _ in EDITIONS
+        ),
     )
     image = Image.new("RGB", (3 * width, (len(cells) + 2) // 3 * height))
     pen = ImageDraw.Draw(image)
@@ -987,6 +1295,8 @@ def main():
     masche_page(pdf)
     schlaghose_page(pdf)
     blitzlicht_page(pdf)
+    for number, item in enumerate(EDITIONS, start=22):
+        edition_page(pdf, number, item)
     pdf.save()
     cover()
     (ROOT / "Ostsatz.pdf").write_bytes(output.getvalue())
